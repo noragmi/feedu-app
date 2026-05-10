@@ -13,15 +13,29 @@ class Validators {
     return null;
   }
 
-  static String? validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Password is required';
-    }
-    if (value.length < 8) {
-      return 'Password must be at least 8 characters';
-    }
-    return null;
+  
+static String? validatePassword(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'Password is required';
   }
+
+  // At least 8 characters
+  if (value.length < 8) {
+    return 'Password must be at least 8 characters long';
+  }
+
+  // At least one uppercase letter
+  if (!RegExp(r'[A-Z]').hasMatch(value)) {
+    return 'Password must contain at least one uppercase letter';
+  }
+
+  // At least one number
+  if (!RegExp(r'[0-9]').hasMatch(value)) {
+    return 'Password must contain at least one number';
+  }
+
+  return null;
+}
 
   static String? validatePhone(String? value) {
     if (value == null || value.isEmpty) {
@@ -47,6 +61,22 @@ class Validators {
     }
     if (value.length < minLength) {
       return 'Must be at least $minLength characters';
+    }
+    return null;
+  }
+
+  // add limitation for the id not char and not more then 10 number dont excpt the duble 
+   static String? validateIdFormat(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    if (value.length < 10 ) {
+      return 'Must be 10 numbers';
+    }else if(value.length==10){ 
+       final phoneRegex = RegExp(r'^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-s./0-9]*$');
+    if (phoneRegex.hasMatch(value)) {
+      return 'correct';
+    }
     }
     return null;
   }

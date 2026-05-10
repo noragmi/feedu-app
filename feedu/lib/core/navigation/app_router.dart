@@ -1,10 +1,21 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'routers.dart';
+import 'package:get_it/get_it.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:feedu/features/sign_in/presentation/pages/sign_in_feature_screen.dart';
+import 'package:feedu/features/sign_in/presentation/cubit/sign_in_cubit.dart';
+import 'package:feedu/features/sign_up/presentation/pages/sign_up_feature_screen.dart';
+import 'package:feedu/features/sign_up/presentation/cubit/sign_up_cubit.dart';
+import 'package:feedu/features/role_selection/presentation/pages/role_selection_feature_screen.dart';
+import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
+
+
+
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.splash,
+    initialLocation: Routes.roleSelection,
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -12,7 +23,31 @@ class AppRouter {
           return Scaffold(body: Center(child: Text("splash screen")));
         }, // SplashScreen
       ),
-    ],
+    
+  GoRoute(
+    path: Routes.signIn,
+    builder: (context, state) => BlocProvider(
+          create: (context) => SignInCubit(GetIt.I.get()),
+          child: const SignInFeatureScreen(),
+        ),
+  ),
+
+  GoRoute(
+    path: Routes.signUp,
+    builder: (context, state) => BlocProvider(
+          create: (context) => SignUpCubit(GetIt.I.get()),
+          child: const SignUpFeatureScreen(),
+        ),
+  ),
+
+  GoRoute(
+    path: Routes.roleSelection,
+    builder: (context, state) => BlocProvider(
+          create: (context) => RoleSelectionCubit(GetIt.I.get()),
+          child: const RoleSelectionFeatureScreen(),
+        ),
+  ),
+],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
