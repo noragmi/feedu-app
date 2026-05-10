@@ -10,15 +10,15 @@ import 'package:feedu/features/instructor_settings/presentation/pages/instructor
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:feedu/features/navigation_screen/presentation/cubit/navigation_screen_cubit.dart';
+import 'package:feedu/features/instructor_navigation_screen/presentation/cubit/instructor_navigation_screen_cubit.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get_it/get_it.dart';
 
-class NavigationScreenFeatureScreen extends HookWidget {
-  const NavigationScreenFeatureScreen({super.key});
+class InstructorNavigationScreenFeatureScreen extends HookWidget {
+  const InstructorNavigationScreenFeatureScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final _ = context.read<NavigationScreenCubit>();
+    final _ = context.read<InstructorNavigationScreenCubit>();
     final pageController = usePageController();
     final selectedIndex = useState(0);
     return Scaffold(
@@ -68,29 +68,29 @@ class NavigationScreenFeatureScreen extends HookWidget {
               icon: selectedIndex.value == 0
                   ? Icons.home_rounded
                   : Icons.home_outlined,
-              selectedColor: Color(0xFF5C3DBB),
-              unselectedColor: Color(0xFF5C3DBB),
+              selectedColor: Color(0xFF0065D0),
+              unselectedColor: Color(0xFF0065D0),
             ),
             CrystalNavigationBarItem(
               icon: selectedIndex.value == 1
                   ? Icons.pie_chart
                   : Icons.pie_chart_outline_sharp,
-              selectedColor: Color(0xFF5C3DBB),
-              unselectedColor: Color(0xFF5C3DBB),
+              selectedColor: Color(0xFF0065D0),
+              unselectedColor: Color(0xFF0065D0),
             ),
             CrystalNavigationBarItem(
               icon: selectedIndex.value == 2
                   ? Icons.notifications
                   : Icons.notifications_outlined,
-              selectedColor: Color(0xFF5C3DBB),
-              unselectedColor: Color(0xFF5C3DBB),
+              selectedColor: Color(0xFF0065D0),
+              unselectedColor: Color(0xFF0065D0),
             ),
             CrystalNavigationBarItem(
               icon: selectedIndex.value == 3
                   ? Icons.settings
                   : Icons.settings_outlined,
-              selectedColor: Color(0xFF5C3DBB),
-              unselectedColor: Color(0xFF5C3DBB),
+              selectedColor: Color(0xFF0065D0),
+              unselectedColor: Color(0xFF0065D0),
             ),
           ],
         ),

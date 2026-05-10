@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'navigation_screen_model.dart';
+part of 'instructor_navigation_screen_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator

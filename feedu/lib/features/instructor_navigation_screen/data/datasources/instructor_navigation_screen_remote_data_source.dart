@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:feedu/core/services/local_keys_service.dart';
-import 'package:feedu/features/navigation_screen/data/models/navigation_screen_model.dart';
+import 'package:feedu/features/instructor_navigation_screen/data/models/instructor_navigation_screen_model.dart';
 import 'package:feedu/core/errors/network_exceptions.dart';
 
 

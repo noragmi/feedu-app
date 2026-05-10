@@ -1,7 +1,7 @@
-import 'package:feedu/features/navigation_screen/domain/entities/navigation_screen_entity.dart';
+import 'package:feedu/features/instructor_navigation_screen/domain/entities/instructor_navigation_screen_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-part 'navigation_screen_model.freezed.dart';
-part 'navigation_screen_model.g.dart';
+part 'instructor_navigation_screen_model.freezed.dart';
+part 'instructor_navigation_screen_model.g.dart';
 
 @freezed
 abstract class NavigationScreenModel with _$NavigationScreenModel {
