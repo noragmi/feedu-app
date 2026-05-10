@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 extension StringExtensions on String {
   // ------------------------------------------------------------
   // VALIDATION
@@ -17,9 +19,7 @@ extension StringExtensions on String {
   }
 
   bool get isValidFullName {
-    return RegExp(
-      r'^[A-Za-z؀-ۿ]+(s+[A-Za-z؀-ۿ]+)+$',
-    ).hasMatch(trim());
+    return RegExp(r'^[A-Za-z؀-ۿ]+(s+[A-Za-z؀-ۿ]+)+$').hasMatch(trim());
   }
 
   String get capitalizeEachWord {
@@ -162,6 +162,17 @@ extension StringExtensions on String {
       return this;
     }
   }
+  // ------------------------------------------------------------
+  // CONVERTING
+  // ------------------------------------------------------------
+
+  Color toColor() {
+    //to support multiple formats
+    String hexColor = replaceAll('#', ' ');
+    //only if the color is of 6 digits we add FF for full opacity
+    if (hexColor.length == 6) {
+      hexColor = 'FF$hexColor';
+    }
+    return Color(int.parse('0x$hexColor'));
+  }
 }
-
-

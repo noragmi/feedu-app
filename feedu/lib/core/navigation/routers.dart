@@ -1,4 +1,9 @@
 class Routes {
   Routes._();
   static const String splash = '/';
+  static const String instructorHome = '/instructorHome';
+  static const String navigationScreen = '/navigationScreen';
+  static const String instructorDashboard = '/instructorDashboard';
+  static const String instructorNotifications = '/instructorNotifications';
+  static const String instructorSettings = '/instructorSettings';
 }
