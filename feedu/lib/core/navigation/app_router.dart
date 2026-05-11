@@ -13,6 +13,15 @@ import 'package:feedu/features/instructor_notifications/presentation/pages/instr
 import 'package:feedu/features/instructor_notifications/presentation/cubit/instructor_notifications_cubit.dart';
 import 'package:feedu/features/instructor_settings/presentation/pages/instructor_settings_feature_screen.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
+import 'package:feedu/features/post_task_screen/presentation/pages/post_task_screen_feature_screen.dart';
+import 'package:feedu/features/post_task_screen/presentation/cubit/post_task_screen_cubit.dart';
+import 'package:feedu/features/post_grade_first_screen/presentation/pages/post_grade_first_screen_feature_screen.dart';
+import 'package:feedu/features/post_grade_first_screen/presentation/cubit/post_grade_first_screen_cubit.dart';
+import 'package:feedu/features/post_grade_second_screen/presentation/pages/post_grade_second_screen_feature_screen.dart';
+import 'package:feedu/features/post_grade_second_screen/presentation/cubit/post_grade_second_screen_cubit.dart';
+
+
+
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -64,7 +73,31 @@ class AppRouter {
           child: const InstructorSettingsFeatureScreen(),
         ),
       ),
-    ],
+    
+  GoRoute(
+    path: Routes.postTaskScreen,
+    builder: (context, state) => BlocProvider(
+          create: (context) => PostTaskScreenCubit(GetIt.I.get()),
+          child: const PostTaskScreenFeatureScreen(),
+        ),
+  ),
+
+  GoRoute(
+    path: Routes.postGradeFirstScreen,
+    builder: (context, state) => BlocProvider(
+          create: (context) => PostGradeFirstScreenCubit(GetIt.I.get()),
+          child: const PostGradeFirstScreenFeatureScreen(),
+        ),
+  ),
+
+  GoRoute(
+    path: Routes.postGradeSecondScreen,
+    builder: (context, state) => BlocProvider(
+          create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
+          child: const PostGradeSecondScreenFeatureScreen(),
+        ),
+  ),
+],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

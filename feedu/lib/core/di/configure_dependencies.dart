@@ -6,6 +6,9 @@ import 'package:feedu/features/instructor_navigation_screen/di/instructor_naviga
 import 'package:feedu/features/instructor_dashboard/di/instructor_dashboard_di.dart';
 import 'package:feedu/features/instructor_notifications/di/instructor_notifications_di.dart';
 import 'package:feedu/features/instructor_settings/di/instructor_settings_di.dart';
+import 'package:feedu/features/post_task_screen/di/post_task_screen_di.dart';
+import 'package:feedu/features/post_grade_first_screen/di/post_grade_first_screen_di.dart';
+import 'package:feedu/features/post_grade_second_screen/di/post_grade_second_screen_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -22,4 +25,7 @@ Future<void> configureDependencies() async {
     configureInstructorDashboard(getIt);
     configureInstructorNotifications(getIt);
     configureInstructorSettings(getIt);
+    configurePostTaskScreen(getIt);
+    configurePostGradeFirstScreen(getIt);
+    configurePostGradeSecondScreen(getIt);
 }

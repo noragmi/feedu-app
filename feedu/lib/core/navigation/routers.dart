@@ -6,4 +6,7 @@ class Routes {
   static const String instructorDashboard = '/instructorDashboard';
   static const String instructorNotifications = '/instructorNotifications';
   static const String instructorSettings = '/instructorSettings';
+  static const String postTaskScreen = '/postTaskScreen';
+  static const String postGradeFirstScreen = '/postGradeFirstScreen';
+  static const String postGradeSecondScreen = '/postGradeSecondScreen';
 }
