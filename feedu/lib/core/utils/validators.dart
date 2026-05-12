@@ -13,7 +13,7 @@ class Validators {
     return null;
   }
 
-  
+
 static String? validatePassword(String? value) {
   if (value == null || value.trim().isEmpty) {
     return 'Password is required';
@@ -55,6 +55,19 @@ static String? validatePassword(String? value) {
     return null;
   }
 
+
+  static String? validateMatchingPassword( { required String passwordOne ,required  String passwordTwo }){
+    if (passwordTwo.isEmpty) {
+        return 'Confirm password is required';
+    }
+   if (passwordOne != passwordTwo) {
+    return 'Passwords do not match';
+  }
+return null;
+
+
+  }
+
   static String? validateMinLength(String? value, int minLength) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -65,7 +78,7 @@ static String? validatePassword(String? value) {
     return null;
   }
 
-  // add limitation for the id not char and not more then 10 number dont excpt the duble 
+  // add limitation for the id not char and not more then 10 number dont except  the double 
    static String? validateIdFormat(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';

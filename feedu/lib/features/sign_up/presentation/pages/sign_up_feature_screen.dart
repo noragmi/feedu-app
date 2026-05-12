@@ -2,7 +2,7 @@ import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/core/utils/validators.dart';
 import 'package:feedu/features/role_selection/presentation/widgets/back_ground_card.dart';
 import 'package:feedu/features/sign_in/presentation/widgets/button_for_sign.dart';
-import 'package:feedu/features/sign_up/presentation/widgets/password_rules_text.dart';
+import 'package:feedu/features/sign_up/presentation/widgets/information_password_widget.dart';
 import 'package:feedu/features/sign_up/presentation/widgets/sign_up_widget.dart';
 import 'package:feedu/features/sign_up/presentation/widgets/text_bottun_sign.dart';
 import 'package:feedu/features/sign_up/presentation/widgets/text_changable.dart';
@@ -82,7 +82,8 @@ class SignUpFeatureScreen extends StatelessWidget {
                           controller: nationalIdController,
                           keyboardType: TextInputType.number,
                           textInputAction: TextInputAction.next,
-                          validator: Validators.validateIdFormat, // need a id limitation
+                          validator: Validators
+                              .validateIdFormat, // need a id limitation
                           obscureText: false,
                         ),
 
@@ -102,6 +103,7 @@ class SignUpFeatureScreen extends StatelessWidget {
 
                         SignUpWidget(
                           label: "Password",
+                          optionalWidget: InformationPasswordWidget(),
                           hint: "",
                           controller: passwordController,
                           obscureText: true,
@@ -109,7 +111,7 @@ class SignUpFeatureScreen extends StatelessWidget {
                           validator: Validators.validatePassword,
                         ),
 
-                        const SizedBox(height: 14),
+                        Gap(12),
 
                         SignUpWidget(
                           label: "Confirm Password",
@@ -117,12 +119,15 @@ class SignUpFeatureScreen extends StatelessWidget {
                           controller: confirmPasswordController,
                           obscureText: true,
                           textInputAction: TextInputAction.done,
-                          validator: Validators.validatePassword,// chick if its good or not 
+                          validator: (value) {
+                            return Validators.validateMatchingPassword(
+                              passwordOne: passwordController.text,
+                              passwordTwo: value ?? '',
+                            );
+                          }, // chick if its good or not
                         ),
-                        PasswordRulesText(),
 
-
-//here text filed for the ruls in the password 
+                        //here text filed for the ruls in the password
                         Gap(12),
                         TextChangable(), //Rich text for the policy
 
@@ -130,16 +135,18 @@ class SignUpFeatureScreen extends StatelessWidget {
                         ButtonForSign(
                           text: "Sign In",
                           onPressed: () {
+                            if (!formKey.currentState!.validate()) {
+                              return;
+                            }
                             context.push(Routes.roleSelection);
                           },
                         ),
-
-                
-
+                        Gap(1),
                         TextBottunSign(
                           generalText: 'Already have an account?',
                           textToClick: 'Sign In',
                           onPressed: () {
+                            FocusScope.of(context).unfocus();
                             context.go(Routes.signIn);
                           },
                         ),

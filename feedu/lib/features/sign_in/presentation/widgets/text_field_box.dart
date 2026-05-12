@@ -12,6 +12,7 @@ class TextFieldBox extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
   final TextInputAction? textInputAction;
+  // not used yet 
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +62,7 @@ class TextFieldBox extends StatelessWidget {
 
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(
+              borderSide:  BorderSide(
                 color: Color.fromARGB(0, 187, 118, 255),
                 width: 1.5,
               ),
@@ -69,7 +70,7 @@ class TextFieldBox extends StatelessWidget {
 
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(
+              borderSide:  BorderSide(
                 color: Colors.red,
               ),
             ),

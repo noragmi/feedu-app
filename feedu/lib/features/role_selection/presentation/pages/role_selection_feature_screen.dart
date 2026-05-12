@@ -1,9 +1,9 @@
 import 'package:feedu/core/navigation/routers.dart';
+import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:feedu/features/role_selection/presentation/widgets/back_ground_card.dart';
 import 'package:feedu/features/role_selection/presentation/widgets/role_selection_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
