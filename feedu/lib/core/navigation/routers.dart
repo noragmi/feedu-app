@@ -6,4 +6,5 @@ class Routes {
   static const String instructorDashboard = '/instructorDashboard';
   static const String instructorNotifications = '/instructorNotifications';
   static const String instructorSettings = '/instructorSettings';
+  static const String studentHome = '/studentHome';
 }
