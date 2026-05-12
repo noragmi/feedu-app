@@ -9,4 +9,5 @@ class Routes {
   static const String postTaskScreen = '/postTaskScreen';
   static const String postGradeFirstScreen = '/postGradeFirstScreen';
   static const String postGradeSecondScreen = '/postGradeSecondScreen';
+  static const String postGradeThirdScreen = '/postGradeThirdScreen';
 }

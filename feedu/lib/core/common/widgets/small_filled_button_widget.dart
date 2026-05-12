@@ -13,7 +13,7 @@ class SmallFilledButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () {},
+      onPressed: onPressed,
       style: FilledButton.styleFrom(
         backgroundColor: isStudent ? Color(0xFF5C3DBB) : Color(0xFF0065D0),
       ),

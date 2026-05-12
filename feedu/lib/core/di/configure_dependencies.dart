@@ -9,6 +9,7 @@ import 'package:feedu/features/instructor_settings/di/instructor_settings_di.dar
 import 'package:feedu/features/post_task_screen/di/post_task_screen_di.dart';
 import 'package:feedu/features/post_grade_first_screen/di/post_grade_first_screen_di.dart';
 import 'package:feedu/features/post_grade_second_screen/di/post_grade_second_screen_di.dart';
+import 'package:feedu/features/post_grade_third_screen/di/post_grade_third_screen_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -28,4 +29,5 @@ Future<void> configureDependencies() async {
     configurePostTaskScreen(getIt);
     configurePostGradeFirstScreen(getIt);
     configurePostGradeSecondScreen(getIt);
+    configurePostGradeThirdScreen(getIt);
 }

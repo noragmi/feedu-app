@@ -19,6 +19,9 @@ import 'package:feedu/features/post_grade_first_screen/presentation/pages/post_g
 import 'package:feedu/features/post_grade_first_screen/presentation/cubit/post_grade_first_screen_cubit.dart';
 import 'package:feedu/features/post_grade_second_screen/presentation/pages/post_grade_second_screen_feature_screen.dart';
 import 'package:feedu/features/post_grade_second_screen/presentation/cubit/post_grade_second_screen_cubit.dart';
+import 'package:feedu/features/post_grade_third_screen/presentation/pages/post_grade_third_screen_feature_screen.dart';
+import 'package:feedu/features/post_grade_third_screen/presentation/cubit/post_grade_third_screen_cubit.dart';
+
 
 
 
@@ -95,6 +98,14 @@ class AppRouter {
     builder: (context, state) => BlocProvider(
           create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
           child: const PostGradeSecondScreenFeatureScreen(),
+        ),
+  ),
+
+  GoRoute(
+    path: Routes.postGradeThirdScreen,
+    builder: (context, state) => BlocProvider(
+          create: (context) => PostGradeThirdScreenCubit(GetIt.I.get()),
+          child: const PostGradeThirdScreenFeatureScreen(),
         ),
   ),
 ],
