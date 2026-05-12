@@ -6,6 +6,11 @@ import 'package:feedu/features/sign_in/di/sign_in_di.dart';
 import 'package:feedu/features/sign_up/di/sign_up_di.dart';
 import 'package:feedu/features/forgetpassword/di/forgetpassword_di.dart';
 import 'package:feedu/features/dashboard_instructor/di/dashboard_instructor_di.dart';
+import 'package:feedu/features/instructor_home/di/instructor_home_di.dart';
+import 'package:feedu/features/instructor_navigation_screen/di/instructor_navigation_screen_di.dart';
+import 'package:feedu/features/instructor_dashboard/di/instructor_dashboard_di.dart';
+import 'package:feedu/features/instructor_notifications/di/instructor_notifications_di.dart';
+import 'package:feedu/features/instructor_settings/di/instructor_settings_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -22,4 +27,9 @@ Future<void> configureDependencies() async {
     configureRoleSelection(getIt);
     configureForgetpassword(getIt);
     configureDashboardInstructor(getIt);
+    configureInstructorHome(getIt);
+    configureNavigationScreen(getIt);
+    configureInstructorDashboard(getIt);
+    configureInstructorNotifications(getIt);
+    configureInstructorSettings(getIt);
 }

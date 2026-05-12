@@ -7,12 +7,12 @@ class TapbarDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 12,
+        horizontal: 12,
+        vertical: 8,
       ),
 
       child: Container(
-        height: 56,
+        height: 30,
 
         padding: const EdgeInsets.all(5),
 
@@ -28,7 +28,7 @@ class TapbarDashboard extends StatelessWidget {
           indicatorSize: TabBarIndicatorSize.tab,
 
           indicator: BoxDecoration(
-            color: Colors.white.withOpacity(.25),
+            color: Colors.white.withValues( alpha: .25),
 
             borderRadius: BorderRadius.circular(24),
           ),

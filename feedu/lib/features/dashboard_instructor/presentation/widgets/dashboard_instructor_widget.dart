@@ -12,10 +12,16 @@ class DashboardInstructorWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment:CrossAxisAlignment.center,
       children: [
+        //here i pass the filter to change 
+       
+         Text('data'),
          SkillBreakdownFeatureWidget(),
+         Text('data'),
             GradeStudentFeatureWidget(),
+             Text('data2'),
             //performance grade for each student
             PerformanceFeatureWidget(),
+            Text('data3'),
      
       ],
     );

@@ -6,4 +6,9 @@ class Routes {
   static const String roleSelection = '/roleSelection';
   static const String forgetpassword = '/forgetpassword';
   static const String dashboardInstructor = '/dashboardInstructor';
+  static const String instructorHome = '/instructorHome';
+  static const String navigationScreen = '/navigationScreen';
+  static const String instructorDashboard = '/instructorDashboard';
+  static const String instructorNotifications = '/instructorNotifications';
+  static const String instructorSettings = '/instructorSettings';
 }

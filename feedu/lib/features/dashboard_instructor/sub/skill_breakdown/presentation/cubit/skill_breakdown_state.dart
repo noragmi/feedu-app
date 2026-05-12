@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:feedu/features/dashboard_instructor/sub/skill_breakdown/domain/entities/skill_breakdown_entity.dart';
 
 abstract class SkillBreakdownState extends Equatable {
   const SkillBreakdownState();
@@ -8,7 +9,20 @@ abstract class SkillBreakdownState extends Equatable {
 }
 
 class SkillBreakdownInitialState extends SkillBreakdownState {}
-class SkillBreakdownSuccessState extends SkillBreakdownState {}
+ 
+class SkillBreakdownLoadingState extends SkillBreakdownState {}
+
+//class SkillBreakdownSuccessState extends SkillBreakdownState {}
+class SkillBreakdownSuccessState extends SkillBreakdownState {
+  final List<SkillBreakdownEntity> skills;
+
+  const SkillBreakdownSuccessState({
+    required this.skills,
+  });
+
+  @override
+  List<Object?> get props => [skills];
+}
 
 class SkillBreakdownErrorState extends SkillBreakdownState {
   final String message;

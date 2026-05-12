@@ -19,6 +19,6 @@ abstract class GradeStudentModel with _$GradeStudentModel {
 
 extension GradeStudentModelMapper on GradeStudentModel {
   GradeStudentEntity toEntity() {
-    return GradeStudentEntity(id: id, firstName: firstName, lastName: lastName);
+    return GradeStudentEntity(id: id ,status: '', grade: id, projectName: '', type: '');// temporary to test 
   }
   }

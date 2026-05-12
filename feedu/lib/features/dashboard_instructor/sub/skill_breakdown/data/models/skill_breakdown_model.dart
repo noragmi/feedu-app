@@ -19,6 +19,6 @@ abstract class SkillBreakdownModel with _$SkillBreakdownModel {
 
 extension SkillBreakdownModelMapper on SkillBreakdownModel {
   SkillBreakdownEntity toEntity() {
-    return SkillBreakdownEntity(id: id, firstName: firstName, lastName: lastName);
+    return SkillBreakdownEntity(id: id, title: '', percentage: id, weeklyChange: id, isUp: true ,);
   }
   }

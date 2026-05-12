@@ -12,12 +12,24 @@ class GradeStudentCubit extends Cubit<GradeStudentState> {
     result.when(
       (success) {
         //here is when success result
+           emit(
+        GradeStudentSuccessState(
+          item: success,
+        ),
+      );
       },
       (whenError) {
+            emit(
+        GradeStudentErrorState(
+          message: whenError.message,
+        ),
+      );
        //here is when error result
       },
     );
   }
+  
+  
 
   @override
   Future<void> close() {
