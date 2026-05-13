@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:feedu/core/constants/app_colors.dart';
+import 'package:sizer/sizer.dart';
 
 class SettingsSectionWidget extends StatelessWidget {
   const SettingsSectionWidget({super.key});
@@ -7,18 +8,24 @@ class SettingsSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Settings', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
+          SizedBox(height: 1.h),
           _SettingsRow(
             icon: Icons.dark_mode_outlined,
             label: 'Dark Mode',
-            trailing: Switch(value: false, onChanged: (_) {}),
+            trailing: Switch(
+              value: false,
+              onChanged: (_) {},
+              thumbColor: WidgetStateProperty.all(Colors.white),
+              trackColor: WidgetStateProperty.all(Colors.grey.shade300),
+              trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+            ),
           ),
-          const Divider(),
+          Divider(color: Colors.grey.shade300),
           _SettingsRow(
             icon: Icons.language_outlined,
             label: 'Language',
@@ -32,7 +39,7 @@ class SettingsSectionWidget extends StatelessWidget {
               onChanged: (_) {},
             ),
           ),
-          const Divider(),
+          Divider(color: Colors.grey.shade300),
           _SettingsRow(
             icon: Icons.notifications_outlined,
             label: 'Notifications',
@@ -59,8 +66,8 @@ class _SettingsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, color: AppColors.textSecondary),
-        const SizedBox(width: 16),
+        Icon(icon, color: AppColors.textSecondary, size: 5.w),
+        SizedBox(width: 4.w),
         Expanded(
           child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
         ),

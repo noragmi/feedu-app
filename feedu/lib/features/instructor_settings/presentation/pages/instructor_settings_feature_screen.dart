@@ -8,6 +8,7 @@ import 'package:feedu/features/instructor_settings/presentation/widgets/settings
 import 'package:feedu/features/instructor_settings/presentation/widgets/about_section_widget.dart';
 import 'package:feedu/features/instructor_settings/presentation/widgets/logout_button_widget.dart';
 import 'package:gap/gap.dart';
+import 'package:sizer/sizer.dart';
 
 class InstructorSettingsFeatureScreen extends StatelessWidget {
   const InstructorSettingsFeatureScreen({super.key});
@@ -17,27 +18,22 @@ class InstructorSettingsFeatureScreen extends StatelessWidget {
     final _ = context.read<InstructorSettingsCubit>();
 
     return Scaffold(
-      appBar: CustomAppBarWidget(
-        isStudent: false,
-        canNavigateBack: false,
-        content: ProfileHeaderWidget(),
-      ),
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ProfileHeaderWidget(),
-              Gap(16),
+              ProfileHeaderWidget(),
+              Gap(2.h),
               InfoSectionWidget(),
-              Gap(16),
+              Gap(2.h),
               SettingsSectionWidget(),
-              Gap(16),
+              Gap(2.h),
               AboutSectionWidget(),
-              Gap(24),
+              Gap(3.h),
               LogoutButtonWidget(),
-              Gap(32),
+              Gap(4.h),
             ],
           ),
         ),

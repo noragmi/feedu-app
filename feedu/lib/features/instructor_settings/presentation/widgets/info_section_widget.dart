@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:feedu/core/constants/app_colors.dart';
 import 'package:gap/gap.dart';
+import 'package:sizer/sizer.dart';
 
 class InfoSectionWidget extends StatelessWidget {
   const InfoSectionWidget({super.key});
@@ -8,11 +9,11 @@ class InfoSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Column(
         children: [
           _InfoRow(label: 'Email', value: 'fahadalazmi@tuwaiq.edu.sa'),
-          const Divider(),
+          Divider(color: Colors.grey.shade300),
           _InfoRow(label: 'Created at', value: 'Jan 18, 2020'),
         ],
       ),
@@ -29,7 +30,7 @@ class _InfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: 1.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
