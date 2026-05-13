@@ -7,6 +7,7 @@ import 'package:feedu/features/instructor_dashboard/di/instructor_dashboard_di.d
 import 'package:feedu/features/instructor_notifications/di/instructor_notifications_di.dart';
 import 'package:feedu/features/instructor_settings/di/instructor_settings_di.dart';
 import 'package:feedu/features/student_settings/di/student_settings_di.dart';
+import 'package:feedu/features/student_dashboard/di/student_dashboard_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -24,4 +25,5 @@ Future<void> configureDependencies() async {
     configureInstructorNotifications(getIt);
     configureInstructorSettings(getIt);
     configureStudentSettings(getIt);
+    configureStudentDashboard(getIt);
 }
