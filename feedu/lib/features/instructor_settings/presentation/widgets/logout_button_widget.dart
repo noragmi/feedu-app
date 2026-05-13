@@ -10,20 +10,21 @@ class LogoutButtonWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Container(
+        width: double.infinity,
         decoration: BoxDecoration(
           border: Border.all(color: AppColors.error.withAlpha(60)),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: ListTile(
-          leading: const Icon(Icons.logout, color: AppColors.error),
-          title: Text(
+        child: TextButton.icon(
+          onPressed: () {},
+          icon: const Icon(Icons.logout, color: AppColors.error),
+          label: Text(
             'Log Out',
             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               color: AppColors.error,
               fontWeight: FontWeight.w600,
             ),
           ),
-          onTap: () {},
         ),
       ),
     );
