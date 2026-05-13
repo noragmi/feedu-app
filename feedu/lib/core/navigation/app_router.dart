@@ -13,10 +13,12 @@ import 'package:feedu/features/instructor_notifications/presentation/pages/instr
 import 'package:feedu/features/instructor_notifications/presentation/cubit/instructor_notifications_cubit.dart';
 import 'package:feedu/features/instructor_settings/presentation/pages/instructor_settings_feature_screen.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
+import 'package:feedu/features/student_settings/presentation/pages/student_settings_feature_screen.dart';
+import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.navigationScreen,
+    initialLocation: Routes.studentSettings,
     routes: [
       GoRoute(
         path: Routes.splash,
@@ -62,6 +64,14 @@ class AppRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => InstructorSettingsCubit(GetIt.I.get()),
           child: const InstructorSettingsFeatureScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: Routes.studentSettings,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentSettingsCubit(GetIt.I.get()),
+          child: const StudentSettingsFeatureScreen(),
         ),
       ),
     ],
