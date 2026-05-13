@@ -17,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
 import '../network/dio_client.dart' as _i667;
 import '../services/local_keys_service.dart' as _i945;
+import '../services/secure_supabase_storage.dart' as _i319;
 import 'third_part.dart' as _i423;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -27,6 +28,9 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final thirdPartyConfig = _$ThirdPartyConfig();
+    gh.singleton<_i319.SecureSupabaseStorage>(
+      () => _i319.SecureSupabaseStorage(),
+    );
     gh.lazySingleton<_i792.GetStorage>(() => thirdPartyConfig.storage);
     gh.lazySingleton<_i454.SupabaseClient>(
       () => thirdPartyConfig.supabaseClient,

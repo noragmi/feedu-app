@@ -17,7 +17,10 @@ class LocalKeysService {
 
   // User Preferences
   final String userName = 'user_name';
+  final String userRole = 'user_role';
   final String userEmail = 'user_email';
   final String userAvatar = 'user_avatar';
+  final String userFirstName = 'user_first_name';
+  final String userLastName = 'user_last_name';
+  final String userNationalId = 'user_national_id';
 }
-

@@ -1,5 +1,6 @@
-import 'package:get_it/get_it.dart';
 import 'package:feedu/core/di/configure_dependencies.config.dart';
+import 'package:feedu/features/role_selection/di/role_selection_di.dart';
+import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:feedu/features/instructor_home/di/instructor_home_di.dart';
 import 'package:feedu/features/instructor_navigation_screen/di/instructor_navigation_screen_di.dart';
@@ -10,6 +11,11 @@ import 'package:feedu/features/post_task_screen/di/post_task_screen_di.dart';
 import 'package:feedu/features/post_grade_first_screen/di/post_grade_first_screen_di.dart';
 import 'package:feedu/features/post_grade_second_screen/di/post_grade_second_screen_di.dart';
 import 'package:feedu/features/post_grade_third_screen/di/post_grade_third_screen_di.dart';
+import 'package:feedu/features/sign_in/di/sign_in_di.dart';
+import 'package:feedu/features/sign_up/di/sign_up_di.dart';
+import 'package:feedu/features/forget_password/di/forget_password_di.dart';
+import 'package:feedu/features/dashboard_instructor/di/dashboard_instructor_di.dart';
+import 'package:feedu/features/splash/di/splash_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -30,4 +36,10 @@ Future<void> configureDependencies() async {
     configurePostGradeFirstScreen(getIt);
     configurePostGradeSecondScreen(getIt);
     configurePostGradeThirdScreen(getIt);
+    configureSignIn(getIt);
+    configureSignUp(getIt);
+    configureRoleSelection(getIt);
+    configureForgetPassword(getIt);
+    configureDashboardInstructor(getIt);
+    configureSplash(getIt);
 }

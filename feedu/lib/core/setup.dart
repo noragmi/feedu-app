@@ -1,3 +1,4 @@
+import 'package:feedu/core/services/secure_supabase_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -9,6 +10,7 @@ Future<void> setup() async {
   await Supabase.initialize(
     url: dotenv.env['url_supabase'].toString(),
     anonKey: dotenv.env['key_supabase'].toString(),
+    authOptions: FlutterAuthClientOptions(pkceAsyncStorage: SecureSupabaseStorage())
   );
   //----------------------------------------------------------------------------
   await GetStorage.init();
