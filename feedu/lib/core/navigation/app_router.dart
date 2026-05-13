@@ -18,7 +18,7 @@ import 'package:feedu/features/student_home/presentation/cubit/student_home_cubi
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.studentHome,
+    initialLocation: Routes.navigationScreen,
     routes: [
       GoRoute(
         path: Routes.splash,
