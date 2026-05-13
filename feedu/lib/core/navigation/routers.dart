@@ -8,4 +8,5 @@ class Routes {
   static const String instructorSettings = '/instructorSettings';
   static const String studentSettings = '/studentSettings';
   static const String studentDashboard = '/studentDashboard';
+  static const String studentHome = '/studentHome';
 }

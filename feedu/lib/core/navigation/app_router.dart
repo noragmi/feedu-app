@@ -17,6 +17,8 @@ import 'package:feedu/features/student_settings/presentation/pages/student_setti
 import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
 import 'package:feedu/features/student_dashboard/presentation/pages/student_dashboard_feature_screen.dart';
 import 'package:feedu/features/student_dashboard/presentation/cubit/student_dashboard_cubit.dart';
+import 'package:feedu/features/student_home/presentation/pages/student_home_feature_screen.dart';
+import 'package:feedu/features/student_home/presentation/cubit/student_home_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -81,7 +83,13 @@ class AppRouter {
         path: Routes.studentDashboard,
         builder: (context, state) => BlocProvider(
           create: (context) => StudentDashboardCubit(GetIt.I.get()),
-          child: const StudentDashboardFeatureScreen(),
+          child: const StudentDashboardFeatureScreen(),)),
+
+         GoRoute(  
+        path: Routes.studentHome,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentHomeCubit(GetIt.I.get()),
+          child: const StudentHomeFeatureScreen(),
         ),
       ),
     ],
