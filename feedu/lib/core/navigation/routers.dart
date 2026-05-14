@@ -15,4 +15,9 @@ class Routes {
   static const String roleSelection = '/roleSelection';
   static const String forgetPassword = '/forgetPassword';
   static const String dashboardInstructor = '/dashboardInstructor';
+  static const String studentSettings = '/studentSettings';
+  static const String studentDashboard = '/studentDashboard';
+  static const String studentHome = '/studentHome';
+  static const String studentNavigationScreen = '/studentNavigationScreen';
+  static const String studentNotifications = '/studentNotifications';
 }

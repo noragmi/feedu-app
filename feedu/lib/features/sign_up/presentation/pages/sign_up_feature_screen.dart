@@ -35,8 +35,8 @@ class SignUpFeatureScreen extends HookWidget {
           switch (state) {
             case SignUpSuccessState _:
               context.go(
-                Routes.instructorNavigationScreen,
-              ); //replace with student navigation screen
+                Routes.studentNavigationScreen,
+              ); 
               break;
             case SignUpErrorState _:
               context.showSnackBar(state.message, isError: true);
@@ -142,6 +142,7 @@ class SignUpFeatureScreen extends HookWidget {
                               if (!formKey.currentState!.validate()) {
                                 return;
                               }
+                              print("Before cubit");
                               cubit.signUpMethod(
                                 email: emailController.text,
                                 password: passwordController
@@ -150,6 +151,7 @@ class SignUpFeatureScreen extends HookWidget {
                                 lastName: lastNameController.text,
                                 nationalId: nationalIdController.text,
                               );
+                              print("After cubit");
                             },
                           ),
                           Gap(1),

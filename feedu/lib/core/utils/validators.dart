@@ -85,9 +85,9 @@ class Validators {
     if (value.length < 10) {
       return 'Must be 10 numbers';
     } else if (value.length == 10) {
-      final phoneRegex = RegExp(r'^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-s./0-9]*$');
+      final phoneRegex = RegExp(r'^\d+$');
       if (phoneRegex.hasMatch(value)) {
-        return 'correct';
+        return null;
       }
     }
     return null;

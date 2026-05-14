@@ -17,10 +17,10 @@ import 'package:go_router/go_router.dart';
 
 class SignInFeatureScreen extends HookWidget {
   const SignInFeatureScreen({super.key});
-
+  // final bool isStudent;
   @override
   Widget build(BuildContext context) {
-    final user = GetIt.I.get<UserService>();
+    final user = GetIt.I.get<UserService>(); //change this later !!
     final formKey = GlobalKey<FormState>();
     final cubit = context.read<SignInCubit>();
     final emailController = useTextEditingController();
@@ -35,8 +35,8 @@ class SignInFeatureScreen extends HookWidget {
                 context.go(Routes.instructorNavigationScreen);
               } else {
                 context.go(
-                  Routes.instructorNavigationScreen,
-                ); //route to student navigation screen
+                  Routes.studentNavigationScreen,
+                ); 
               }
               break;
             case SignInErrorState _:

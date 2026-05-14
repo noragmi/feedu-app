@@ -33,6 +33,16 @@ import 'package:feedu/features/dashboard_instructor/presentation/pages/dashboard
 import 'package:feedu/features/dashboard_instructor/presentation/cubit/dashboard_instructor_cubit.dart';
 import 'package:feedu/features/splash/presentation/pages/splash_feature_screen.dart';
 import 'package:feedu/features/splash/presentation/cubit/splash_cubit.dart';
+import 'package:feedu/features/student_settings/presentation/pages/student_settings_feature_screen.dart';
+import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
+import 'package:feedu/features/student_dashboard/presentation/pages/student_dashboard_feature_screen.dart';
+import 'package:feedu/features/student_dashboard/presentation/cubit/student_dashboard_cubit.dart';
+import 'package:feedu/features/student_home/presentation/pages/student_home_feature_screen.dart';
+import 'package:feedu/features/student_home/presentation/cubit/student_home_cubit.dart';
+import 'package:feedu/features/student_navigation_screen/presentation/pages/student_navigation_screen_feature_screen.dart';
+import 'package:feedu/features/student_navigation_screen/presentation/cubit/student_navigation_screen_cubit.dart';
+import 'package:feedu/features/student_notifications/presentation/pages/student_notifications_feature_screen.dart';
+import 'package:feedu/features/student_notifications/presentation/cubit/student_notifications_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -83,6 +93,13 @@ class AppRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => PostTaskScreenCubit(GetIt.I.get()),
           child: const PostTaskScreenFeatureScreen(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.studentSettings,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentSettingsCubit(GetIt.I.get()),
+          child: const StudentSettingsFeatureScreen(),
         ),
       ),
 
@@ -152,6 +169,36 @@ class AppRouter {
         builder: (context, state) => BlocProvider(
           create: (context) => SplashCubit(GetIt.I.get()),
           child: const SplashFeatureScreen(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.studentDashboard,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentDashboardCubit(GetIt.I.get()),
+          child: const StudentDashboardFeatureScreen(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.studentHome,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentHomeCubit(GetIt.I.get()),
+          child: const StudentHomeFeatureScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: Routes.studentNavigationScreen,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentNavigationScreenCubit(GetIt.I.get()),
+          child: const StudentNavigationScreenFeatureScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: Routes.studentNotifications,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StudentNotificationsCubit(GetIt.I.get()),
+          child: const StudentNotificationsFeatureScreen(),
         ),
       ),
     ],

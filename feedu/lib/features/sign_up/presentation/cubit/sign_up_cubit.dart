@@ -14,6 +14,7 @@ class SignUpCubit extends Cubit<SignUpState> {
     required String lastName,
     required String nationalId,
   }) async {
+    print("Before Signup");
     final result = await _signUpUseCase.signUp(
       email: email,
       password: password,
@@ -21,6 +22,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       lastName: lastName,
       nationalId: nationalId,
     );
+    print("After Signup");
     result.when(
       (success) {
         //here is when success result

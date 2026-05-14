@@ -7,11 +7,13 @@ class CustomAppBarWidget extends StatelessWidget
     super.key,
     required this.isStudent,
     this.content,
-    required this.canNavigateBack,
+    required this.canNavigateBack, this.centerTitle, this.leading,
   });
   final bool isStudent;
   final Widget? content;
   final bool canNavigateBack;
+  final bool? centerTitle;
+  final Widget? leading;
   @override
   Size get preferredSize => Size.fromHeight(100);
   @override
@@ -27,13 +29,13 @@ class CustomAppBarWidget extends StatelessWidget
               iconSize: 32,
               icon: Icon(Icons.arrow_back_rounded, color: Colors.white),
             )
-          : SizedBox.shrink(),
+          : leading,
       backgroundColor: isStudent ? Color(0xFF5C3DBB) : Color(0xFF0065D0),
       shape: RoundedRectangleBorder(
         borderRadius: .vertical(bottom: Radius.circular(32)),
       ),
       title: Padding(padding: .only(top: 10, right: 16), child: content),
-      centerTitle: true,
+      centerTitle: centerTitle  ?? true
     );
   }
 }

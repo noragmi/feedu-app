@@ -16,6 +16,12 @@ import 'package:feedu/features/sign_up/di/sign_up_di.dart';
 import 'package:feedu/features/forget_password/di/forget_password_di.dart';
 import 'package:feedu/features/dashboard_instructor/di/dashboard_instructor_di.dart';
 import 'package:feedu/features/splash/di/splash_di.dart';
+import 'package:feedu/features/student_settings/di/student_settings_di.dart';
+import 'package:feedu/features/student_dashboard/di/student_dashboard_di.dart';
+import 'package:feedu/features/student_home/di/student_home_di.dart';
+import 'package:feedu/features/student_navigation_screen/di/student_navigation_screen_di.dart';
+import 'package:feedu/features/student_notifications/di/student_notifications_di.dart';
+
 
 @InjectableInit(
   initializerName: 'init', 
@@ -42,4 +48,9 @@ Future<void> configureDependencies() async {
     configureForgetPassword(getIt);
     configureDashboardInstructor(getIt);
     configureSplash(getIt);
+    configureStudentSettings(getIt);
+    configureStudentDashboard(getIt);
+    configureStudentHome(getIt);
+    configureStudentNavigationScreen(getIt);
+    configureStudentNotifications(getIt);
 }
