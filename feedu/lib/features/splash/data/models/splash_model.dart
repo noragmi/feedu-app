@@ -1,23 +1,21 @@
-import 'package:feedu/features/splash/domain/entities/splash_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:feedu/features/splash/domain/entities/splash_entity.dart';
+
 part 'splash_model.freezed.dart';
 part 'splash_model.g.dart';
 
 @freezed
 abstract class SplashModel with _$SplashModel {
-  const factory SplashModel({
-  required bool isLoggedIn,
-  required String? userRole,
-    
-  }) = _SplashModel;
+  // We use a private constructor to allow us to define custom methods like toEntity()
+  const SplashModel._();
 
-  factory SplashModel.fromJson(Map<String, Object?> json) => _$SplashModelFromJson(json);
+  const factory SplashModel({required bool isLoggedIn, required String role}) =
+      _SplashModel;
+
+  // Factory for JSON serialization
+  factory SplashModel.fromJson(Map<String, dynamic> json) =>
+      _$SplashModelFromJson(json);
+
+  // Mapping to the Domain Entity
+  SplashEntity toEntity() => SplashEntity(isLoggedIn: isLoggedIn, role: role);
 }
-
-
-
-extension SplashModelMapper on SplashModel {
-  SplashEntity toEntity() {
-    return SplashEntity(isLoggedIn: isLoggedIn,userRole: userRole);
-  }
-  }

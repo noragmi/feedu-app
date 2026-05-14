@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:feedu/features/splash/domain/entities/splash_entity.dart';
 
 abstract class SplashState extends Equatable {
   const SplashState();
@@ -10,22 +9,22 @@ abstract class SplashState extends Equatable {
 
 class SplashInitialState extends SplashState {}
 
-class SplashLoadingState extends SplashState {}
+class SplashLoggedInState extends SplashState {
+  final String role;
 
-class SplashAuthenticatedState extends SplashState {
-  final SplashEntity user;
+  const SplashLoggedInState({required this.role});
 
-  const SplashAuthenticatedState({required this.user});
   @override
-  List<Object?> get props => [user];
+  List<Object?> get props => [role];
 }
 
-class SplashUnauthenticatedState extends SplashState {}
+class SplashNotLoggedInState extends SplashState {}
 
 class SplashErrorState extends SplashState {
   final String message;
+
   const SplashErrorState({required this.message});
+
   @override
   List<Object?> get props => [message];
 }
-

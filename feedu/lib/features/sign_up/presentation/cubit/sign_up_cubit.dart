@@ -7,14 +7,28 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   SignUpCubit(this._signUpUseCase) : super(SignUpInitialState());
 
-  Future<void> getSignUpMethod() async {
-    final result = await _signUpUseCase.getSignUp();
+  Future<void> signUpMethod({
+    required String email,
+    required String password,
+    required String firstName,
+    required String lastName,
+    required String nationalId,
+  }) async {
+    final result = await _signUpUseCase.signUp(
+      email: email,
+      password: password,
+      firstName: firstName,
+      lastName: lastName,
+      nationalId: nationalId,
+    );
     result.when(
       (success) {
         //here is when success result
+        emit(SignUpSuccessState(user: success));
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(SignUpErrorState(message: whenError.message));
       },
     );
   }

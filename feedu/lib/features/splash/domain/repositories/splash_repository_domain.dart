@@ -3,5 +3,5 @@ import 'package:feedu/core/errors/failure.dart';
 import 'package:feedu/features/splash/domain/entities/splash_entity.dart';
 
 abstract class SplashRepositoryDomain {
-    Future<Result<SplashEntity, Failure>> getSplash();
+    Future<Result<SplashEntity, Failure>> checkStatus();
 }

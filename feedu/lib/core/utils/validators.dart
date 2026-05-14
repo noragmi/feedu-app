@@ -6,36 +6,35 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Email is required';
     }
-    final emailRegex = RegExp(r'^[w-.]+@([w-]+.)+[w-]{2,4}$');
+    final emailRegex = RegExp(r'^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$');
     if (!emailRegex.hasMatch(value)) {
       return 'Invalid email address';
     }
     return null;
   }
 
+  static String? validatePassword(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Password is required';
+    }
 
-static String? validatePassword(String? value) {
-  if (value == null || value.trim().isEmpty) {
-    return 'Password is required';
+    // At least 8 characters
+    if (value.length < 8) {
+      return 'Password must be at least 8 characters long';
+    }
+
+    // At least one uppercase letter
+    if (!RegExp(r'[A-Z]').hasMatch(value)) {
+      return 'Password must contain at least one uppercase letter';
+    }
+
+    // At least one number
+    if (!RegExp(r'[0-9]').hasMatch(value)) {
+      return 'Password must contain at least one number';
+    }
+
+    return null;
   }
-
-  // At least 8 characters
-  if (value.length < 8) {
-    return 'Password must be at least 8 characters long';
-  }
-
-  // At least one uppercase letter
-  if (!RegExp(r'[A-Z]').hasMatch(value)) {
-    return 'Password must contain at least one uppercase letter';
-  }
-
-  // At least one number
-  if (!RegExp(r'[0-9]').hasMatch(value)) {
-    return 'Password must contain at least one number';
-  }
-
-  return null;
-}
 
   static String? validatePhone(String? value) {
     if (value == null || value.isEmpty) {
@@ -55,17 +54,17 @@ static String? validatePassword(String? value) {
     return null;
   }
 
-
-  static String? validateMatchingPassword( { required String passwordOne ,required  String passwordTwo }){
+  static String? validateMatchingPassword({
+    required String passwordOne,
+    required String passwordTwo,
+  }) {
     if (passwordTwo.isEmpty) {
-        return 'Confirm password is required';
+      return 'Confirm password is required';
     }
-   if (passwordOne != passwordTwo) {
-    return 'Passwords do not match';
-  }
-return null;
-
-
+    if (passwordOne != passwordTwo) {
+      return 'Passwords do not match';
+    }
+    return null;
   }
 
   static String? validateMinLength(String? value, int minLength) {
@@ -78,18 +77,18 @@ return null;
     return null;
   }
 
-  // add limitation for the id not char and not more then 10 number dont except  the double 
-   static String? validateIdFormat(String? value) {
+  // add limitation for the id not char and not more then 10 number dont except  the double
+  static String? validateIdFormat(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
     }
-    if (value.length < 10 ) {
+    if (value.length < 10) {
       return 'Must be 10 numbers';
-    }else if(value.length==10){ 
-       final phoneRegex = RegExp(r'^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-s./0-9]*$');
-    if (phoneRegex.hasMatch(value)) {
-      return 'correct';
-    }
+    } else if (value.length == 10) {
+      final phoneRegex = RegExp(r'^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-s./0-9]*$');
+      if (phoneRegex.hasMatch(value)) {
+        return 'correct';
+      }
     }
     return null;
   }

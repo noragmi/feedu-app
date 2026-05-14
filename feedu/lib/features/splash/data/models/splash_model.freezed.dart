@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SplashModel {
 
- bool get isLoggedIn; String? get userRole;
+ bool get isLoggedIn; String get role;
 /// Create a copy of SplashModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SplashModelCopyWith<SplashModel> get copyWith => _$SplashModelCopyWithImpl<Spla
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SplashModel&&(identical(other.isLoggedIn, isLoggedIn) || other.isLoggedIn == isLoggedIn)&&(identical(other.userRole, userRole) || other.userRole == userRole));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SplashModel&&(identical(other.isLoggedIn, isLoggedIn) || other.isLoggedIn == isLoggedIn)&&(identical(other.role, role) || other.role == role));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isLoggedIn,userRole);
+int get hashCode => Object.hash(runtimeType,isLoggedIn,role);
 
 @override
 String toString() {
-  return 'SplashModel(isLoggedIn: $isLoggedIn, userRole: $userRole)';
+  return 'SplashModel(isLoggedIn: $isLoggedIn, role: $role)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $SplashModelCopyWith<$Res>  {
   factory $SplashModelCopyWith(SplashModel value, $Res Function(SplashModel) _then) = _$SplashModelCopyWithImpl;
 @useResult
 $Res call({
- bool isLoggedIn, String? userRole
+ bool isLoggedIn, String role
 });
 
 
@@ -65,11 +65,11 @@ class _$SplashModelCopyWithImpl<$Res>
 
 /// Create a copy of SplashModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoggedIn = null,Object? userRole = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoggedIn = null,Object? role = null,}) {
   return _then(_self.copyWith(
 isLoggedIn: null == isLoggedIn ? _self.isLoggedIn : isLoggedIn // ignore: cast_nullable_to_non_nullable
-as bool,userRole: freezed == userRole ? _self.userRole : userRole // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -154,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoggedIn,  String? userRole)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoggedIn,  String role)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SplashModel() when $default != null:
-return $default(_that.isLoggedIn,_that.userRole);case _:
+return $default(_that.isLoggedIn,_that.role);case _:
   return orElse();
 
 }
@@ -175,10 +175,10 @@ return $default(_that.isLoggedIn,_that.userRole);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoggedIn,  String? userRole)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoggedIn,  String role)  $default,) {final _that = this;
 switch (_that) {
 case _SplashModel():
-return $default(_that.isLoggedIn,_that.userRole);case _:
+return $default(_that.isLoggedIn,_that.role);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +195,10 @@ return $default(_that.isLoggedIn,_that.userRole);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoggedIn,  String? userRole)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoggedIn,  String role)?  $default,) {final _that = this;
 switch (_that) {
 case _SplashModel() when $default != null:
-return $default(_that.isLoggedIn,_that.userRole);case _:
+return $default(_that.isLoggedIn,_that.role);case _:
   return null;
 
 }
@@ -209,12 +209,12 @@ return $default(_that.isLoggedIn,_that.userRole);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _SplashModel implements SplashModel {
-  const _SplashModel({required this.isLoggedIn, required this.userRole});
+class _SplashModel extends SplashModel {
+  const _SplashModel({required this.isLoggedIn, required this.role}): super._();
   factory _SplashModel.fromJson(Map<String, dynamic> json) => _$SplashModelFromJson(json);
 
 @override final  bool isLoggedIn;
-@override final  String? userRole;
+@override final  String role;
 
 /// Create a copy of SplashModel
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +229,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SplashModel&&(identical(other.isLoggedIn, isLoggedIn) || other.isLoggedIn == isLoggedIn)&&(identical(other.userRole, userRole) || other.userRole == userRole));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SplashModel&&(identical(other.isLoggedIn, isLoggedIn) || other.isLoggedIn == isLoggedIn)&&(identical(other.role, role) || other.role == role));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isLoggedIn,userRole);
+int get hashCode => Object.hash(runtimeType,isLoggedIn,role);
 
 @override
 String toString() {
-  return 'SplashModel(isLoggedIn: $isLoggedIn, userRole: $userRole)';
+  return 'SplashModel(isLoggedIn: $isLoggedIn, role: $role)';
 }
 
 
@@ -249,7 +249,7 @@ abstract mixin class _$SplashModelCopyWith<$Res> implements $SplashModelCopyWith
   factory _$SplashModelCopyWith(_SplashModel value, $Res Function(_SplashModel) _then) = __$SplashModelCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoggedIn, String? userRole
+ bool isLoggedIn, String role
 });
 
 
@@ -266,11 +266,11 @@ class __$SplashModelCopyWithImpl<$Res>
 
 /// Create a copy of SplashModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoggedIn = null,Object? userRole = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoggedIn = null,Object? role = null,}) {
   return _then(_SplashModel(
 isLoggedIn: null == isLoggedIn ? _self.isLoggedIn : isLoggedIn // ignore: cast_nullable_to_non_nullable
-as bool,userRole: freezed == userRole ? _self.userRole : userRole // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

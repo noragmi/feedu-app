@@ -11,7 +11,7 @@ class SplashUseCase {
 
   SplashUseCase(this._repositoryData);
 
-   Future<Result<SplashEntity, Failure>> getSplash() async {
-    return _repositoryData.getSplash();
+   Future<Result<SplashEntity, Failure>> checkStatus() async {
+    return _repositoryData.checkStatus();
   }
 }

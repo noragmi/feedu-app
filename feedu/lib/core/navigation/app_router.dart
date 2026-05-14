@@ -36,7 +36,7 @@ import 'package:feedu/features/splash/presentation/cubit/splash_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.roleSelection,
+    initialLocation: Routes.splash,
     routes: [
       GoRoute(
         path: Routes.instructorHome,

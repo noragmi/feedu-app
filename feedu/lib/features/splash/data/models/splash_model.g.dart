@@ -8,11 +8,8 @@ part of 'splash_model.dart';
 
 _SplashModel _$SplashModelFromJson(Map<String, dynamic> json) => _SplashModel(
   isLoggedIn: json['isLoggedIn'] as bool,
-  userRole: json['userRole'] as String?,
+  role: json['role'] as String,
 );
 
 Map<String, dynamic> _$SplashModelToJson(_SplashModel instance) =>
-    <String, dynamic>{
-      'isLoggedIn': instance.isLoggedIn,
-      'userRole': instance.userRole,
-    };
+    <String, dynamic>{'isLoggedIn': instance.isLoggedIn, 'role': instance.role};

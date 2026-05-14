@@ -1,6 +1,4 @@
 import 'package:any_image_view/any_image_view.dart';
-import 'package:feedu/core/common/enums/role_enum.dart';
-import 'package:feedu/core/extensions/context_extensions.dart';
 import 'package:feedu/core/extensions/font_extensions.dart';
 import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/core/widgets/loading_widget.dart';
@@ -20,25 +18,25 @@ class SplashFeatureScreen extends StatelessWidget {
       body: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) async {
           switch (state) {
-            case SplashAuthenticatedState _:
-              if (state.user.userRole?.toLowerCase() ==
-                  Role.instructor.name.toLowerCase()) {
+            case SplashLoggedInState _:
+              if (state.role == 'instructor') {
                 await Future.delayed(Duration(milliseconds: 2000));
                 if (context.mounted) {
                   context.go(Routes.instructorNavigationScreen);
                 }
               } else {
-                context.go(
-                  Routes.postTaskScreen,
-                ); //replace with Routes.studentNavigationScreen
+                context.go(Routes.instructorNavigationScreen);
               }
-            case SplashUnauthenticatedState _:
+              break;
+            case SplashNotLoggedInState _:
               await Future.delayed(Duration(milliseconds: 2000));
               if (context.mounted) {
                 context.go(Routes.roleSelection);
               }
+              break;
             case SplashErrorState _:
-              context.showSnackBar(state.message, isError: true);
+              context.go(Routes.roleSelection);
+              break;
           }
         },
         child: SafeArea(

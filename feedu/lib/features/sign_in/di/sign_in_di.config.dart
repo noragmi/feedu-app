@@ -9,8 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
-import 'package:feedu/core/services/secure_supabase_storage.dart' as _i589;
+import 'package:feedu/core/services/user_service.dart' as _i452;
 import 'package:feedu/features/sign_in/data/datasources/sign_in_remote_data_source.dart'
     as _i851;
 import 'package:feedu/features/sign_in/data/repositories/sign_in_repository_data.dart'
@@ -32,9 +31,8 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i851.BaseSignInRemoteDataSource>(
       () => _i851.SignInRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
         gh<_i454.SupabaseClient>(),
-        gh<_i589.SecureSupabaseStorage>(),
+        gh<_i452.UserService>(),
       ),
     );
     gh.lazySingleton<_i91.SignInRepositoryDomain>(

@@ -5,24 +5,19 @@ import 'package:feedu/features/splash/presentation/cubit/splash_state.dart';
 class SplashCubit extends Cubit<SplashState> {
   final SplashUseCase _splashUseCase;
 
-  SplashCubit(this._splashUseCase) : super(SplashInitialState());
+  SplashCubit(this._splashUseCase) : super(SplashInitialState()) {
+    checkStatus();
+  }
 
-  Future<void> getSplashMethod() async {
-    final result = await _splashUseCase.getSplash();
-    result.when(
-      (success) {
-        //here is when success result
-        if (success.isLoggedIn) {
-          emit(SplashAuthenticatedState(user: success));
-        } else {
-          emit(SplashUnauthenticatedState());
-        }
-      },
-      (whenError) {
-       //here is when error result
-       emit(SplashErrorState(message: whenError.message));
-      },
-    );
+  Future<void> checkStatus() async {
+    final result = await _splashUseCase.checkStatus();
+    result.when((success) {
+      if (success.isLoggedIn) {
+        emit(SplashLoggedInState(role: success.role));
+      } else {
+        emit(SplashNotLoggedInState());
+      }
+    }, (error) => emit(SplashErrorState(message: error.message)));
   }
 
   @override
