@@ -7,7 +7,10 @@ import 'package:feedu/features/manage_class_room/presentation/widgets/manage_cla
 import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/pages/create_classroom_feature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get_it/get_it.dart';
+
+enum ClassroomFilter { all, active, inactive }
 
 class ManageClassRoomFeatureScreen extends StatelessWidget {
   const ManageClassRoomFeatureScreen({super.key});
@@ -132,49 +135,132 @@ class _ManageClassRoomBody extends StatelessWidget {
   }
 }
 
-class _ClassroomsListView extends StatelessWidget {
+class _ClassroomsListView extends HookWidget {
   final List<ClassroomEntity> classrooms;
   const _ClassroomsListView({required this.classrooms});
 
   @override
   Widget build(BuildContext context) {
+    final filter = useState(ClassroomFilter.all);
+
+    final filtered = classrooms.where((c) {
+      switch (filter.value) {
+        case ClassroomFilter.all:
+          return true;
+        case ClassroomFilter.active:
+          return c.isActive;
+        case ClassroomFilter.inactive:
+          return !c.isActive;
+      }
+    }).toList();
+
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: const [
-              _FilterPill(label: 'Inactive', isSelected: false),
-              SizedBox(width: 8),
-              _FilterPill(label: 'Active', isSelected: false),
-              SizedBox(width: 8),
-              _FilterPill(label: 'All', isSelected: true),
+            children: [
+              _FilterPill(
+                label: 'Inactive',
+                isSelected: filter.value == ClassroomFilter.inactive,
+                onTap: () => filter.value = ClassroomFilter.inactive,
+              ),
+              const SizedBox(width: 8),
+              _FilterPill(
+                label: 'Active',
+                isSelected: filter.value == ClassroomFilter.active,
+                onTap: () => filter.value = ClassroomFilter.active,
+              ),
+              const SizedBox(width: 8),
+              _FilterPill(
+                label: 'All',
+                isSelected: filter.value == ClassroomFilter.all,
+                onTap: () => filter.value = ClassroomFilter.all,
+              ),
             ],
           ),
         ),
         Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
-            itemCount: classrooms.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final c = classrooms[index];
-              return ClassroomCardWidget(
-                title: c.name,
-                batchInfo: _formatBatchInfo(c),
-                studentsLabel: c.isActive
-                    ? 'students enrolled'
-                    : 'students • Completed',
-                isActive: c.isActive,
-              );
-            },
-          ),
+          child: filtered.isEmpty
+              ? Center(
+                  child: Text(
+                    'No classrooms match this filter',
+                    style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
+                  itemCount: filtered.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final c = filtered[index];
+                    return Dismissible(
+                      key: ValueKey(c.id),
+                      direction: DismissDirection.endToStart,
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: const Icon(
+                          Icons.delete,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                      ),
+                      confirmDismiss: (_) async {
+                        return await showDialog<bool>(
+                          context: context,
+                          builder: (dialogContext) => AlertDialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            title: const Text('Delete Classroom'),
+                            content: Text(
+                              'Are you sure you want to delete "${c.name}"?',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(dialogContext, false),
+                                child: const Text('Cancel'),
+                              ),
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(dialogContext, true),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.red,
+                                ),
+                                child: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      onDismissed: (_) {
+                        context.read<ManageClassRoomCubit>().deleteClassroom(
+                          c.id,
+                        );
+                      },
+                      child: ClassroomCardWidget(
+                        title: c.name,
+                        batchInfo: _formatBatchInfo(c),
+                        studentsLabel: c.isActive
+                            ? 'students enrolled'
+                            : 'students • Completed',
+                        isActive: c.isActive,
+                      ),
+                    );
+                  },
+                ),
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
-            'Showing ${classrooms.length} of ${classrooms.length} classrooms',
+            'Showing ${filtered.length} of ${classrooms.length} classrooms',
             style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
           ),
         ),
@@ -207,23 +293,32 @@ class _ClassroomsListView extends StatelessWidget {
 class _FilterPill extends StatelessWidget {
   final String label;
   final bool isSelected;
-  const _FilterPill({required this.label, required this.isSelected});
+  final VoidCallback onTap;
+  const _FilterPill({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? Colors.white : Colors.transparent,
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isSelected ? Colors.black : Colors.grey.shade700,
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.transparent,
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.black : Colors.grey.shade700,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ),
     );

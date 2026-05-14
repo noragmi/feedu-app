@@ -13,4 +13,8 @@ class ClassroomUseCase {
   Future<Result<List<ClassroomEntity>, Failure>> getClassrooms() {
     return _repository.getClassrooms();
   }
+
+  Future<Result<void, Failure>> deleteClassroom(String id) {
+    return _repository.deleteClassroom(id);
+  }
 }

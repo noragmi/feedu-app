@@ -6,6 +6,7 @@ import 'package:feedu/core/errors/network_exceptions.dart';
 
 abstract class BaseManageClassRoomRemoteDataSource {
   Future<List<ClassroomModel>> getClassrooms();
+  Future<void> deleteClassroom(String id);
 }
 
 @LazySingleton(as: BaseManageClassRoomRemoteDataSource)
@@ -24,6 +25,15 @@ class ManageClassRoomRemoteDataSource
       return (response as List)
           .map((json) => ClassroomModel.fromJson(json as Map<String, Object?>))
           .toList();
+    } catch (error) {
+      throw FailureExceptions.getException(error);
+    }
+  }
+
+  @override
+  Future<void> deleteClassroom(String id) async {
+    try {
+      await _supabase.from('bootcamps').delete().eq('id', id);
     } catch (error) {
       throw FailureExceptions.getException(error);
     }

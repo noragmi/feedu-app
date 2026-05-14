@@ -22,4 +22,16 @@ class ManageClassRoomCubit extends Cubit<ManageClassRoomState> {
       },
     );
   }
+
+  Future<void> deleteClassroom(String id) async {
+    final result = await _classroomUseCase.deleteClassroom(id);
+    result.when(
+      (success) {
+        getClassrooms();
+      },
+      (failure) {
+        emit(ManageClassRoomErrorState(message: failure.message));
+      },
+    );
+  }
 }
