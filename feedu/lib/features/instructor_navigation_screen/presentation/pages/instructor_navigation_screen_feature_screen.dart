@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:feedu/features/instructor_navigation_screen/presentation/cubit/instructor_navigation_screen_cubit.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get_it/get_it.dart';
-
+// there is problem if the navigation bar should  not be in the content 
 class InstructorNavigationScreenFeatureScreen extends HookWidget {
   const InstructorNavigationScreenFeatureScreen({super.key});
   @override

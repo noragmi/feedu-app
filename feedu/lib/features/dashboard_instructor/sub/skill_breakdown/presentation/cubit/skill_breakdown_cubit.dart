@@ -22,9 +22,9 @@ class SkillBreakdownCubit extends Cubit<SkillBreakdownState> {
   Future<void> getSkillBreakdownMethod() async {
     emit(SkillBreakdownLoadingState());
 
-    await Future.delayed(
-      const Duration(milliseconds: 500),
-    );
+    // await Future.delayed(
+    //   const Duration(milliseconds: 500),
+    // );
 
     final skills = [
       SkillBreakdownEntity(

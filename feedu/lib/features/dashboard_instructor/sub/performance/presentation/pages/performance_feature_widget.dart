@@ -1,5 +1,8 @@
+import 'package:feedu/features/dashboard_instructor/sub/performance/presentation/pages/bar_char_widget.dart';
+import 'package:feedu/features/dashboard_instructor/sub/performance/presentation/pages/buttoum_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:get_it/get_it.dart';
 import 'package:feedu/features/dashboard_instructor/sub/performance/presentation/cubit/performance_cubit.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -7,6 +10,7 @@ import 'package:flutter/material.dart';
 
 class PerformanceFeatureWidget extends StatelessWidget {
   const PerformanceFeatureWidget({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -14,36 +18,37 @@ class PerformanceFeatureWidget extends StatelessWidget {
     final scores = [95.0, 86.0, 95.0, 80.0, 86.0, 86.0, 86.0, 80.0];
 
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding:  EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+         Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Text(
-                'Last 8 weeks',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.grey,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
+               Text(
                 'Weekly Performance',
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              Text(
+                'Last 8 weeks',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              
             ],
           ),
 
-          const SizedBox(height: 16),
+       Gap(16),
 
           Container(
-            padding: const EdgeInsets.all(16),
+            padding:  EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(22),
@@ -51,80 +56,21 @@ class PerformanceFeatureWidget extends StatelessWidget {
             ),
             child: Column(
               children: [
-                SizedBox(
-                  height: 170,
-                  child: BarChart(
-                    BarChartData(
-                      maxY: 100,
-                      minY: 0,
-                      gridData: const FlGridData(show: false),
-                      borderData: FlBorderData(show: false),
-                      titlesData: FlTitlesData(
-                        leftTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false),
-                        ),
-                        rightTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false),
-                        ),
-                        topTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false),
-                        ),
-                        bottomTitles: AxisTitles(
-                          sideTitles: SideTitles(
-                            showTitles: true,
-                            reservedSize: 32,
-                            getTitlesWidget: (value, meta) {
-                              final index = value.toInt();
+             
+             BarCharWidget(scores: scores, weeks: weeks,),
+             Divider(color: Colors.grey.withValues(alpha: 0.08)),
 
-                              if (index < 0 || index >= weeks.length) {
-                                return const SizedBox();
-                              }
+           Gap(9),
 
-                              return Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: Text(
-                                  weeks[index],
-                                  style: const TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      barGroups: List.generate(scores.length, (index) {
-                        return BarChartGroupData(
-                          x: index,
-                          barRods: [
-                            BarChartRodData(
-                              toY: scores[index],
-                              width: 34,
-                              color: index == 0
-                                  ? const Color(0xff0B74D1)
-                                  : const Color(0xffCDEAFF),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ],
-                        );
-                      }),
-                    ),
-                  ),
-                ),
-
-                Divider(color: Colors.grey.shade300),
-
-                const SizedBox(height: 12),
-
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _InfoItem(value: '4% ↑', title: 'Trend', color: Color(0xff0B74D1)),
-                    _InfoItem(value: '83', title: 'Lowest', color: Colors.orange),
-                    _InfoItem(value: '88', title: 'Average', color: Colors.green),
-                    _InfoItem(value: '95', title: 'Best', color: Color(0xff0B74D1)),
+
+                    //changable not const it must be ranged 
+                    BottomText(value: '4% ↑', title: 'Trend', color: Color.fromARGB(255, 11, 116, 209)),
+                    BottomText(value: '83', title: 'Lowest', color: Color.fromARGB(255, 255, 152, 0)),
+                    BottomText(value: '88', title: 'Average', color:  Color.fromARGB(255, 76, 175, 80)),
+                    BottomText(value: '95', title: 'Best', color: Color.fromARGB(255, 11, 116, 209)),
                   ],
                 ),
               ],
@@ -136,41 +82,7 @@ class PerformanceFeatureWidget extends StatelessWidget {
   }
 }
 
-class _InfoItem extends StatelessWidget {
-  const _InfoItem({
-    required this.value,
-    required this.title,
-    required this.color,
-  });
 
-  final String value;
-  final String title;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            color: color,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(
-          title,
-          style: const TextStyle(
-            color: Colors.grey,
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
-  }
-}
 /*
 class PerformanceFeatureWidget extends StatelessWidget {
   const PerformanceFeatureWidget({super.key});

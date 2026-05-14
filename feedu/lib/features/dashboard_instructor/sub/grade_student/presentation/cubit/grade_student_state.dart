@@ -12,7 +12,7 @@ class GradeStudentInitialState extends GradeStudentState {}
 //class GradeStudentSuccessState extends GradeStudentState {}
 
 class GradeStudentSuccessState extends GradeStudentState {
-  final GradeStudentEntity item;
+  final List<GradeStudentEntity> item;
 
   const GradeStudentSuccessState({
     required this.item,

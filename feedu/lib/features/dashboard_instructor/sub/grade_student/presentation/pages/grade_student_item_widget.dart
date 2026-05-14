@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:feedu/features/dashboard_instructor/sub/grade_student/domain/entities/grade_student_entity.dart';
+import 'package:gap/gap.dart';
 
 class GradeStudentItemWidget extends StatelessWidget {
   const GradeStudentItemWidget({
@@ -32,31 +33,33 @@ class GradeStudentItemWidget extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(width: 20),
+   Gap(8),
 
         Text(
           item.grade.toString(),
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
             color: Color(0xff198754),
           ),
         ),
 
-        const Spacer(),
+    
 
         Text(
           item.projectName,
-          style: const TextStyle(
-            fontSize: 20,
+          style:  TextStyle(
+            fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
         ),
 
-        const SizedBox(width: 14),
+    Gap(10),
+
+    // need customwidget it reapeted  think dana do it 
 
         Container(
-          padding: const EdgeInsets.symmetric(
+          padding:  EdgeInsets.symmetric(
             horizontal: 14,
             vertical: 10,
           ),
@@ -66,7 +69,7 @@ class GradeStudentItemWidget extends StatelessWidget {
           ),
           child: Text(
             item.type,
-            style: const TextStyle(
+            style:  TextStyle(
               color: Colors.orange,
               fontWeight: FontWeight.w700,
             ),

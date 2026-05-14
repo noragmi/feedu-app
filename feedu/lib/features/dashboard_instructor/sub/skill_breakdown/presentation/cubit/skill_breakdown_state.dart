@@ -12,7 +12,6 @@ class SkillBreakdownInitialState extends SkillBreakdownState {}
  
 class SkillBreakdownLoadingState extends SkillBreakdownState {}
 
-//class SkillBreakdownSuccessState extends SkillBreakdownState {}
 class SkillBreakdownSuccessState extends SkillBreakdownState {
   final List<SkillBreakdownEntity> skills;
 

@@ -12,6 +12,8 @@ class InstructorDashboardFeatureScreen extends StatelessWidget {
     final _ = context.read<InstructorDashboardCubit>();
 
     return Scaffold(
+        extendBody: true,
+          
       appBar: CustomAppBarWidget(
         isStudent: false,
         canNavigateBack: false,
