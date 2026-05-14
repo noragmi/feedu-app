@@ -43,6 +43,9 @@ import 'package:feedu/features/student_navigation_screen/presentation/pages/stud
 import 'package:feedu/features/student_navigation_screen/presentation/cubit/student_navigation_screen_cubit.dart';
 import 'package:feedu/features/student_notifications/presentation/pages/student_notifications_feature_screen.dart';
 import 'package:feedu/features/student_notifications/presentation/cubit/student_notifications_cubit.dart';
+import 'package:feedu/features/manage_class_room/presentation/pages/manage_class_room_feature_screen.dart';
+import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
+
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -204,7 +207,15 @@ class AppRouter {
           child: const StudentNotificationsFeatureScreen(),
         ),
       ),
-    ],
+    
+  GoRoute(
+    path: Routes.manageClassRoom,
+    builder: (context, state) => BlocProvider(
+          create: (context) => ManageClassRoomCubit(GetIt.I.get()),
+          child: const ManageClassRoomFeatureScreen(),
+        ),
+  ),
+],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

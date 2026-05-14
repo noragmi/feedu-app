@@ -20,4 +20,5 @@ class Routes {
   static const String studentHome = '/studentHome';
   static const String studentNavigationScreen = '/studentNavigationScreen';
   static const String studentNotifications = '/studentNotifications';
+  static const String manageClassRoom = '/manageClassRoom';
 }

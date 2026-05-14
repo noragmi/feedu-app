@@ -21,6 +21,7 @@ import 'package:feedu/features/student_dashboard/di/student_dashboard_di.dart';
 import 'package:feedu/features/student_home/di/student_home_di.dart';
 import 'package:feedu/features/student_navigation_screen/di/student_navigation_screen_di.dart';
 import 'package:feedu/features/student_notifications/di/student_notifications_di.dart';
+import 'package:feedu/features/manage_class_room/di/manage_class_room_di.dart';
 
 
 @InjectableInit(
@@ -53,4 +54,5 @@ Future<void> configureDependencies() async {
     configureStudentHome(getIt);
     configureStudentNavigationScreen(getIt);
     configureStudentNotifications(getIt);
+    configureManageClassRoom(getIt);
 }
