@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
 class CreateClassroomFeatureWidget extends StatelessWidget {
   const CreateClassroomFeatureWidget({super.key});
@@ -19,7 +20,6 @@ class CreateClassroomFeatureWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Drag handle
             Center(
               child: Container(
                 width: 40,
@@ -37,19 +37,16 @@ class CreateClassroomFeatureWidget extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // Name
             const _FormLabel('Name'),
             const SizedBox(height: 6),
             const _BootcampTextField(hint: 'e.g., Flutter Bootcamp'),
             const SizedBox(height: 16),
 
-            // Description
             const _FormLabel('Description / Batch'),
             const SizedBox(height: 6),
             const _BootcampTextField(hint: 'e.g., Batch 7'),
             const SizedBox(height: 16),
 
-            // Dates
             Row(
               children: [
                 Expanded(
@@ -77,7 +74,6 @@ class CreateClassroomFeatureWidget extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Buttons
             Row(
               children: [
                 Expanded(
@@ -168,19 +164,24 @@ class _BootcampTextField extends StatelessWidget {
   }
 }
 
-class _DateField extends StatelessWidget {
+class _DateField extends HookWidget {
   const _DateField();
 
   @override
   Widget build(BuildContext context) {
+    final selectedDate = useState<DateTime?>(null);
+
     return InkWell(
       onTap: () async {
-        await showDatePicker(
+        final picked = await showDatePicker(
           context: context,
-          initialDate: DateTime.now(),
+          initialDate: selectedDate.value ?? DateTime.now(),
           firstDate: DateTime(2020),
           lastDate: DateTime(2030),
         );
+        if (picked != null) {
+          selectedDate.value = picked;
+        }
       },
       borderRadius: BorderRadius.circular(12),
       child: Container(
@@ -195,8 +196,15 @@ class _DateField extends StatelessWidget {
             Icon(Icons.calendar_today, size: 16, color: Colors.grey.shade600),
             const SizedBox(width: 8),
             Text(
-              'Pick',
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+              selectedDate.value != null
+                  ? '${selectedDate.value!.day}/${selectedDate.value!.month}/${selectedDate.value!.year}'
+                  : 'Pick',
+              style: TextStyle(
+                color: selectedDate.value != null
+                    ? Colors.black
+                    : Colors.grey.shade600,
+                fontSize: 14,
+              ),
             ),
           ],
         ),

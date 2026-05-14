@@ -1,87 +1,41 @@
 import 'package:feedu/core/common/widgets/custom_app_bar_widget.dart';
+import 'package:feedu/features/manage_class_room/domain/entities/classroom_entity.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
+import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_state.dart';
 import 'package:feedu/features/manage_class_room/presentation/widgets/classroom_card_widget.dart';
 import 'package:feedu/features/manage_class_room/presentation/widgets/manage_class_room_app_bar_widget.dart';
 import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/pages/create_classroom_feature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 
 class ManageClassRoomFeatureScreen extends StatelessWidget {
   const ManageClassRoomFeatureScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final _ = context.read<ManageClassRoomCubit>();
-
-    return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
-      appBar: CustomAppBarWidget(
-        isStudent: false,
-        canNavigateBack: true,
-        content: const ManageClassRoomAppBarWidget(),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openCreateClassroomSheet(context),
-        backgroundColor: const Color(0xFF0065D0),
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('New', style: TextStyle(fontWeight: FontWeight.bold)),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                _FilterPill(label: 'Inactive', isSelected: false),
-                const SizedBox(width: 8),
-                _FilterPill(label: 'Active', isSelected: false),
-                const SizedBox(width: 8),
-                _FilterPill(label: 'All', isSelected: true),
-              ],
+    return BlocProvider(
+      create: (_) => GetIt.I.get<ManageClassRoomCubit>()..getClassrooms(),
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF9FAFB),
+        appBar: CustomAppBarWidget(
+          isStudent: false,
+          canNavigateBack: true,
+          content: const ManageClassRoomAppBarWidget(),
+        ),
+        floatingActionButton: Builder(
+          builder: (context) => FloatingActionButton.extended(
+            onPressed: () => _openCreateClassroomSheet(context),
+            backgroundColor: const Color(0xFF0065D0),
+            foregroundColor: Colors.white,
+            icon: const Icon(Icons.add),
+            label: const Text(
+              'New',
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
-              children: const [
-                ClassroomCardWidget(
-                  title: 'Flutter Bootcamp',
-                  batchInfo: 'Batch 7 • Jan–May 2026 • 17 weeks',
-                  studentsLabel: 'students enrolled 12',
-                  isActive: true,
-                  inviteCode: 'TW-F7K2',
-                  joinRequests: [
-                    JoinRequestData(name: 'Layla Al-Harbi', initials: 'LA'),
-                    JoinRequestData(name: 'Wael Al-Zahrani', initials: 'WA'),
-                  ],
-                ),
-                SizedBox(height: 12),
-                ClassroomCardWidget(
-                  title: 'Flutter Bootcamp',
-                  batchInfo: 'Batch 6 • Sep–Jan 2026 • 17 weeks',
-                  studentsLabel: 'students • Completed 14',
-                  isActive: false,
-                ),
-                SizedBox(height: 12),
-                ClassroomCardWidget(
-                  title: 'Flutter Bootcamp',
-                  batchInfo: 'Batch 5 • May–Sep 2025 • 17 weeks',
-                  studentsLabel: 'students • Completed 11',
-                  isActive: false,
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Text(
-              'Showing 3 of 7 classrooms',
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
-            ),
-          ),
-        ],
+        ),
+        body: const _ManageClassRoomBody(),
       ),
     );
   }
@@ -93,8 +47,156 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (context) => const CreateClassroomFeatureWidget(),
+      builder: (_) => const CreateClassroomFeatureWidget(),
     );
+  }
+}
+
+class _ManageClassRoomBody extends StatelessWidget {
+  const _ManageClassRoomBody();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ManageClassRoomCubit, ManageClassRoomState>(
+      builder: (context, state) {
+        if (state is ManageClassRoomLoadingState ||
+            state is ManageClassRoomInitialState) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (state is ManageClassRoomErrorState) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Colors.red.shade400,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    state.message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey.shade700),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        if (state is ManageClassRoomSuccessState) {
+          if (state.classrooms.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.school_outlined,
+                      size: 48,
+                      color: Colors.grey.shade400,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'No classrooms yet',
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Tap "New" to create your first one',
+                      style: TextStyle(
+                        color: Colors.grey.shade500,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+          return _ClassroomsListView(classrooms: state.classrooms);
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+}
+
+class _ClassroomsListView extends StatelessWidget {
+  final List<ClassroomEntity> classrooms;
+  const _ClassroomsListView({required this.classrooms});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: const [
+              _FilterPill(label: 'Inactive', isSelected: false),
+              SizedBox(width: 8),
+              _FilterPill(label: 'Active', isSelected: false),
+              SizedBox(width: 8),
+              _FilterPill(label: 'All', isSelected: true),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
+            itemCount: classrooms.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final c = classrooms[index];
+              return ClassroomCardWidget(
+                title: c.name,
+                batchInfo: _formatBatchInfo(c),
+                studentsLabel: c.isActive
+                    ? 'students enrolled'
+                    : 'students • Completed',
+                isActive: c.isActive,
+              );
+            },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+            'Showing ${classrooms.length} of ${classrooms.length} classrooms',
+            style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _formatBatchInfo(ClassroomEntity c) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final start = months[c.startDate.month - 1];
+    final end = months[c.endDate.month - 1];
+    final year = c.endDate.year;
+    return '${c.description} • $start–$end $year • ${c.durationWeeks} weeks';
   }
 }
 

@@ -14,10 +14,12 @@ import 'package:feedu/features/manage_class_room/data/datasources/manage_class_r
     as _i147;
 import 'package:feedu/features/manage_class_room/data/repositories/manage_class_room_repository_data.dart'
     as _i54;
-import 'package:feedu/features/manage_class_room/domain/repositories/manage_class_room_repository_domain.dart'
-    as _i1073;
-import 'package:feedu/features/manage_class_room/domain/use_cases/manage_class_room_use_case.dart'
-    as _i838;
+import 'package:feedu/features/manage_class_room/domain/repositories/classroom_repository.dart'
+    as _i569;
+import 'package:feedu/features/manage_class_room/domain/use_cases/classroom_use_case.dart'
+    as _i1070;
+import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart'
+    as _i200;
 import 'package:feedu/features/manage_class_room/sub/create_classroom/data/datasources/create_classroom_remote_data_source.dart'
     as _i763;
 import 'package:feedu/features/manage_class_room/sub/create_classroom/data/repositories/create_classroom_repository_data.dart'
@@ -49,20 +51,21 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i454.SupabaseClient>(),
       ),
     );
-    gh.lazySingleton<_i1073.ManageClassRoomRepositoryDomain>(
-      () => _i54.ManageClassRoomRepositoryData(
-        gh<_i147.BaseManageClassRoomRemoteDataSource>(),
-      ),
-    );
     gh.lazySingleton<_i456.CreateClassroomRepositoryDomain>(
       () => _i224.CreateClassroomRepositoryData(
         gh<_i763.BaseCreateClassroomRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i838.ManageClassRoomUseCase>(
-      () => _i838.ManageClassRoomUseCase(
-        gh<_i1073.ManageClassRoomRepositoryDomain>(),
+    gh.lazySingleton<_i569.ClassroomRepository>(
+      () => _i54.ManageClassRoomRepositoryData(
+        gh<_i147.BaseManageClassRoomRemoteDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i1070.ClassroomUseCase>(
+      () => _i1070.ClassroomUseCase(gh<_i569.ClassroomRepository>()),
+    );
+    gh.factory<_i200.ManageClassRoomCubit>(
+      () => _i200.ManageClassRoomCubit(gh<_i1070.ClassroomUseCase>()),
     );
     gh.lazySingleton<_i627.CreateClassroomUseCase>(
       () => _i627.CreateClassroomUseCase(

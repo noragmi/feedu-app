@@ -1,27 +1,25 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:feedu/features/manage_class_room/domain/use_cases/manage_class_room_use_case.dart';
+import 'package:injectable/injectable.dart';
+import 'package:feedu/features/manage_class_room/domain/use_cases/classroom_use_case.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_state.dart';
 
+@injectable
 class ManageClassRoomCubit extends Cubit<ManageClassRoomState> {
-  final ManageClassRoomUseCase _manageClassRoomUseCase;
+  final ClassroomUseCase _classroomUseCase;
 
-  ManageClassRoomCubit(this._manageClassRoomUseCase) : super(ManageClassRoomInitialState());
+  ManageClassRoomCubit(this._classroomUseCase)
+    : super(ManageClassRoomInitialState());
 
-  Future<void> getManageClassRoomMethod() async {
-    final result = await _manageClassRoomUseCase.getManageClassRoom();
+  Future<void> getClassrooms() async {
+    emit(ManageClassRoomLoadingState());
+    final result = await _classroomUseCase.getClassrooms();
     result.when(
-      (success) {
-        //here is when success result
+      (classrooms) {
+        emit(ManageClassRoomSuccessState(classrooms: classrooms));
       },
-      (whenError) {
-       //here is when error result
+      (failure) {
+        emit(ManageClassRoomErrorState(message: failure.message));
       },
     );
-  }
-
-  @override
-  Future<void> close() {
-    //here is when close cubit
-    return super.close();
   }
 }
