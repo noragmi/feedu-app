@@ -7,13 +7,12 @@ import 'core/theme/app_theme.dart';
 import 'core/di/configure_dependencies.dart';
 import 'core/navigation/app_router.dart';
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await setup();
   await configureDependencies();
- // await Supabase.instance.client.auth.signOut(); //temporary sign out code
+  //await Supabase.instance.client.auth.signOut(); //temporary sign out code
 
   runApp(
     EasyLocalization(

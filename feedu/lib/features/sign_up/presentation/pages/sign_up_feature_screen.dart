@@ -34,9 +34,7 @@ class SignUpFeatureScreen extends HookWidget {
         listener: (context, state) {
           switch (state) {
             case SignUpSuccessState _:
-              context.go(
-                Routes.studentNavigationScreen,
-              ); 
+              context.go(Routes.studentNavigationScreen);
               break;
             case SignUpErrorState _:
               context.showSnackBar(state.message, isError: true);
@@ -160,7 +158,7 @@ class SignUpFeatureScreen extends HookWidget {
                             textToClick: 'Sign In',
                             onPressed: () {
                               FocusScope.of(context).unfocus();
-                              context.go(Routes.signIn);
+                              context.push(Routes.signIn, extra: true);
                             },
                           ),
                         ],

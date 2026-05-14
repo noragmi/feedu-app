@@ -16,8 +16,8 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 class SignInFeatureScreen extends HookWidget {
-  const SignInFeatureScreen({super.key});
-  // final bool isStudent;
+  const SignInFeatureScreen({super.key, required this.isStudent});
+  final bool isStudent;
   @override
   Widget build(BuildContext context) {
     final user = GetIt.I.get<UserService>(); //change this later !!
@@ -34,9 +34,7 @@ class SignInFeatureScreen extends HookWidget {
               if (state.user.role == 'instructor') {
                 context.go(Routes.instructorNavigationScreen);
               } else {
-                context.go(
-                  Routes.studentNavigationScreen,
-                ); 
+                context.go(Routes.studentNavigationScreen);
               }
               break;
             case SignInErrorState _:
@@ -128,7 +126,7 @@ class SignInFeatureScreen extends HookWidget {
                               },
                             ),
                             Gap(8),
-                            user.isStudent
+                            isStudent
                                 ? TextBottunSign(
                                     generalText: "You don't have a account?",
                                     textToClick: 'Sign Up',

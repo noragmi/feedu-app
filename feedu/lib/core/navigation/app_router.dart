@@ -105,10 +105,13 @@ class AppRouter {
 
       GoRoute(
         path: Routes.signIn,
-        builder: (context, state) => BlocProvider(
-          create: (context) => SignInCubit(GetIt.I.get()),
-          child: const SignInFeatureScreen(),
-        ),
+        builder: (context, state) {
+          final bool isStudent = state.extra as bool;
+          return BlocProvider(
+            create: (context) => SignInCubit(GetIt.I.get()),
+            child: SignInFeatureScreen(isStudent: isStudent),
+          );
+        },
       ),
 
       GoRoute(

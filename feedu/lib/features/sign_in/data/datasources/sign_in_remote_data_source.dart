@@ -25,11 +25,6 @@ class SignInRemoteDataSource implements BaseSignInRemoteDataSource {
         password: password,
         email: email,
       );
-      await _supabase.functions.invoke(
-        'roles',
-        body: {'userId': authResponse.user!.id, 'roles': 'instructor'},
-      ); //run this the first time then remove it once it works
-      //invoke the edge function for Fahad's account and pass the same user id in it
       final role = authResponse.user?.appMetadata['role'] as String? ?? '';
       print(authResponse.session!.accessToken);
       final user = UserModel(
