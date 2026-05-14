@@ -6,19 +6,23 @@ part 'create_classroom_model.g.dart';
 @freezed
 abstract class CreateClassroomModel with _$CreateClassroomModel {
   const factory CreateClassroomModel({
-    required int id,
-    required String firstName,
-    required String lastName,
-    
+    required String name,
+    required String description,
+    @JsonKey(name: 'start_date') required DateTime startDate,
+    @JsonKey(name: 'end_date') required DateTime endDate,
   }) = _CreateClassroomModel;
 
-  factory CreateClassroomModel.fromJson(Map<String, Object?> json) => _$CreateClassroomModelFromJson(json);
+  factory CreateClassroomModel.fromJson(Map<String, Object?> json) =>
+      _$CreateClassroomModelFromJson(json);
 }
-
-
 
 extension CreateClassroomModelMapper on CreateClassroomModel {
   CreateClassroomEntity toEntity() {
-    return CreateClassroomEntity(id: id, firstName: firstName, lastName: lastName);
+    return CreateClassroomEntity(
+      name: name,
+      description: description,
+      startDate: startDate,
+      endDate: endDate,
+    );
   }
-  }
+}

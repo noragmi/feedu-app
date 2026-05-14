@@ -41,13 +41,17 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
   }
 
   void _openCreateClassroomSheet(BuildContext context) {
+    final parentCubit = context.read<ManageClassRoomCubit>();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => const CreateClassroomFeatureWidget(),
+      builder: (_) => BlocProvider.value(
+        value: parentCubit,
+        child: const CreateClassroomFeatureWidget(),
+      ),
     );
   }
 }

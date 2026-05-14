@@ -28,6 +28,8 @@ import 'package:feedu/features/manage_class_room/sub/create_classroom/domain/rep
     as _i456;
 import 'package:feedu/features/manage_class_room/sub/create_classroom/domain/use_cases/create_classroom_use_case.dart'
     as _i627;
+import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/cubit/create_classroom_cubit.dart'
+    as _i907;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
@@ -71,6 +73,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i627.CreateClassroomUseCase(
         gh<_i456.CreateClassroomRepositoryDomain>(),
       ),
+    );
+    gh.factory<_i907.CreateClassroomCubit>(
+      () => _i907.CreateClassroomCubit(gh<_i627.CreateClassroomUseCase>()),
     );
     return this;
   }
