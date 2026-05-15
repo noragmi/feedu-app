@@ -1,3 +1,4 @@
+import 'package:feedu/features/manage_class_room/domain/entities/classroom_entity.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
 import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/cubit/create_classroom_cubit.dart';
 import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/cubit/create_classroom_state.dart';
@@ -7,7 +8,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get_it/get_it.dart';
 
 class CreateClassroomFeatureWidget extends StatelessWidget {
-  const CreateClassroomFeatureWidget({super.key});
+  final ClassroomEntity? existingClassroom;
+  const CreateClassroomFeatureWidget({super.key, this.existingClassroom});
 
   @override
   Widget build(BuildContext context) {
@@ -15,21 +17,32 @@ class CreateClassroomFeatureWidget extends StatelessWidget {
 
     return BlocProvider(
       create: (_) => GetIt.I.get<CreateClassroomCubit>(),
-      child: _CreateClassroomForm(parentCubit: parentCubit),
+      child: _ClassroomForm(
+        parentCubit: parentCubit,
+        existingClassroom: existingClassroom,
+      ),
     );
   }
 }
 
-class _CreateClassroomForm extends HookWidget {
+class _ClassroomForm extends HookWidget {
   final ManageClassRoomCubit parentCubit;
-  const _CreateClassroomForm({required this.parentCubit});
+  final ClassroomEntity? existingClassroom;
+  const _ClassroomForm({required this.parentCubit, this.existingClassroom});
 
   @override
   Widget build(BuildContext context) {
-    final nameController = useTextEditingController();
-    final descriptionController = useTextEditingController();
-    final startDate = useState<DateTime?>(null);
-    final endDate = useState<DateTime?>(null);
+    final isEdit = existingClassroom != null;
+
+    final nameController = useTextEditingController(
+      text: existingClassroom?.name ?? '',
+    );
+    final descriptionController = useTextEditingController(
+      text: existingClassroom?.description ?? '',
+    );
+    final startDate = useState<DateTime?>(existingClassroom?.startDate);
+    final endDate = useState<DateTime?>(existingClassroom?.endDate);
+    final isUpdating = useState(false);
 
     return BlocConsumer<CreateClassroomCubit, CreateClassroomState>(
       listener: (context, state) {
@@ -50,7 +63,9 @@ class _CreateClassroomForm extends HookWidget {
         }
       },
       builder: (context, state) {
-        final isSubmitting = state is CreateClassroomSubmittingState;
+        final isSubmitting = isEdit
+            ? isUpdating.value
+            : state is CreateClassroomSubmittingState;
 
         return Padding(
           padding: EdgeInsets.only(
@@ -77,9 +92,12 @@ class _CreateClassroomForm extends HookWidget {
                     ),
                   ),
                 ),
-                const Text(
-                  'New Classroom',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                Text(
+                  isEdit ? 'Edit Classroom' : 'New Classroom',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -155,6 +173,7 @@ class _CreateClassroomForm extends HookWidget {
                             ? null
                             : () => _handleSubmit(
                                 context,
+                                isUpdating: isUpdating,
                                 name: nameController.text,
                                 description: descriptionController.text,
                                 startDate: startDate.value,
@@ -177,7 +196,7 @@ class _CreateClassroomForm extends HookWidget {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Create'),
+                            : Text(isEdit ? 'Save' : 'Create'),
                       ),
                     ),
                   ],
@@ -190,13 +209,14 @@ class _CreateClassroomForm extends HookWidget {
     );
   }
 
-  void _handleSubmit(
+  Future<void> _handleSubmit(
     BuildContext context, {
+    required ValueNotifier<bool> isUpdating,
     required String name,
     required String description,
     required DateTime? startDate,
     required DateTime? endDate,
-  }) {
+  }) async {
     if (name.trim().isEmpty ||
         description.trim().isEmpty ||
         startDate == null ||
@@ -209,12 +229,37 @@ class _CreateClassroomForm extends HookWidget {
       );
       return;
     }
-    context.read<CreateClassroomCubit>().submit(
-      name: name.trim(),
-      description: description.trim(),
-      startDate: startDate,
-      endDate: endDate,
-    );
+
+    if (existingClassroom != null) {
+      // Update mode
+      isUpdating.value = true;
+      final updated = ClassroomEntity(
+        id: existingClassroom!.id,
+        name: name.trim(),
+        description: description.trim(),
+        startDate: startDate,
+        endDate: endDate,
+      );
+      await parentCubit.updateClassroom(updated);
+      isUpdating.value = false;
+      if (context.mounted) {
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Classroom updated!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } else {
+      // Create mode
+      context.read<CreateClassroomCubit>().submit(
+        name: name.trim(),
+        description: description.trim(),
+        startDate: startDate,
+        endDate: endDate,
+      );
+    }
   }
 }
 

@@ -245,13 +245,16 @@ class _ClassroomsListView extends HookWidget {
                           c.id,
                         );
                       },
-                      child: ClassroomCardWidget(
-                        title: c.name,
-                        batchInfo: _formatBatchInfo(c),
-                        studentsLabel: c.isActive
-                            ? 'students enrolled'
-                            : 'students • Completed',
-                        isActive: c.isActive,
+                      child: GestureDetector(
+                        onTap: () => _openEditClassroomSheet(context, c),
+                        child: ClassroomCardWidget(
+                          title: c.name,
+                          batchInfo: _formatBatchInfo(c),
+                          studentsLabel: c.isActive
+                              ? 'students enrolled'
+                              : 'students • Completed',
+                          isActive: c.isActive,
+                        ),
                       ),
                     );
                   },
@@ -265,6 +268,24 @@ class _ClassroomsListView extends HookWidget {
           ),
         ),
       ],
+    );
+  }
+
+  void _openEditClassroomSheet(
+    BuildContext context,
+    ClassroomEntity classroom,
+  ) {
+    final parentCubit = context.read<ManageClassRoomCubit>();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => BlocProvider.value(
+        value: parentCubit,
+        child: CreateClassroomFeatureWidget(existingClassroom: classroom),
+      ),
     );
   }
 

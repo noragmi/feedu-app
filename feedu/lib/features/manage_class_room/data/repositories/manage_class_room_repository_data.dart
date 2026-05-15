@@ -33,4 +33,14 @@ class ManageClassRoomRepositoryData implements ClassroomRepository {
       return Error(FailureExceptions.getException(error));
     }
   }
+
+  @override
+  Future<Result<void, Failure>> updateClassroom(ClassroomEntity entity) async {
+    try {
+      await remoteDataSource.updateClassroom(entity);
+      return const Success(null);
+    } catch (error) {
+      return Error(FailureExceptions.getException(error));
+    }
+  }
 }
