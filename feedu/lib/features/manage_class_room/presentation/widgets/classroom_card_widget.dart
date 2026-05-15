@@ -49,53 +49,53 @@ class ClassroomCardWidget extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header: Badge + Title
+                    // Header: Title (left) + Badge (right)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _StatusBadge(isActive: isActive),
-                        const Spacer(),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              title,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              batchInfo,
-                              style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 12,
+                              const SizedBox(height: 4),
+                              Text(
+                                batchInfo,
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontSize: 12,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
+                        _StatusBadge(isActive: isActive),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // Students count
+                    // Students count (icon left, text)
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
+                        Icon(
+                          Icons.person_outline,
+                          size: 16,
+                          color: Colors.grey.shade700,
+                        ),
+                        const SizedBox(width: 4),
                         Text(
                           studentsLabel,
                           style: TextStyle(
                             color: Colors.grey.shade700,
                             fontSize: 13,
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        Icon(
-                          Icons.person_outline,
-                          size: 16,
-                          color: Colors.grey.shade700,
                         ),
                       ],
                     ),
@@ -155,25 +155,8 @@ class _InviteCodeBox extends StatelessWidget {
       ),
       child: Row(
         children: [
-          ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF4F46E5),
-              foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            ),
-            child: const Text(
-              'Share QR',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ),
-          const Spacer(),
           Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Invite Code',
@@ -190,6 +173,23 @@ class _InviteCodeBox extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          const Spacer(),
+          ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF4F46E5),
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            ),
+            child: const Text(
+              'Share QR',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
@@ -210,7 +210,7 @@ class _JoinRequestsBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Join Requests (${requests.length})',
@@ -225,18 +225,21 @@ class _JoinRequestsBox extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  OutlinedButton(
-                    onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFDC2626),
-                      side: const BorderSide(color: Color(0xFFDC2626)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: const Color(0xFF1E3A8A),
+                    child: Text(
+                      r.initials,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    child: const Text('Deny'),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
+                  Text(r.name, style: const TextStyle(fontSize: 14)),
+                  const Spacer(),
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
@@ -249,20 +252,17 @@ class _JoinRequestsBox extends StatelessWidget {
                     ),
                     child: const Text('Accept'),
                   ),
-                  const Spacer(),
-                  Text(r.name, style: const TextStyle(fontSize: 14)),
-                  const SizedBox(width: 8),
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: const Color(0xFF1E3A8A),
-                    child: Text(
-                      r.initials,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                  const SizedBox(width: 6),
+                  OutlinedButton(
+                    onPressed: () {},
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFFDC2626),
+                      side: const BorderSide(color: Color(0xFFDC2626)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
+                    child: const Text('Deny'),
                   ),
                 ],
               ),

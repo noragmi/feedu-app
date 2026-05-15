@@ -8,6 +8,7 @@ import 'package:feedu/features/manage_class_room/sub/create_classroom/presentati
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get_it/get_it.dart';
 
 enum ClassroomFilter { all, active, inactive }
@@ -17,28 +18,31 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => GetIt.I.get<ManageClassRoomCubit>()..getClassrooms(),
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF9FAFB),
-        appBar: CustomAppBarWidget(
-          isStudent: false,
-          canNavigateBack: true,
-          content: const ManageClassRoomAppBarWidget(),
-        ),
-        floatingActionButton: Builder(
-          builder: (context) => FloatingActionButton.extended(
-            onPressed: () => _openCreateClassroomSheet(context),
-            backgroundColor: const Color(0xFF0065D0),
-            foregroundColor: Colors.white,
-            icon: const Icon(Icons.add),
-            label: const Text(
-              'New',
-              style: TextStyle(fontWeight: FontWeight.bold),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: BlocProvider(
+        create: (_) => GetIt.I.get<ManageClassRoomCubit>()..getClassrooms(),
+        child: Scaffold(
+          backgroundColor: const Color(0xFFF9FAFB),
+          appBar: CustomAppBarWidget(
+            isStudent: false,
+            canNavigateBack: true,
+            content: const ManageClassRoomAppBarWidget(),
+          ),
+          floatingActionButton: Builder(
+            builder: (context) => FloatingActionButton.extended(
+              onPressed: () => _openCreateClassroomSheet(context),
+              backgroundColor: const Color(0xFF0065D0),
+              foregroundColor: Colors.white,
+              icon: const Icon(Icons.add),
+              label: const Text(
+                'New',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ),
+          body: const _ManageClassRoomBody(),
         ),
-        body: const _ManageClassRoomBody(),
       ),
     );
   }
@@ -189,75 +193,53 @@ class _ClassroomsListView extends HookWidget {
                     style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
                   ),
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
-                  itemCount: filtered.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final c = filtered[index];
-                    return Dismissible(
-                      key: ValueKey(c.id),
-                      direction: DismissDirection.endToStart,
-                      background: Container(
-                        alignment: Alignment.centerRight,
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: const Icon(
-                          Icons.delete,
-                          color: Colors.white,
-                          size: 28,
-                        ),
-                      ),
-                      confirmDismiss: (_) async {
-                        return await showDialog<bool>(
-                          context: context,
-                          builder: (dialogContext) => AlertDialog(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            title: const Text('Delete Classroom'),
-                            content: Text(
-                              'Are you sure you want to delete "${c.name}"?',
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(dialogContext, false),
-                                child: const Text('Cancel'),
+              : SlidableAutoCloseBehavior(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final c = filtered[index];
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Slidable(
+                          key: ValueKey(c.id),
+                          endActionPane: ActionPane(
+                            motion: const BehindMotion(),
+                            extentRatio: 0.5,
+                            children: [
+                              SlidableAction(
+                                onPressed: (_) =>
+                                    _openEditClassroomSheet(context, c),
+                                backgroundColor: const Color(0xFF10B981),
+                                foregroundColor: Colors.white,
+                                icon: Icons.edit,
+                                label: 'Edit',
                               ),
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(dialogContext, true),
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Colors.red,
-                                ),
-                                child: const Text('Delete'),
+                              SlidableAction(
+                                onPressed: (_) => _confirmDelete(context, c),
+                                backgroundColor: Colors.red,
+                                foregroundColor: Colors.white,
+                                icon: Icons.delete,
+                                label: 'Delete',
                               ),
                             ],
                           ),
-                        );
-                      },
-                      onDismissed: (_) {
-                        context.read<ManageClassRoomCubit>().deleteClassroom(
-                          c.id,
-                        );
-                      },
-                      child: GestureDetector(
-                        onTap: () => _openEditClassroomSheet(context, c),
-                        child: ClassroomCardWidget(
-                          title: c.name,
-                          batchInfo: _formatBatchInfo(c),
-                          studentsLabel: c.isActive
-                              ? 'students enrolled'
-                              : 'students • Completed',
-                          isActive: c.isActive,
+                          child: GestureDetector(
+                            onTap: () => _openEditClassroomSheet(context, c),
+                            child: ClassroomCardWidget(
+                              title: c.name,
+                              batchInfo: _formatBatchInfo(c),
+                              studentsLabel: c.isActive
+                                  ? 'students enrolled'
+                                  : 'students • Completed',
+                              isActive: c.isActive,
+                            ),
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
         ),
         Padding(
@@ -285,6 +267,33 @@ class _ClassroomsListView extends HookWidget {
       builder: (_) => BlocProvider.value(
         value: parentCubit,
         child: CreateClassroomFeatureWidget(existingClassroom: classroom),
+      ),
+    );
+  }
+
+  void _confirmDelete(BuildContext context, ClassroomEntity classroom) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Delete Classroom'),
+        content: Text('Are you sure you want to delete "${classroom.name}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              context.read<ManageClassRoomCubit>().deleteClassroom(
+                classroom.id,
+              );
+            },
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Delete'),
+          ),
+        ],
       ),
     );
   }
