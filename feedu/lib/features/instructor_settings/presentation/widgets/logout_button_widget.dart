@@ -1,11 +1,13 @@
 import 'package:feedu/core/constants/app_colors.dart';
+import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 
 /// Logout button. Shows a confirmation dialog before signing out.
-/// On confirm: calls cubit.signOut() which signs out from Supabase.
+/// On confirm: signs out from Supabase, then navigates to Role Selection.
 class LogoutButtonWidget extends StatelessWidget {
   const LogoutButtonWidget({super.key});
 
@@ -34,7 +36,7 @@ class LogoutButtonWidget extends StatelessWidget {
     );
   }
 
-  /// Show a confirmation dialog. If user confirms, call cubit.signOut().
+  /// Shows a confirmation dialog. On confirm: signs out + navigates.
   void _confirmSignOut(BuildContext context) {
     // Capture cubit BEFORE opening the dialog (dialog has a new context)
     final cubit = context.read<InstructorSettingsCubit>();
@@ -51,12 +53,17 @@ class LogoutButtonWidget extends StatelessWidget {
             onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Cancel'),
           ),
-          // Confirm: trigger sign out
+          // Confirm: sign out then navigate to role selection
           TextButton(
-            onPressed: () {
+            onPressed: () async {
+              // Close the dialog first
               Navigator.pop(dialogContext);
-              cubit.signOut();
-              // TODO: navigate to login screen
+              // Sign out from Supabase (clears auth session)
+              await cubit.signOut();
+              // Navigate to role selection (replaces the stack so user can't go back)
+              if (context.mounted) {
+                context.go(Routes.roleSelection);
+              }
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
             child: const Text('Log Out'),
