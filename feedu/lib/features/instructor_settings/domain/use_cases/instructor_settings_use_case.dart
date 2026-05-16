@@ -1,17 +1,20 @@
-import 'package:multiple_result/multiple_result.dart';
-import 'package:injectable/injectable.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/instructor_settings/domain/entities/instructor_settings_entity.dart';
-import 'package:feedu/features/instructor_settings/domain/repositories/instructor_settings_repository_domain.dart';
-
+import 'package:feedu/features/instructor_settings/domain/entities/instructor_entity.dart';
+import 'package:feedu/features/instructor_settings/domain/repositories/instructor_settings_repository.dart';
+import 'package:injectable/injectable.dart';
+import 'package:multiple_result/multiple_result.dart';
 
 @lazySingleton
 class InstructorSettingsUseCase {
-  final InstructorSettingsRepositoryDomain _repositoryData;
+  final InstructorSettingsRepository _repository;
 
-  InstructorSettingsUseCase(this._repositoryData);
+  InstructorSettingsUseCase(this._repository);
 
-   Future<Result<InstructorSettingsEntity, Failure>> getInstructorSettings() async {
-    return _repositoryData.getInstructorSettings();
+  Future<Result<InstructorEntity, Failure>> getCurrentInstructor() {
+    return _repository.getCurrentInstructor();
+  }
+
+  Future<Result<void, Failure>> signOut() {
+    return _repository.signOut();
   }
 }

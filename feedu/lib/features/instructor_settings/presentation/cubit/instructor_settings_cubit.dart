@@ -1,27 +1,32 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:feedu/features/instructor_settings/domain/use_cases/instructor_settings_use_case.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class InstructorSettingsCubit extends Cubit<InstructorSettingsState> {
-  final InstructorSettingsUseCase _instructorSettingsUseCase;
+  final InstructorSettingsUseCase _useCase;
 
-  InstructorSettingsCubit(this._instructorSettingsUseCase) : super(InstructorSettingsInitialState());
+  InstructorSettingsCubit(this._useCase)
+    : super(InstructorSettingsInitialState());
 
-  Future<void> getInstructorSettingsMethod() async {
-    final result = await _instructorSettingsUseCase.getInstructorSettings();
+  Future<void> getCurrentInstructor() async {
+    emit(InstructorSettingsLoadingState());
+    final result = await _useCase.getCurrentInstructor();
     result.when(
-      (success) {
-        //here is when success result
+      (instructor) {
+        emit(InstructorSettingsSuccessState(instructor: instructor));
       },
-      (whenError) {
-       //here is when error result
+      (failure) {
+        emit(InstructorSettingsErrorState(message: failure.message));
       },
     );
   }
 
-  @override
-  Future<void> close() {
-    //here is when close cubit
-    return super.close();
+  Future<void> signOut() async {
+    final result = await _useCase.signOut();
+    result.when((_) {}, (failure) {
+      emit(InstructorSettingsErrorState(message: failure.message));
+    });
   }
 }
