@@ -67,6 +67,17 @@ class Validators {
     return null;
   }
 
+  static String? validateGithubUrl(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'GitHub link is required';
+    }
+    final uri = Uri.tryParse(value.trim());
+    if (uri == null || !uri.host.toLowerCase().contains('github.com')) {
+      return 'Must be a valid GitHub URL';
+    }
+    return null;
+  }
+
   static String? validateMinLength(String? value, int minLength) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
