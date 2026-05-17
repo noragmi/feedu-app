@@ -24,6 +24,9 @@ class ClassroomFormWidget extends HookWidget {
   Widget build(BuildContext context) {
     final isEdit = existingClassroom != null;
 
+    // Theme-aware colors.
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     final nameController = useTextEditingController(
       text: existingClassroom?.name ?? '',
     );
@@ -62,9 +65,12 @@ class ClassroomFormWidget extends HookWidget {
             bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
           child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            decoration: BoxDecoration(
+              // Theme-aware sheet background.
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(24),
+              ),
             ),
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
             child: Column(
@@ -78,7 +84,8 @@ class ClassroomFormWidget extends HookWidget {
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
+                      // Theme-aware handle color.
+                      color: onSurface.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -86,9 +93,11 @@ class ClassroomFormWidget extends HookWidget {
                 // Title: Edit or New.
                 Text(
                   isEdit ? 'Edit_Classroom_Title'.tr() : 'New_Classroom'.tr(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
+                    // Theme-aware title color.
+                    color: onSurface,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -155,6 +164,11 @@ class ClassroomFormWidget extends HookWidget {
                             : () => Navigator.pop(context),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
+                          // Theme-aware cancel button text.
+                          foregroundColor: onSurface,
+                          side: BorderSide(
+                            color: onSurface.withValues(alpha: 0.3),
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -213,7 +227,6 @@ class ClassroomFormWidget extends HookWidget {
     required DateTime? startDate,
     required DateTime? endDate,
   }) async {
-    // Validate fields.
     if (name.trim().isEmpty ||
         description.trim().isEmpty ||
         startDate == null ||
@@ -228,7 +241,6 @@ class ClassroomFormWidget extends HookWidget {
     }
 
     if (existingClassroom != null) {
-      // Update existing classroom.
       isUpdating.value = true;
       final updated = ClassroomEntity(
         id: existingClassroom!.id,
@@ -249,7 +261,6 @@ class ClassroomFormWidget extends HookWidget {
         );
       }
     } else {
-      // Create new classroom.
       context.read<CreateClassroomCubit>().submit(
         name: name.trim(),
         description: description.trim(),

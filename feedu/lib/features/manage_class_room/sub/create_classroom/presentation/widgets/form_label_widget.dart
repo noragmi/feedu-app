@@ -8,10 +8,11 @@ class FormLabelWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w600,
-        color: Colors.black87,
+        // Theme-aware label color.
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
       ),
     );
   }

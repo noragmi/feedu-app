@@ -18,7 +18,8 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
       child: BlocProvider(
         create: (_) => GetIt.I.get<ManageClassRoomCubit>()..getClassrooms(),
         child: Scaffold(
-          backgroundColor: const Color(0xFFF9FAFB),
+          // Theme-aware background (light grey in light, dark in dark).
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: CustomAppBarWidget(
             isStudent: false,
             canNavigateBack: true,
@@ -30,7 +31,6 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
               backgroundColor: const Color(0xFF0065D0),
               foregroundColor: Colors.white,
               icon: const Icon(Icons.add),
-              // 'New' translated.
               label: Text(
                 'New'.tr(),
                 style: const TextStyle(fontWeight: FontWeight.bold),

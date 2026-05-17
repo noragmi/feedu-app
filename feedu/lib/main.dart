@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/cubit/preferences_cubit.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/cubit/preferences_state.dart';
 import 'package:flutter/material.dart';
@@ -16,17 +17,25 @@ Future<void> main() async {
   await setup();
   await configureDependencies();
 
-  // Get the global cubit and load saved prefs before app starts.
+  // Load preferences before app starts.
   final preferencesCubit = GetIt.I<PreferencesCubit>()..loadPreferences();
+
+  // Pre-load instructor data in background (no await).
+  // If not signed in, fails silently. Settings page will retry on open.
+  final instructorSettingsCubit = GetIt.I<InstructorSettingsCubit>()
+    ..getCurrentInstructor();
 
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      child: BlocProvider.value(
-        // Provide the same cubit instance everywhere (don't dispose on tree removal).
-        value: preferencesCubit,
+      child: MultiBlocProvider(
+        // Provide same cubit instances everywhere (won't dispose on tree removal).
+        providers: [
+          BlocProvider.value(value: preferencesCubit),
+          BlocProvider.value(value: instructorSettingsCubit),
+        ],
         child: const MainApp(),
       ),
     ),
@@ -41,7 +50,6 @@ class MainApp extends StatelessWidget {
     return Sizer(
       builder: (context, orientation, screenType) {
         return BlocConsumer<PreferencesCubit, PreferencesState>(
-          // Apply language change to easy_localization.
           listener: (context, state) {
             if (state is PreferencesLoadedState) {
               final newLocale = Locale(state.preferences.language);
@@ -51,7 +59,6 @@ class MainApp extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            // Read dark mode from state, default false if not loaded yet.
             final isDarkMode = state is PreferencesLoadedState
                 ? state.preferences.isDarkMode
                 : false;

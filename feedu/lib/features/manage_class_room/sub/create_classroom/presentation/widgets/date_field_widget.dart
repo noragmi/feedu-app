@@ -13,6 +13,9 @@ class DateFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Theme-aware colors.
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return InkWell(
       onTap: () async {
         final picked = await showDatePicker(
@@ -29,20 +32,29 @@ class DateFieldWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
-          color: const Color(0xFFF9FAFB),
-          border: Border.all(color: Colors.grey.shade300),
+          // Theme-aware fill (darker than sheet for contrast).
+          color: Theme.of(context).scaffoldBackgroundColor,
+          border: Border.all(color: onSurface.withValues(alpha: 0.15)),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
-            Icon(Icons.calendar_today, size: 16, color: Colors.grey.shade600),
+            Icon(
+              Icons.calendar_today,
+              size: 16,
+              // Theme-aware icon color.
+              color: onSurface.withValues(alpha: 0.6),
+            ),
             const SizedBox(width: 8),
             Text(
               value != null
                   ? '${value!.day}/${value!.month}/${value!.year}'
                   : 'Pick'.tr(),
               style: TextStyle(
-                color: value != null ? Colors.black : Colors.grey.shade600,
+                // Theme-aware text color (stronger when value set, faded when placeholder).
+                color: value != null
+                    ? onSurface
+                    : onSurface.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
             ),

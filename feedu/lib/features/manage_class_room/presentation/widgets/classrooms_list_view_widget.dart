@@ -18,6 +18,11 @@ class ClassroomsListViewWidget extends HookWidget {
   Widget build(BuildContext context) {
     final filter = useState(ClassroomFilter.all);
 
+    // Theme-aware secondary text color.
+    final secondaryText = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.6);
+
     final filtered = classrooms.where((c) {
       switch (filter.value) {
         case ClassroomFilter.all:
@@ -63,7 +68,8 @@ class ClassroomsListViewWidget extends HookWidget {
               ? Center(
                   child: Text(
                     'No_Classrooms_Match'.tr(),
-                    style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                    // Theme-aware empty text color.
+                    style: TextStyle(color: secondaryText, fontSize: 14),
                   ),
                 )
               : SlidableAutoCloseBehavior(
@@ -125,7 +131,8 @@ class ClassroomsListViewWidget extends HookWidget {
                 'total': classrooms.length.toString(),
               },
             ),
-            style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+            // Theme-aware footer text color.
+            style: TextStyle(color: secondaryText, fontSize: 13),
           ),
         ),
       ],
@@ -157,7 +164,6 @@ class ClassroomsListViewWidget extends HookWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text('Delete_Classroom'.tr()),
         content: Text(
-          // Pass the classroom name as a placeholder.
           'Delete_Classroom_Confirmation'.tr(
             namedArgs: {'name': classroom.name},
           ),

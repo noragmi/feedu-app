@@ -8,54 +8,56 @@ import 'package:feedu/features/instructor_settings/presentation/widgets/profile_
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/pages/preferences_feature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
-import 'package:get_it/get_it.dart';
 import 'package:sizer/sizer.dart';
 
 // Main instructor settings screen.
-// Loads profile on init, then renders UI based on state.
-class InstructorSettingsFeatureScreen extends StatelessWidget {
+// Uses global singleton cubit - data is cached after first load.
+class InstructorSettingsFeatureScreen extends HookWidget {
   const InstructorSettingsFeatureScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      // Create cubit and fetch instructor profile.
-      create: (_) =>
-          GetIt.I.get<InstructorSettingsCubit>()..getCurrentInstructor(),
-      child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: SafeArea(
-          child: BlocBuilder<InstructorSettingsCubit, InstructorSettingsState>(
-            builder: (context, state) {
-              // Loading: show spinner.
-              if (state is InstructorSettingsLoadingState ||
-                  state is InstructorSettingsInitialState) {
-                return const Center(child: CircularProgressIndicator());
-              }
+    // Trigger fetch on first build only. Guard inside cubit prevents re-fetch.
+    final cubit = context.read<InstructorSettingsCubit>();
+    useEffect(() {
+      cubit.getCurrentInstructor();
+      return null;
+    }, const []);
 
-              // Error: show message.
-              if (state is InstructorSettingsErrorState) {
-                return Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(4.w),
-                    child: Text(
-                      state.message,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: SafeArea(
+        child: BlocBuilder<InstructorSettingsCubit, InstructorSettingsState>(
+          builder: (context, state) {
+            // Loading: only shown if data not cached yet.
+            if (state is InstructorSettingsLoadingState ||
+                state is InstructorSettingsInitialState) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            // Error: show message.
+            if (state is InstructorSettingsErrorState) {
+              return Center(
+                child: Padding(
+                  padding: EdgeInsets.all(4.w),
+                  child: Text(
+                    state.message,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
-                );
-              }
+                ),
+              );
+            }
 
-              // Success: show full UI with data.
-              if (state is InstructorSettingsSuccessState) {
-                return _SettingsBody(instructor: state.instructor);
-              }
+            // Success: show full UI with cached data.
+            if (state is InstructorSettingsSuccessState) {
+              return _SettingsBody(instructor: state.instructor);
+            }
 
-              return const SizedBox.shrink();
-            },
-          ),
+            return const SizedBox.shrink();
+          },
         ),
       ),
     );
@@ -74,23 +76,14 @@ class _SettingsBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Profile (avatar + name + role)
           ProfileHeaderWidget(instructor: instructor),
           Gap(2.h),
-
-          // Email + join date
           InfoSectionWidget(instructor: instructor),
           Gap(2.h),
-
-          // Theme / Language / Notifications (sub-feature with own cubit)
           const PreferencesFeatureWidget(),
           Gap(2.h),
-
-          // App version + about info
           const AboutSectionWidget(),
           Gap(3.h),
-
-          // Sign out button
           const LogoutButtonWidget(),
           Gap(4.h),
         ],

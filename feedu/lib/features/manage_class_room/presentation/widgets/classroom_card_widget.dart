@@ -27,13 +27,17 @@ class ClassroomCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Get theme-aware text color.
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        // Theme-aware card color (white in light, dark grey in dark).
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -61,16 +65,19 @@ class ClassroomCardWidget extends StatelessWidget {
                             children: [
                               Text(
                                 title,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
+                                  // Theme-aware title color.
+                                  color: onSurface,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 batchInfo,
                                 style: TextStyle(
-                                  color: Colors.grey.shade600,
+                                  // Theme-aware secondary text.
+                                  color: onSurface.withValues(alpha: 0.6),
                                   fontSize: 12,
                                 ),
                               ),
@@ -87,13 +94,14 @@ class ClassroomCardWidget extends StatelessWidget {
                         Icon(
                           Icons.person_outline,
                           size: 16,
-                          color: Colors.grey.shade700,
+                          // Theme-aware icon color.
+                          color: onSurface.withValues(alpha: 0.7),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           studentsLabel,
                           style: TextStyle(
-                            color: Colors.grey.shade700,
+                            color: onSurface.withValues(alpha: 0.7),
                             fontSize: 13,
                           ),
                         ),
@@ -119,7 +127,7 @@ class ClassroomCardWidget extends StatelessWidget {
   }
 }
 
-// Active / Inactive badge.
+// Active / Inactive badge (brand accent colors, stay the same).
 class _StatusBadge extends StatelessWidget {
   final bool isActive;
   const _StatusBadge({required this.isActive});
@@ -135,7 +143,6 @@ class _StatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        // Translated badge text.
         isActive ? 'Active'.tr() : 'Inactive'.tr(),
         style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),
       ),
@@ -143,7 +150,7 @@ class _StatusBadge extends StatelessWidget {
   }
 }
 
-// Invite code box with Share QR button.
+// Invite code box (brand accent, stays light blue).
 class _InviteCodeBox extends StatelessWidget {
   final String code;
   const _InviteCodeBox({required this.code});
@@ -200,7 +207,7 @@ class _InviteCodeBox extends StatelessWidget {
   }
 }
 
-// Join requests list.
+// Join requests box (brand accent, stays light red).
 class _JoinRequestsBox extends StatelessWidget {
   final List<JoinRequestData> requests;
   const _JoinRequestsBox({required this.requests});
@@ -216,7 +223,6 @@ class _JoinRequestsBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Title with count placeholder.
           Text(
             'Join_Requests'.tr(
               namedArgs: {'count': requests.length.toString()},
@@ -245,7 +251,10 @@ class _JoinRequestsBox extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(r.name, style: const TextStyle(fontSize: 14)),
+                  Text(
+                    r.name,
+                    style: const TextStyle(fontSize: 14, color: Colors.black87),
+                  ),
                   const Spacer(),
                   ElevatedButton(
                     onPressed: () {},

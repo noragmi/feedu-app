@@ -3,7 +3,9 @@ import 'package:feedu/features/instructor_settings/presentation/cubit/instructor
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-@injectable
+// Global singleton: one instance for the whole app.
+// Data is cached after first load to avoid re-fetching on every navigation.
+@lazySingleton
 class InstructorSettingsCubit extends Cubit<InstructorSettingsState> {
   final InstructorSettingsUseCase _useCase;
 
@@ -11,6 +13,9 @@ class InstructorSettingsCubit extends Cubit<InstructorSettingsState> {
     : super(InstructorSettingsInitialState());
 
   Future<void> getCurrentInstructor() async {
+    // Skip if already cached - keeps Settings page instant on revisit.
+    if (state is InstructorSettingsSuccessState) return;
+
     emit(InstructorSettingsLoadingState());
     final result = await _useCase.getCurrentInstructor();
     result.when(
@@ -25,8 +30,14 @@ class InstructorSettingsCubit extends Cubit<InstructorSettingsState> {
 
   Future<void> signOut() async {
     final result = await _useCase.signOut();
-    result.when((_) {}, (failure) {
-      emit(InstructorSettingsErrorState(message: failure.message));
-    });
+    result.when(
+      (_) {
+        // Reset state so next sign-in fetches fresh data for new user.
+        emit(InstructorSettingsInitialState());
+      },
+      (failure) {
+        emit(InstructorSettingsErrorState(message: failure.message));
+      },
+    );
   }
 }

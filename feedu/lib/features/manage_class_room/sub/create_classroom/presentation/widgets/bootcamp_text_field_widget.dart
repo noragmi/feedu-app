@@ -12,24 +12,34 @@ class BootcampTextFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Theme-aware colors.
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final borderColor = onSurface.withValues(alpha: 0.15);
+
     return TextField(
       controller: controller,
+      // Theme-aware input text color.
+      style: TextStyle(color: onSurface),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+        hintStyle: TextStyle(
+          color: onSurface.withValues(alpha: 0.4),
+          fontSize: 14,
+        ),
         filled: true,
-        fillColor: const Color(0xFFF9FAFB),
+        // Theme-aware fill (darker than the sheet for contrast).
+        fillColor: Theme.of(context).scaffoldBackgroundColor,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
           vertical: 12,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey.shade300),
+          borderSide: BorderSide(color: borderColor),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey.shade300),
+          borderSide: BorderSide(color: borderColor),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

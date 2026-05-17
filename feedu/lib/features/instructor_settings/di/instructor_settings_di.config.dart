@@ -67,7 +67,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i756.InstructorSettingsRepository>(),
       ),
     );
-    gh.factory<_i534.InstructorSettingsCubit>(
+    gh.lazySingleton<_i534.InstructorSettingsCubit>(
       () =>
           _i534.InstructorSettingsCubit(gh<_i363.InstructorSettingsUseCase>()),
     );
