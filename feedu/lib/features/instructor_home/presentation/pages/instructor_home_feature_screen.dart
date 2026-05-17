@@ -32,11 +32,12 @@ class InstructorHomeFeatureScreen extends StatelessWidget {
               children: [
                 SacnnerCameraFeatureWidget(),
                 Gap(16),
+                QrCodeGeneratorFeatureWidget(),
                 Text(
                   "Quick Actions",
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                QrCodeGeneratorFeatureWidget(),
+               
                 Gap(8),
                 Table(
                   children: [

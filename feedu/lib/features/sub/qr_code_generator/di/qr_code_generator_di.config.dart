@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
 import 'package:feedu/features/sub/qr_code_generator/data/datasources/qr_code_generator_remote_data_source.dart'
     as _i19;
 import 'package:feedu/features/sub/qr_code_generator/data/repositories/qr_code_generator_repository_data.dart'
@@ -30,10 +29,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i19.BaseQrCodeGeneratorRemoteDataSource>(
-      () => _i19.QrCodeGeneratorRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
-        gh<_i454.SupabaseClient>(),
-      ),
+      () => _i19.QrCodeGeneratorRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i32.QrCodeGeneratorRepositoryDomain>(
       () => _i935.QrCodeGeneratorRepositoryData(

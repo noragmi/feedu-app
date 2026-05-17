@@ -6,85 +6,98 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 class SacnnerCameraCubit extends Cubit<SacnnerCameraState> {
   final SacnnerCameraUseCase _sacnnerCameraUseCase;
-  
+
   bool _isScanned = false;
 
-  SacnnerCameraCubit(this._sacnnerCameraUseCase) : super(SacnnerCameraInitialState());
+  SacnnerCameraCubit(this._sacnnerCameraUseCase)
+      : super(SacnnerCameraInitialState());
 
-  Future<void> getSacnnerCameraMethod() async {
-    final result = await _sacnnerCameraUseCase.getSacnnerCamera();
-    result.when(
-      (success) {
-        //here is when success result
-      },
-      (whenError) {
-       //here is when error result
-      },
-    );
-
-  }
-
-    MobileScannerController get controller {
+  MobileScannerController get controller {
     return _sacnnerCameraUseCase.getController();
   }
 
-
-
-
-
   Future<void> startScanner() async {
-  _isScanned = false;
-  emit(SacnnerCameraScanningState());
+    _isScanned = false;
 
-  await _sacnnerCameraUseCase.startScanner();
-}
+    emit(SacnnerCameraScanningState());
 
+    // عشان الودجت تلحق تظهر قبل تشغيل الكاميرا
+    await Future.delayed(const Duration(milliseconds: 300));
 
-
-Future<void> stopScanner() async {
-  await _sacnnerCameraUseCase.stopScanner();
-  emit(SacnnerCameraInitialState());
-}
-
-
-
-
-
- Future<void> onDetect(BarcodeCapture capture) async {
-  if (_isScanned) return;
-  final value = capture.barcodes.first.rawValue;
-  if (value == null || value.isEmpty) {
-    emit(const SacnnerCameraErrorState(message: 'QR code is empty'));
-    return;
+    await _sacnnerCameraUseCase.startScanner();
   }
- 
-  _isScanned = true;
-  
-// here pass the qr code value to the supabase 
-  await _sacnnerCameraUseCase.getValueQRCode(qrCodeValueScanned: value);
 
-  await Future.delayed(const Duration(seconds: 3));
-  await _sacnnerCameraUseCase.stopScanner();
-  emit(SacnnerCameraSuccessState(value: value));
-}
+  Future<void> stopScanner() async {
+    _isScanned = false;
 
+    await _sacnnerCameraUseCase.stopScanner();
 
+    emit(SacnnerCameraInitialState());
+  }
 
+  Future<void> onDetect(BarcodeCapture capture) async {
+    if (_isScanned) return;
+
+    final value = capture.barcodes.first.rawValue;
+
+    if (value == null || value.isEmpty) {
+      emit(
+        const SacnnerCameraErrorState(
+          message: 'QR code is empty',
+        ),
+      );
+      return;
+    }
+
+    _isScanned = true;
+
+    await _sacnnerCameraUseCase.stopScanner();
+
+    emit(
+      SacnnerCameraConfirmState(
+        value: value,
+      ),
+    );
+  }
+
+  Future<void> joinBootcamp({
+    required String qrCodeValue,
+  }) async {
+    emit(SacnnerCameraScanningState());
+
+    final result = await _sacnnerCameraUseCase.getValueQRCode(
+      qrCodeValueScanned: qrCodeValue,
+    );
+
+    result.when(
+      (success) {
+        emit(
+          const SacnnerCameraSuccessState(
+            value: 'Request sent successfully',
+          ),
+        );
+      },
+      (error) {
+        emit(
+          SacnnerCameraErrorState(
+            message: error.message,
+          ),
+        );
+      },
+    );
+  }
 
   Future<void> resetScanner() async {
-  _isScanned = false;
-  emit(SacnnerCameraInitialState());
-  await _sacnnerCameraUseCase.startScanner();
-}
+    _isScanned = false;
 
+    await _sacnnerCameraUseCase.stopScanner();
 
-// here pass the qr code value to the supabase 
+    emit(SacnnerCameraInitialState());
+  }
 
- 
   @override
-  Future<void> close() async{
-      await _sacnnerCameraUseCase.stopScanner();
-    //here is when close cubit
+  Future<void> close() async {
+    await _sacnnerCameraUseCase.stopScanner();
     return super.close();
   }
 }

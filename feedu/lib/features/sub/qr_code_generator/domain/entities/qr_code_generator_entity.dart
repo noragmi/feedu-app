@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class QrCodeGeneratorEntity extends Equatable {
-  final String idClassRoom;
+  final String idClassRoom ;
 
 
   const QrCodeGeneratorEntity({

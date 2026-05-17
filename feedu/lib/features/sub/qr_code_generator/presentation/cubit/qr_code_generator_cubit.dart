@@ -12,7 +12,8 @@ class QrCodeGeneratorCubit extends Cubit<QrCodeGeneratorState> {
     final result = await _qrCodeGeneratorUseCase.getQrCodeGenerator();
     result.when(
       (success) {
-       emit(QrCodeGeneratorSuccessState(qrValue:success.idClassRoom));// this mean send to the ui it resived and then send
+        // this mean send to the ui it received and then send
+       emit(QrCodeGeneratorSuccessState(qrValue:success.idClassRoom)); 
       },
       (whenError) {
         emit(QrCodeGeneratorErrorState(message: whenError.message));
@@ -20,17 +21,7 @@ class QrCodeGeneratorCubit extends Cubit<QrCodeGeneratorState> {
       },
     );
   }
-  /*Future<void> getQrCodeValue() async {
-    emit(QrCodeGeneratorLoadingState());
 
-    try {
-      final value = await repository.getQrValue();
-
-      emit(QrCodeGeneratorSuccessState(value));
-    } catch (e) {
-      emit(QrCodeGeneratorErrorState(e.toString()));
-    }
-  } */
 
   @override
   Future<void> close() {
