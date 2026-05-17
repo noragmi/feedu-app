@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/core/constants/app_colors.dart';
 import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
@@ -6,8 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 
-/// Logout button. Shows a confirmation dialog before signing out.
-/// On confirm: signs out from Supabase, then navigates to Role Selection.
+// Logout button with confirmation dialog.
 class LogoutButtonWidget extends StatelessWidget {
   const LogoutButtonWidget({super.key});
 
@@ -25,7 +25,7 @@ class LogoutButtonWidget extends StatelessWidget {
           onPressed: () => _confirmSignOut(context),
           icon: const Icon(Icons.logout, color: AppColors.error),
           label: Text(
-            'Log Out',
+            'Log_Out'.tr(),
             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               color: AppColors.error,
               fontWeight: FontWeight.w600,
@@ -36,37 +36,33 @@ class LogoutButtonWidget extends StatelessWidget {
     );
   }
 
-  /// Shows a confirmation dialog. On confirm: signs out + navigates.
+  // Show confirmation dialog, then sign out + navigate.
   void _confirmSignOut(BuildContext context) {
-    // Capture cubit BEFORE opening the dialog (dialog has a new context)
     final cubit = context.read<InstructorSettingsCubit>();
 
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Log Out'),
-        content: const Text('Are you sure you want to log out?'),
+        title: Text('Log_Out'.tr()),
+        content: Text('Logout_Confirmation'.tr()),
         actions: [
-          // Cancel: just close the dialog
+          // Cancel button.
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text('Cancel'.tr()),
           ),
-          // Confirm: sign out then navigate to role selection
+          // Confirm button.
           TextButton(
             onPressed: () async {
-              // Close the dialog first
               Navigator.pop(dialogContext);
-              // Sign out from Supabase (clears auth session)
               await cubit.signOut();
-              // Navigate to role selection (replaces the stack so user can't go back)
               if (context.mounted) {
                 context.go(Routes.roleSelection);
               }
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Log Out'),
+            child: Text('Log_Out'.tr()),
           ),
         ],
       ),

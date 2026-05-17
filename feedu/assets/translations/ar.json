@@ -57,5 +57,16 @@
   "about": "حول",
   "version": "الإصدار",
   "About Batch": "حول الدفعة",
-  "Contact Us": "اتصل بنا"
+  "Contact Us": "اتصل بنا",
+  "Dark_Mode": "الوضع الليلي",
+  "English": "الإنجليزية",
+  "Arabic": "العربية",
+  "Notifications": "الإشعارات",
+  "Cancel": "إلغاء",
+  "Logout_Confirmation": "هل أنت متأكد من تسجيل الخروج؟",
+  "Instructor": "معلم",
+  "About": "حول",
+  "Version": "الإصدار",
+  "About_FeedU": "حول فيدو",
+  "Email_Label": "البريد الإلكتروني"
 }

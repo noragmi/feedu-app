@@ -1,11 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/core/constants/app_colors.dart';
 import 'package:feedu/features/instructor_settings/domain/entities/instructor_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
 
-/// Displays the instructor's email and join date.
-/// Data is received from parent via [instructor].
+// Shows instructor email + join date.
 class InfoSectionWidget extends StatelessWidget {
   final InstructorEntity instructor;
 
@@ -17,18 +16,21 @@ class InfoSectionWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: Column(
         children: [
-          // Email row
-          _InfoRow(label: 'Email', value: instructor.email),
-          Divider(color: Colors.grey.shade300),
-          // Join date row (e.g. "Jan 18, 2020")
-          _InfoRow(label: 'Created at', value: instructor.memberSinceFormatted),
+          // Email row (label translated).
+          _InfoRow(label: 'Email_Label'.tr(), value: instructor.email),
+          Divider(color: Theme.of(context).dividerColor),
+          // Join date row.
+          _InfoRow(
+            label: 'Created_at'.tr(),
+            value: instructor.memberSinceFormatted,
+          ),
         ],
       ),
     );
   }
 }
 
-/// A single row showing a label on the left and a value on the right.
+// Single row: label on one side, value on the other.
 class _InfoRow extends StatelessWidget {
   final String label;
   final String value;

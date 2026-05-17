@@ -57,5 +57,16 @@
   "about": "About",
   "version": "Version",
   "About Batch": "About Batch",
-  "Contact Us": "Contact Us"
+  "Contact Us": "Contact Us",
+  "Dark_Mode": "Dark Mode",
+  "English": "English",
+  "Arabic": "Arabic",
+  "Notifications": "Notifications",
+  "Cancel": "Cancel",
+  "Logout_Confirmation": "Are you sure you want to log out?",
+  "Instructor": "Instructor",
+  "About": "About",
+  "Version": "Version",
+  "About_FeedU": "About FeedU",
+  "Email_Label": "Email"
 }

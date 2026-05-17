@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/core/constants/app_colors.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/domain/entities/preferences_entity.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/cubit/preferences_cubit.dart';
@@ -7,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 
 // Settings section: Dark Mode, Language, Notifications.
-// Uses the global PreferencesCubit (provided in main.dart).
+// Uses global PreferencesCubit + tr() for translations.
 class PreferencesFeatureWidget extends StatelessWidget {
   const PreferencesFeatureWidget({super.key});
 
@@ -15,18 +16,15 @@ class PreferencesFeatureWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PreferencesCubit, PreferencesState>(
       builder: (context, state) {
-        // Show real prefs once loaded.
         if (state is PreferencesLoadedState) {
           return _PreferencesContent(preferences: state.preferences);
         }
-        // Show defaults during loading.
         return _PreferencesContent(preferences: PreferencesEntity.defaults());
       },
     );
   }
 }
 
-// The actual UI of the section.
 class _PreferencesContent extends StatelessWidget {
   final PreferencesEntity preferences;
 
@@ -41,42 +39,43 @@ class _PreferencesContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Settings', style: Theme.of(context).textTheme.titleLarge),
+          // 'Settings' translated.
+          Text('Settings'.tr(), style: Theme.of(context).textTheme.titleLarge),
           SizedBox(height: 1.h),
 
           // Dark Mode toggle
           _SettingsRow(
             icon: Icons.dark_mode_outlined,
-            label: 'Dark Mode',
+            label: 'Dark_Mode'.tr(),
             trailing: Switch(
               value: preferences.isDarkMode,
               onChanged: (_) => cubit.toggleDarkMode(),
             ),
           ),
-          Divider(color: Colors.grey.shade300),
+          Divider(color: Theme.of(context).dividerColor),
 
           // Language dropdown
           _SettingsRow(
             icon: Icons.language_outlined,
-            label: 'Language',
+            label: 'Language'.tr(),
             trailing: DropdownButton<String>(
               value: preferences.language,
               underline: const SizedBox(),
-              items: const [
-                DropdownMenuItem(value: 'en', child: Text('English')),
-                DropdownMenuItem(value: 'ar', child: Text('Arabic')),
+              items: [
+                DropdownMenuItem(value: 'en', child: Text('English'.tr())),
+                DropdownMenuItem(value: 'ar', child: Text('Arabic'.tr())),
               ],
               onChanged: (val) {
                 if (val != null) cubit.changeLanguage(val);
               },
             ),
           ),
-          Divider(color: Colors.grey.shade300),
+          Divider(color: Theme.of(context).dividerColor),
 
           // Notifications toggle
           _SettingsRow(
             icon: Icons.notifications_outlined,
-            label: 'Notifications',
+            label: 'Notifications'.tr(),
             trailing: Switch(
               value: preferences.notificationsEnabled,
               onChanged: (_) => cubit.toggleNotifications(),
@@ -88,7 +87,6 @@ class _PreferencesContent extends StatelessWidget {
   }
 }
 
-// One row: icon + label + trailing widget.
 class _SettingsRow extends StatelessWidget {
   final IconData icon;
   final String label;

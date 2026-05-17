@@ -1,11 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/core/constants/app_colors.dart';
 import 'package:feedu/features/instructor_settings/domain/entities/instructor_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
 
-/// Displays instructor's avatar, full name, and role-bootcamp.
-/// Data is passed in via the [instructor] parameter from the parent cubit.
+// Shows avatar + name + role.
 class ProfileHeaderWidget extends StatelessWidget {
   final InstructorEntity instructor;
 
@@ -16,7 +16,7 @@ class ProfileHeaderWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Blue header background with edit button (top-right)
+        // Blue header with edit icon (top-right).
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -37,7 +37,7 @@ class ProfileHeaderWidget extends StatelessWidget {
                 ),
               ),
             ),
-            // Avatar overlapping the bottom of the blue header
+            // Avatar overlapping the header.
             Positioned(
               bottom: -5.h,
               left: 4.w,
@@ -48,7 +48,6 @@ class ProfileHeaderWidget extends StatelessWidget {
                   radius: 4.5.h,
                   backgroundColor: AppColors.primary.withAlpha(40),
                   child: Text(
-                    // Show initials e.g. "FA" instead of full name
                     instructor.initials,
                     style: TextStyle(
                       fontSize: 20.sp,
@@ -62,16 +61,14 @@ class ProfileHeaderWidget extends StatelessWidget {
           ],
         ),
 
-        // Space below avatar
         Gap(7.h),
 
-        // Instructor name and role
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Full name e.g. "Fahad Alazmi"
+              // Full name (dynamic data — no translation).
               Text(
                 instructor.fullName,
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
@@ -79,9 +76,9 @@ class ProfileHeaderWidget extends StatelessWidget {
                 ),
               ),
               Gap(0.5.h),
-              // Role + bootcamp e.g. "Instructor - Flutter"
+
               Text(
-                instructor.roleAndBootcamp,
+                '${'Instructor'.tr()} - ${instructor.bootcampName}',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w500,
