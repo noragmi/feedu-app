@@ -21,7 +21,8 @@ class QrCodeGeneratorRepositoryData implements QrCodeGeneratorRepositoryDomain{
     try {
       final response = await remoteDataSource.getQrCodeGenerator();
       return Success(response.toEntity());
-    } catch (error) {
+   }on Failure catch (whenError) {
+      return Error(whenError);}catch (error) {
       return Error(FailureExceptions.getException(error));
     }
   }

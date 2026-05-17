@@ -1,16 +1,14 @@
 import 'package:equatable/equatable.dart';
 
 class ScannerCameraEntity extends Equatable {
-  final int id;
-  final String firstName;
-  final String lastName;
+
+  final String qrCodeValueScanned;
 
   const ScannerCameraEntity({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
+
+    required this.qrCodeValueScanned,
   });
 
   @override
-  List<Object?> get props => [firstName, lastName, id];
+  List<Object?> get props => [qrCodeValueScanned];
 }

@@ -6,9 +6,7 @@ part 'scanner_camera_model.g.dart';
 @freezed
 abstract class ScannerCameraModel with _$ScannerCameraModel {
   const factory ScannerCameraModel({
-    required int id,
-    required String firstName,
-    required String lastName,
+     required String qrCodeValueScanned,
     
   }) = _ScannerCameraModel;
 
@@ -19,6 +17,6 @@ abstract class ScannerCameraModel with _$ScannerCameraModel {
 
 extension ScannerCameraModelMapper on ScannerCameraModel {
   ScannerCameraEntity toEntity() {
-    return ScannerCameraEntity(id: id, firstName: firstName, lastName: lastName);
+    return ScannerCameraEntity(qrCodeValueScanned: qrCodeValueScanned);
   }
   }

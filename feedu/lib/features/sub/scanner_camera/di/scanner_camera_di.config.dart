@@ -9,7 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
+import 'package:feedu/core/services/mobile_scanner_service.dart' as _i31;
 import 'package:feedu/features/sub/scanner_camera/data/datasources/scanner_camera_remote_data_source.dart'
     as _i705;
 import 'package:feedu/features/sub/scanner_camera/data/repositories/scanner_camera_repository_data.dart'
@@ -31,8 +31,8 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i705.BaseScannerCameraRemoteDataSource>(
       () => _i705.ScannerCameraRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
         gh<_i454.SupabaseClient>(),
+        service: gh<_i31.QrScannerService>(),
       ),
     );
     gh.lazySingleton<_i365.ScannerCameraRepositoryDomain>(

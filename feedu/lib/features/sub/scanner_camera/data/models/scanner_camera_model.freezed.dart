@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ScannerCameraModel {
 
- int get id; String get firstName; String get lastName;
+ String get qrCodeValueScanned;
 /// Create a copy of ScannerCameraModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ScannerCameraModelCopyWith<ScannerCameraModel> get copyWith => _$ScannerCameraM
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScannerCameraModel&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScannerCameraModel&&(identical(other.qrCodeValueScanned, qrCodeValueScanned) || other.qrCodeValueScanned == qrCodeValueScanned));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName);
+int get hashCode => Object.hash(runtimeType,qrCodeValueScanned);
 
 @override
 String toString() {
-  return 'ScannerCameraModel(id: $id, firstName: $firstName, lastName: $lastName)';
+  return 'ScannerCameraModel(qrCodeValueScanned: $qrCodeValueScanned)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ScannerCameraModelCopyWith<$Res>  {
   factory $ScannerCameraModelCopyWith(ScannerCameraModel value, $Res Function(ScannerCameraModel) _then) = _$ScannerCameraModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String firstName, String lastName
+ String qrCodeValueScanned
 });
 
 
@@ -65,11 +65,9 @@ class _$ScannerCameraModelCopyWithImpl<$Res>
 
 /// Create a copy of ScannerCameraModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? qrCodeValueScanned = null,}) {
   return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+qrCodeValueScanned: null == qrCodeValueScanned ? _self.qrCodeValueScanned : qrCodeValueScanned // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -155,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String firstName,  String lastName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String qrCodeValueScanned)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ScannerCameraModel() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.qrCodeValueScanned);case _:
   return orElse();
 
 }
@@ -176,10 +174,10 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String firstName,  String lastName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String qrCodeValueScanned)  $default,) {final _that = this;
 switch (_that) {
 case _ScannerCameraModel():
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.qrCodeValueScanned);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +194,10 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String firstName,  String lastName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String qrCodeValueScanned)?  $default,) {final _that = this;
 switch (_that) {
 case _ScannerCameraModel() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.qrCodeValueScanned);case _:
   return null;
 
 }
@@ -211,12 +209,10 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 @JsonSerializable()
 
 class _ScannerCameraModel implements ScannerCameraModel {
-  const _ScannerCameraModel({required this.id, required this.firstName, required this.lastName});
+  const _ScannerCameraModel({required this.qrCodeValueScanned});
   factory _ScannerCameraModel.fromJson(Map<String, dynamic> json) => _$ScannerCameraModelFromJson(json);
 
-@override final  int id;
-@override final  String firstName;
-@override final  String lastName;
+@override final  String qrCodeValueScanned;
 
 /// Create a copy of ScannerCameraModel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +227,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScannerCameraModel&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScannerCameraModel&&(identical(other.qrCodeValueScanned, qrCodeValueScanned) || other.qrCodeValueScanned == qrCodeValueScanned));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName);
+int get hashCode => Object.hash(runtimeType,qrCodeValueScanned);
 
 @override
 String toString() {
-  return 'ScannerCameraModel(id: $id, firstName: $firstName, lastName: $lastName)';
+  return 'ScannerCameraModel(qrCodeValueScanned: $qrCodeValueScanned)';
 }
 
 
@@ -251,7 +247,7 @@ abstract mixin class _$ScannerCameraModelCopyWith<$Res> implements $ScannerCamer
   factory _$ScannerCameraModelCopyWith(_ScannerCameraModel value, $Res Function(_ScannerCameraModel) _then) = __$ScannerCameraModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String firstName, String lastName
+ String qrCodeValueScanned
 });
 
 
@@ -268,11 +264,9 @@ class __$ScannerCameraModelCopyWithImpl<$Res>
 
 /// Create a copy of ScannerCameraModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? qrCodeValueScanned = null,}) {
   return _then(_ScannerCameraModel(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+qrCodeValueScanned: null == qrCodeValueScanned ? _self.qrCodeValueScanned : qrCodeValueScanned // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

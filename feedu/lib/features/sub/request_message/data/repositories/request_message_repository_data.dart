@@ -22,7 +22,8 @@ class RequestMessageRepositoryData implements RequestMessageRepositoryDomain {
       final requests = response.map((model) => model.toEntity()).toList();
 
       return Success(requests);
-    } catch (error) {
+  }on Failure catch (whenError) {
+      return Error(whenError);}catch (error) {
       return Error(FailureExceptions.getException(error));
     }
   }

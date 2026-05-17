@@ -5,7 +5,7 @@ import 'package:feedu/features/instructor_home/sub/post_alert/presentation/pages
 import 'package:feedu/features/instructor_home/sub/post_grade/presentation/pages/post_grade_feature_widget.dart';
 import 'package:feedu/features/instructor_home/sub/post_task/presentation/pages/post_task_feature_widget.dart';
 import 'package:feedu/features/sub/qr_code_generator/presentation/pages/qr_code_generator_feature_widget.dart';
-import 'package:feedu/features/sub/sacnner_camera/presentation/pages/sacnner_camera_feature_widget.dart';
+import 'package:feedu/features/sub/scanner_camera/presentation/pages/scanner_camera_feature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:feedu/features/instructor_home/presentation/cubit/instructor_home_cubit.dart';
@@ -30,7 +30,7 @@ class InstructorHomeFeatureScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                SacnnerCameraFeatureWidget(),
+                ScannerCameraFeatureWidget(),
                 Gap(16),
                 QrCodeGeneratorFeatureWidget(),
                 Text(
