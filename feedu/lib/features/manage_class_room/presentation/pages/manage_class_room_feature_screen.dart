@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:feedu/core/common/widgets/custom_app_bar_widget.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
 import 'package:feedu/features/manage_class_room/presentation/widgets/manage_class_room_app_bar_widget.dart';
@@ -29,9 +30,10 @@ class ManageClassRoomFeatureScreen extends StatelessWidget {
               backgroundColor: const Color(0xFF0065D0),
               foregroundColor: Colors.white,
               icon: const Icon(Icons.add),
-              label: const Text(
-                'New',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              // 'New' translated.
+              label: Text(
+                'New'.tr(),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
           ),

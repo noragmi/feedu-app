@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class JoinRequestData {
@@ -42,16 +43,15 @@ class ClassroomCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: Row(
           children: [
-            // الشريط الأخضر يسار (Active فقط)
+            // Green strip on the left (Active only)
             if (isActive) Container(width: 4, color: const Color(0xFF10B981)),
-            // محتوى الكارد
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header: Title (left) + Badge (right)
+                    // Header: Title + Badge
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -81,7 +81,7 @@ class ClassroomCardWidget extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // Students count (icon left, text)
+                    // Students count
                     Row(
                       children: [
                         Icon(
@@ -119,6 +119,7 @@ class ClassroomCardWidget extends StatelessWidget {
   }
 }
 
+// Active / Inactive badge.
 class _StatusBadge extends StatelessWidget {
   final bool isActive;
   const _StatusBadge({required this.isActive});
@@ -134,13 +135,15 @@ class _StatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        isActive ? 'Active' : 'Inactive',
+        // Translated badge text.
+        isActive ? 'Active'.tr() : 'Inactive'.tr(),
         style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );
   }
 }
 
+// Invite code box with Share QR button.
 class _InviteCodeBox extends StatelessWidget {
   final String code;
   const _InviteCodeBox({required this.code});
@@ -159,7 +162,7 @@ class _InviteCodeBox extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Invite Code',
+                'Invite_Code'.tr(),
                 style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
               ),
               const SizedBox(height: 2),
@@ -186,9 +189,9 @@ class _InviteCodeBox extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             ),
-            child: const Text(
-              'Share QR',
-              style: TextStyle(fontWeight: FontWeight.w600),
+            child: Text(
+              'Share_QR'.tr(),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -197,6 +200,7 @@ class _InviteCodeBox extends StatelessWidget {
   }
 }
 
+// Join requests list.
 class _JoinRequestsBox extends StatelessWidget {
   final List<JoinRequestData> requests;
   const _JoinRequestsBox({required this.requests});
@@ -212,8 +216,11 @@ class _JoinRequestsBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Title with count placeholder.
           Text(
-            'Join Requests (${requests.length})',
+            'Join_Requests'.tr(
+              namedArgs: {'count': requests.length.toString()},
+            ),
             style: const TextStyle(
               color: Color(0xFFDC2626),
               fontWeight: FontWeight.bold,
@@ -250,7 +257,7 @@ class _JoinRequestsBox extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Accept'),
+                    child: Text('Accept'.tr()),
                   ),
                   const SizedBox(width: 6),
                   OutlinedButton(
@@ -262,7 +269,7 @@ class _JoinRequestsBox extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Deny'),
+                    child: Text('Deny'.tr()),
                   ),
                 ],
               ),

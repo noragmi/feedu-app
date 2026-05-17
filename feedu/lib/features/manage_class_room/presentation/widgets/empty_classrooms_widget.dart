@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class EmptyClassroomsWidget extends StatelessWidget {
@@ -14,12 +15,12 @@ class EmptyClassroomsWidget extends StatelessWidget {
             Icon(Icons.school_outlined, size: 48, color: Colors.grey.shade400),
             const SizedBox(height: 12),
             Text(
-              'No classrooms yet',
+              'No_Classrooms_Yet'.tr(),
               style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
             ),
             const SizedBox(height: 4),
             Text(
-              'Tap "New" to create your first one',
+              'Tap_New_To_Create'.tr(),
               style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
             ),
           ],

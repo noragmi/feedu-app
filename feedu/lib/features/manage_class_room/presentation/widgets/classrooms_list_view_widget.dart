@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/features/manage_class_room/domain/entities/classroom_entity.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
 import 'package:feedu/features/manage_class_room/presentation/enums/classroom_filter.dart';
@@ -30,36 +31,38 @@ class ClassroomsListViewWidget extends HookWidget {
 
     return Column(
       children: [
+        // Filter pills row.
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               FilterPillWidget(
-                label: 'Inactive',
+                label: 'Inactive'.tr(),
                 isSelected: filter.value == ClassroomFilter.inactive,
                 onTap: () => filter.value = ClassroomFilter.inactive,
               ),
               const SizedBox(width: 8),
               FilterPillWidget(
-                label: 'Active',
+                label: 'Active'.tr(),
                 isSelected: filter.value == ClassroomFilter.active,
                 onTap: () => filter.value = ClassroomFilter.active,
               ),
               const SizedBox(width: 8),
               FilterPillWidget(
-                label: 'All',
+                label: 'All'.tr(),
                 isSelected: filter.value == ClassroomFilter.all,
                 onTap: () => filter.value = ClassroomFilter.all,
               ),
             ],
           ),
         ),
+
         Expanded(
           child: filtered.isEmpty
               ? Center(
                   child: Text(
-                    'No classrooms match this filter',
+                    'No_Classrooms_Match'.tr(),
                     style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
                   ),
                 )
@@ -84,14 +87,14 @@ class ClassroomsListViewWidget extends HookWidget {
                                 backgroundColor: const Color(0xFF10B981),
                                 foregroundColor: Colors.white,
                                 icon: Icons.edit,
-                                label: 'Edit',
+                                label: 'Edit'.tr(),
                               ),
                               SlidableAction(
                                 onPressed: (_) => _confirmDelete(context, c),
                                 backgroundColor: Colors.red,
                                 foregroundColor: Colors.white,
                                 icon: Icons.delete,
-                                label: 'Delete',
+                                label: 'Delete'.tr(),
                               ),
                             ],
                           ),
@@ -101,8 +104,8 @@ class ClassroomsListViewWidget extends HookWidget {
                               title: c.name,
                               batchInfo: _formatBatchInfo(c),
                               studentsLabel: c.isActive
-                                  ? 'students enrolled'
-                                  : 'students • Completed',
+                                  ? 'Students_Enrolled'.tr()
+                                  : '${'Students_Enrolled'.tr()} • ${'Completed'.tr()}',
                               isActive: c.isActive,
                             ),
                           ),
@@ -112,10 +115,16 @@ class ClassroomsListViewWidget extends HookWidget {
                   ),
                 ),
         ),
+
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
-            'Showing ${filtered.length} of ${classrooms.length} classrooms',
+            'Showing_Classrooms'.tr(
+              namedArgs: {
+                'count': filtered.length.toString(),
+                'total': classrooms.length.toString(),
+              },
+            ),
             style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
           ),
         ),
@@ -146,12 +155,17 @@ class ClassroomsListViewWidget extends HookWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Delete Classroom'),
-        content: Text('Are you sure you want to delete "${classroom.name}"?'),
+        title: Text('Delete_Classroom'.tr()),
+        content: Text(
+          // Pass the classroom name as a placeholder.
+          'Delete_Classroom_Confirmation'.tr(
+            namedArgs: {'name': classroom.name},
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text('Cancel'.tr()),
           ),
           TextButton(
             onPressed: () {
@@ -161,7 +175,7 @@ class ClassroomsListViewWidget extends HookWidget {
               );
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Delete'),
+            child: Text('Delete'.tr()),
           ),
         ],
       ),
@@ -186,6 +200,6 @@ class ClassroomsListViewWidget extends HookWidget {
     final start = months[c.startDate.month - 1];
     final end = months[c.endDate.month - 1];
     final year = c.endDate.year;
-    return '${c.description} • $start–$end $year • ${c.durationWeeks} weeks';
+    return '${c.description} • $start–$end $year • ${c.durationWeeks} ${'Weeks'.tr()}';
   }
 }

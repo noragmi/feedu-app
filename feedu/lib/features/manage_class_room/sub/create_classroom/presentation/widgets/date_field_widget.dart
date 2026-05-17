@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class DateFieldWidget extends StatelessWidget {
@@ -39,7 +40,7 @@ class DateFieldWidget extends StatelessWidget {
             Text(
               value != null
                   ? '${value!.day}/${value!.month}/${value!.year}'
-                  : 'Pick',
+                  : 'Pick'.tr(),
               style: TextStyle(
                 color: value != null ? Colors.black : Colors.grey.shade600,
                 fontSize: 14,

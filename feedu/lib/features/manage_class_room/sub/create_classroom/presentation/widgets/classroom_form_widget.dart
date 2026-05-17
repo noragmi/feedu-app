@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/features/manage_class_room/domain/entities/classroom_entity.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
 import 'package:feedu/features/manage_class_room/sub/create_classroom/presentation/cubit/create_classroom_cubit.dart';
@@ -39,8 +40,8 @@ class ClassroomFormWidget extends HookWidget {
           Navigator.pop(context);
           parentCubit.getClassrooms();
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Classroom created!'),
+            SnackBar(
+              content: Text('Classroom_Created'.tr()),
               backgroundColor: Colors.green,
             ),
           );
@@ -70,6 +71,7 @@ class ClassroomFormWidget extends HookWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Drag handle.
                 Center(
                   child: Container(
                     width: 40,
@@ -81,35 +83,42 @@ class ClassroomFormWidget extends HookWidget {
                     ),
                   ),
                 ),
+                // Title: Edit or New.
                 Text(
-                  isEdit ? 'Edit Classroom' : 'New Classroom',
+                  isEdit ? 'Edit_Classroom_Title'.tr() : 'New_Classroom'.tr(),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 20),
-                const FormLabelWidget('Name'),
+
+                // Name field.
+                FormLabelWidget('Name'.tr()),
                 const SizedBox(height: 6),
                 BootcampTextFieldWidget(
                   controller: nameController,
-                  hint: 'e.g., Flutter Bootcamp',
+                  hint: 'Name_Hint'.tr(),
                 ),
                 const SizedBox(height: 16),
-                const FormLabelWidget('Description / Batch'),
+
+                // Description field.
+                FormLabelWidget('Description_Batch'.tr()),
                 const SizedBox(height: 6),
                 BootcampTextFieldWidget(
                   controller: descriptionController,
-                  hint: 'e.g., Batch 7',
+                  hint: 'Description_Hint'.tr(),
                 ),
                 const SizedBox(height: 16),
+
+                // Start + End date fields.
                 Row(
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const FormLabelWidget('Start Date'),
+                          FormLabelWidget('Start_Date'.tr()),
                           const SizedBox(height: 6),
                           DateFieldWidget(
                             value: startDate.value,
@@ -123,7 +132,7 @@ class ClassroomFormWidget extends HookWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const FormLabelWidget('End Date'),
+                          FormLabelWidget('End_Date'.tr()),
                           const SizedBox(height: 6),
                           DateFieldWidget(
                             value: endDate.value,
@@ -135,6 +144,8 @@ class ClassroomFormWidget extends HookWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
+
+                // Cancel + Submit buttons.
                 Row(
                   children: [
                     Expanded(
@@ -148,7 +159,7 @@ class ClassroomFormWidget extends HookWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text('Cancel'),
+                        child: Text('Cancel'.tr()),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -181,7 +192,7 @@ class ClassroomFormWidget extends HookWidget {
                                   color: Colors.white,
                                 ),
                               )
-                            : Text(isEdit ? 'Save' : 'Create'),
+                            : Text(isEdit ? 'Save'.tr() : 'Create'.tr()),
                       ),
                     ),
                   ],
@@ -202,13 +213,14 @@ class ClassroomFormWidget extends HookWidget {
     required DateTime? startDate,
     required DateTime? endDate,
   }) async {
+    // Validate fields.
     if (name.trim().isEmpty ||
         description.trim().isEmpty ||
         startDate == null ||
         endDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please fill all fields'),
+        SnackBar(
+          content: Text('Please_Fill_All_Fields'.tr()),
           backgroundColor: Colors.orange,
         ),
       );
@@ -216,6 +228,7 @@ class ClassroomFormWidget extends HookWidget {
     }
 
     if (existingClassroom != null) {
+      // Update existing classroom.
       isUpdating.value = true;
       final updated = ClassroomEntity(
         id: existingClassroom!.id,
@@ -229,13 +242,14 @@ class ClassroomFormWidget extends HookWidget {
       if (context.mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Classroom updated!'),
+          SnackBar(
+            content: Text('Classroom_Updated'.tr()),
             backgroundColor: Colors.green,
           ),
         );
       }
     } else {
+      // Create new classroom.
       context.read<CreateClassroomCubit>().submit(
         name: name.trim(),
         description: description.trim(),
