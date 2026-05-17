@@ -31,7 +31,7 @@ class LatestTasksRemoteDataSource implements BaseLatestTasksRemoteDataSource {
           //    and return only these fields from task_submissions:
           //    status, submission_repo_url, student_id
           .order('created_at', ascending: false)
-          //.   Order tasks from newest to oldest
+          //   Order tasks from newest to oldest
           .limit(limit);
       // Convert each returned row into a TaskModel
       //Filter submissions to get ONLY the submission

@@ -5,16 +5,21 @@ import 'package:feedu/features/all_tasks/presentation/cubit/all_tasks_state.dart
 class AllTasksCubit extends Cubit<AllTasksState> {
   final AllTasksUseCase _allTasksUseCase;
 
-  AllTasksCubit(this._allTasksUseCase) : super(AllTasksInitialState());
+  AllTasksCubit(this._allTasksUseCase) : super(AllTasksInitialState()) {
+    getAllTasksMethod();
+  }
 
   Future<void> getAllTasksMethod() async {
+    emit(AllTasksLoadingState());
     final result = await _allTasksUseCase.getAllTasks();
     result.when(
       (success) {
         //here is when success result
+        emit(AllTasksLoadedState(tasks: success));
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(AllTasksErrorState(message: whenError.message));
       },
     );
   }

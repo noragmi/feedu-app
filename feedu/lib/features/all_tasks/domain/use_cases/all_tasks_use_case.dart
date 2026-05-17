@@ -1,7 +1,7 @@
+import 'package:feedu/core/common/entities/task_entity.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:injectable/injectable.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/all_tasks/domain/entities/all_tasks_entity.dart';
 import 'package:feedu/features/all_tasks/domain/repositories/all_tasks_repository_domain.dart';
 
 
@@ -11,7 +11,7 @@ class AllTasksUseCase {
 
   AllTasksUseCase(this._repositoryData);
 
-   Future<Result<AllTasksEntity, Failure>> getAllTasks() async {
+   Future<Result<List<TaskEntity>, Failure>> getAllTasks() async {
     return _repositoryData.getAllTasks();
   }
 }
