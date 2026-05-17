@@ -43,6 +43,7 @@ dependencies:
   any_image_view: ^2.1.0
   omni_datetime_picker: ^2.3.1
   date_time_picker_plus: ^1.0.2
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

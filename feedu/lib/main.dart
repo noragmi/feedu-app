@@ -12,7 +12,7 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   await setup();
   await configureDependencies();
-  //await Supabase.instance.client.auth.signOut(); //temporary sign out code
+  // await Supabase.instance.client.auth.signOut(); //temporary sign out code
 
   runApp(
     EasyLocalization(

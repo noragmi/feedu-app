@@ -1,7 +1,7 @@
 
 import 'package:feedu/core/common/enums/task_category.dart';
-import 'package:feedu/features/post_task_screen/data/models/task_model.dart';
-import 'package:feedu/features/post_task_screen/domain/entities/post_task_screen_entity.dart';
+import 'package:feedu/core/common/models/task_model.dart';
+import 'package:feedu/core/common/entities/task_entity.dart';
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:feedu/core/errors/network_exceptions.dart';

@@ -1,6 +1,10 @@
+import 'package:feedu/core/navigation/routers.dart';
+import 'package:feedu/core/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:feedu/core/constants/app_colors.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LogoutButtonWidget extends StatelessWidget {
   const LogoutButtonWidget({super.key});
@@ -16,7 +20,14 @@ class LogoutButtonWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: TextButton.icon(
-          onPressed: () {},
+          onPressed: () async {
+            //add the show dialog are you sure you want to log out??
+            await Supabase.instance.client.auth.signOut();
+            UserService().setUser = null;
+            if (context.mounted) {
+              context.go(Routes.splash);
+            }
+          },
           icon: const Icon(Icons.logout, color: AppColors.error),
           label: Text(
             'Log Out',

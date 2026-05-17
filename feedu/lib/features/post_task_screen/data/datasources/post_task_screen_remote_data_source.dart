@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:feedu/features/post_task_screen/data/models/task_model.dart';
+import 'package:feedu/core/common/models/task_model.dart';
 import 'package:feedu/core/errors/network_exceptions.dart';
 
 abstract class BasePostTaskScreenRemoteDataSource {

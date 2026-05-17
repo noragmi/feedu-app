@@ -31,6 +31,7 @@ class SignInFeatureScreen extends HookWidget {
         listener: (context, state) {
           switch (state) {
             case SignInSuccessState _:
+              print(state.user.role);
               if (state.user.role == 'instructor') {
                 context.go(Routes.instructorNavigationScreen);
               } else {

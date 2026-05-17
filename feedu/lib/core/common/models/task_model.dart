@@ -1,5 +1,6 @@
+import 'package:feedu/core/common/enums/submission_status.dart';
 import 'package:feedu/core/common/enums/task_category.dart';
-import 'package:feedu/features/post_task_screen/domain/entities/post_task_screen_entity.dart';
+import 'package:feedu/core/common/entities/task_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 part 'task_model.freezed.dart';
 part 'task_model.g.dart';
@@ -15,6 +16,8 @@ abstract class TaskModel with _$TaskModel {
     String? description,
     @JsonKey(name: 'instructor_id') String? createdBy,
     @JsonKey(name: 'created_at') DateTime? createdAt,
+    @JsonKey(name: 'submission_status') SubmissionStatus? submissionStatus,
+    @JsonKey(name: 'submission_repo_url') String? submissionRepoUrl,
   }) = _TaskModel;
 
   factory TaskModel.fromJson(Map<String, Object?> json) =>
@@ -32,6 +35,8 @@ extension TaskModelMapper on TaskModel {
       description: description,
       createdBy: createdBy,
       createdAt: createdAt,
+      rawStatus: submissionStatus,
+      submissionRepoUrl: submissionRepoUrl
     );
   }
 }

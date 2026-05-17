@@ -2,7 +2,7 @@ import 'package:feedu/core/common/widgets/custom_app_bar_widget.dart';
 import 'package:feedu/features/student_home/presentation/cubit/student_home_cubit.dart';
 import 'package:feedu/features/student_home/presentation/widgets/student_app_bar_widget.dart';
 import 'package:feedu/features/student_home/presentation/widgets/leaderboard_section_widget.dart';
-import 'package:feedu/features/student_home/presentation/widgets/tasks_section_widget.dart';
+import 'package:feedu/features/student_home/sub/latest_tasks/presentation/pages/latest_tasks_feature_widget.dart';
 import 'package:feedu/features/student_home/presentation/widgets/initiatives_section_widget.dart';
 import 'package:feedu/features/student_home/presentation/widgets/alerts_section_widget.dart';
 
@@ -15,7 +15,7 @@ class StudentHomeFeatureScreen extends StatelessWidget {
   const StudentHomeFeatureScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    // final _ = context.read<StudentHomeCubit>();
+    final _ = context.read<StudentHomeCubit>();
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -34,7 +34,7 @@ class StudentHomeFeatureScreen extends StatelessWidget {
             children: [
               LeaderboardSectionWidget(),
               Gap(2.h),
-              TasksSectionWidget(),
+              LatestTasksFeatureWidget(),
               Gap(6.h),
               InitiativesSectionWidget(),
               Gap(6.h),

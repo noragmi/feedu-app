@@ -17,6 +17,11 @@ _TaskModel _$TaskModelFromJson(Map<String, dynamic> json) => _TaskModel(
   createdAt: json['created_at'] == null
       ? null
       : DateTime.parse(json['created_at'] as String),
+  submissionStatus: $enumDecodeNullable(
+    _$SubmissionStatusEnumMap,
+    json['submission_status'],
+  ),
+  submissionRepoUrl: json['submission_repo_url'] as String?,
 );
 
 Map<String, dynamic> _$TaskModelToJson(_TaskModel instance) =>
@@ -29,6 +34,8 @@ Map<String, dynamic> _$TaskModelToJson(_TaskModel instance) =>
       'description': instance.description,
       'instructor_id': instance.createdBy,
       'created_at': instance.createdAt?.toIso8601String(),
+      'submission_status': _$SubmissionStatusEnumMap[instance.submissionStatus],
+      'submission_repo_url': instance.submissionRepoUrl,
     };
 
 const _$TaskCategoryEnumMap = {
@@ -38,4 +45,11 @@ const _$TaskCategoryEnumMap = {
   TaskCategory.capstone: 'capstone',
   TaskCategory.finalProject: 'finalProject',
   TaskCategory.exam: 'exam',
+};
+
+const _$SubmissionStatusEnumMap = {
+  SubmissionStatus.notAccepted: 'notAccepted',
+  SubmissionStatus.accepted: 'accepted',
+  SubmissionStatus.submitted: 'submitted',
+  SubmissionStatus.missed: 'missed',
 };
