@@ -7,14 +7,17 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
 
   TaskDetailsCubit(this._taskDetailsUseCase) : super(TaskDetailsInitialState());
 
-  Future<void> getTaskDetailsMethod() async {
-    final result = await _taskDetailsUseCase.getTaskDetails();
+  Future<void> getTaskDetailsMethod({required String taskId}) async {
+    emit(TaskDetailsScreenLoadingState());
+    final result = await _taskDetailsUseCase.getTaskDetails(taskId: taskId);
     result.when(
       (success) {
         //here is when success result
+        emit(TaskDetailsScreenLoadedState(task: success));
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(TaskDetailsErrorState(message: whenError.message));
       },
     );
   }

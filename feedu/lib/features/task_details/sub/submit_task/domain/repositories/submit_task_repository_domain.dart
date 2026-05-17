@@ -1,7 +1,10 @@
 import 'package:multiple_result/multiple_result.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/task_details/sub/submit_task/domain/entities/submit_task_entity.dart';
 
 abstract class SubmitTaskRepositoryDomain {
-    Future<Result<SubmitTaskEntity, Failure>> getSubmitTask();
+  Future<Result<void, Failure>> markAsAccepted(String taskId);
+  Future<Result<void, Failure>> submitRepoUrl({
+    required String taskId,
+    required String repoUrl,
+  });
 }

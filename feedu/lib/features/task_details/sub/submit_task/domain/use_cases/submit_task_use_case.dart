@@ -1,9 +1,7 @@
 import 'package:multiple_result/multiple_result.dart';
 import 'package:injectable/injectable.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/task_details/sub/submit_task/domain/entities/submit_task_entity.dart';
 import 'package:feedu/features/task_details/sub/submit_task/domain/repositories/submit_task_repository_domain.dart';
-
 
 @lazySingleton
 class SubmitTaskUseCase {
@@ -11,7 +9,11 @@ class SubmitTaskUseCase {
 
   SubmitTaskUseCase(this._repositoryData);
 
-   Future<Result<SubmitTaskEntity, Failure>> getSubmitTask() async {
-    return _repositoryData.getSubmitTask();
-  }
+  Future<Result<void, Failure>> markAsAccepted(String taskId) =>
+      _repositoryData.markAsAccepted(taskId);
+
+  Future<Result<void, Failure>> submitRepoUrl({
+    required String taskId,
+    required String repoUrl,
+  }) => _repositoryData.submitRepoUrl(taskId: taskId, repoUrl: repoUrl);
 }

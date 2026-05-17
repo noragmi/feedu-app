@@ -9,7 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
+import 'package:feedu/core/services/user_service.dart' as _i452;
 import 'package:feedu/features/task_details/data/datasources/task_details_remote_data_source.dart'
     as _i691;
 import 'package:feedu/features/task_details/data/repositories/task_details_repository_data.dart'
@@ -37,16 +37,16 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    gh.lazySingleton<_i136.BaseSubmitTaskRemoteDataSource>(
-      () => _i136.SubmitTaskRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
-        gh<_i454.SupabaseClient>(),
-      ),
-    );
     gh.lazySingleton<_i691.BaseTaskDetailsRemoteDataSource>(
       () => _i691.TaskDetailsRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
         gh<_i454.SupabaseClient>(),
+        gh<_i452.UserService>(),
+      ),
+    );
+    gh.lazySingleton<_i136.BaseSubmitTaskRemoteDataSource>(
+      () => _i136.SubmitTaskRemoteDataSource(
+        gh<_i454.SupabaseClient>(),
+        gh<_i452.UserService>(),
       ),
     );
     gh.lazySingleton<_i695.SubmitTaskRepositoryDomain>(

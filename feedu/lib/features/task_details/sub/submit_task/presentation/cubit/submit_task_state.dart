@@ -8,6 +8,9 @@ abstract class SubmitTaskState extends Equatable {
 }
 
 class SubmitTaskInitialState extends SubmitTaskState {}
+
+class SubmitTaskLoadingState extends SubmitTaskState {}
+
 class SubmitTaskSuccessState extends SubmitTaskState {}
 
 class SubmitTaskErrorState extends SubmitTaskState {
@@ -16,4 +19,3 @@ class SubmitTaskErrorState extends SubmitTaskState {
   @override
   List<Object?> get props => [message];
 }
-

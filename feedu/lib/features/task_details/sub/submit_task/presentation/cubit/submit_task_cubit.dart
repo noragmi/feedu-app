@@ -7,14 +7,36 @@ class SubmitTaskCubit extends Cubit<SubmitTaskState> {
 
   SubmitTaskCubit(this._submitTaskUseCase) : super(SubmitTaskInitialState());
 
-  Future<void> getSubmitTaskMethod() async {
-    final result = await _submitTaskUseCase.getSubmitTask();
+  Future<void> markAsAccepted(String taskId) async {
+    final result = await _submitTaskUseCase.markAsAccepted(taskId);
+    result.when(
+      (success) {
+        //here is when success result in this case do nothing
+      },
+      (whenError) {
+        //here is when error result
+        emit(SubmitTaskErrorState(message: whenError.message));
+      },
+    );
+  }
+
+  Future<void> submitRepoUrl({
+    required String taskId,
+    required String repoUrl,
+  }) async {
+    emit(SubmitTaskLoadingState());
+    final result = await _submitTaskUseCase.submitRepoUrl(
+      taskId: taskId,
+      repoUrl: repoUrl,
+    );
     result.when(
       (success) {
         //here is when success result
+        emit(SubmitTaskSuccessState());
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(SubmitTaskErrorState(message: whenError.message));
       },
     );
   }

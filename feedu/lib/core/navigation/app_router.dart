@@ -48,8 +48,6 @@ import 'package:feedu/features/all_tasks/presentation/cubit/all_tasks_cubit.dart
 import 'package:feedu/features/task_details/presentation/pages/task_details_feature_screen.dart';
 import 'package:feedu/features/task_details/presentation/cubit/task_details_cubit.dart';
 
-
-
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: Routes.splash,
@@ -210,23 +208,26 @@ class AppRouter {
           child: const StudentNotificationsFeatureScreen(),
         ),
       ),
-    
-  GoRoute(
-    path: Routes.allTasks,
-    builder: (context, state) => BlocProvider(
+
+      GoRoute(
+        path: Routes.allTasks,
+        builder: (context, state) => BlocProvider(
           create: (context) => AllTasksCubit(GetIt.I.get()),
           child: const AllTasksFeatureScreen(),
         ),
-  ),
+      ),
 
-  GoRoute(
-    path: Routes.taskDetails,
-    builder: (context, state) => BlocProvider(
-          create: (context) => TaskDetailsCubit(GetIt.I.get()),
-          child: const TaskDetailsFeatureScreen(),
-        ),
-  ),
-],
+      GoRoute(
+        path: Routes.taskDetails,
+        builder: (context, state) {
+          final taskId = state.extra as String;
+          return BlocProvider(
+            create: (context) => TaskDetailsCubit(GetIt.I.get()),
+            child: TaskDetailsFeatureScreen(taskId: taskId),
+          );
+        },
+      ),
+    ],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

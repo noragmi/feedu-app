@@ -1,7 +1,7 @@
+import 'package:feedu/core/common/entities/task_entity.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/task_details/domain/entities/task_details_entity.dart';
 
 abstract class TaskDetailsRepositoryDomain {
-    Future<Result<TaskDetailsEntity, Failure>> getTaskDetails();
+  Future<Result<TaskEntity, Failure>> getTaskDetails({required String taskId});
 }
