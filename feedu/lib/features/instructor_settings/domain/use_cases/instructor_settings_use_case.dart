@@ -14,6 +14,18 @@ class InstructorSettingsUseCase {
     return _repository.getCurrentInstructor();
   }
 
+  Future<Result<InstructorEntity, Failure>> updateInstructor({
+    required String firstName,
+    required String lastName,
+    required String email,
+  }) {
+    return _repository.updateInstructor(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+    );
+  }
+
   Future<Result<void, Failure>> signOut() {
     return _repository.signOut();
   }

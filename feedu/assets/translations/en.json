@@ -103,5 +103,10 @@
   "Save": "Save",
   "Create": "Create",
   "Please_Fill_All_Fields": "Please fill all fields",
-  "Pick": "Pick"
+  "Pick": "Pick",
+  "Student": "Student",
+  "GitHub": "GitHub",
+  "Not_Set": "Not set",
+  "First_name": "First Name",
+  "Last_name": "Last Name"
 }

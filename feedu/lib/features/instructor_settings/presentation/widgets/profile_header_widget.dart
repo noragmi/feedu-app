@@ -5,18 +5,25 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
 
-// Shows avatar + name + role.
 class ProfileHeaderWidget extends StatelessWidget {
   final InstructorEntity instructor;
+  final bool isEditing;
+  final VoidCallback onEditPressed;
+  final VoidCallback onCancelPressed;
 
-  const ProfileHeaderWidget({super.key, required this.instructor});
+  const ProfileHeaderWidget({
+    super.key,
+    required this.instructor,
+    required this.isEditing,
+    required this.onEditPressed,
+    required this.onCancelPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Blue header with edit icon (top-right).
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -29,15 +36,15 @@ class ProfileHeaderWidget extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(2.w),
                   child: IconButton(
-                    icon: const Icon(Icons.edit, color: Colors.white),
-                    onPressed: () {
-                      // TODO: navigate to edit profile screen
-                    },
+                    icon: Icon(
+                      isEditing ? Icons.close : Icons.edit,
+                      color: Colors.white,
+                    ),
+                    onPressed: isEditing ? onCancelPressed : onEditPressed,
                   ),
                 ),
               ),
             ),
-            // Avatar overlapping the header.
             Positioned(
               bottom: -5.h,
               left: 4.w,
@@ -60,15 +67,12 @@ class ProfileHeaderWidget extends StatelessWidget {
             ),
           ],
         ),
-
         Gap(7.h),
-
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Full name (dynamic data — no translation).
               Text(
                 instructor.fullName,
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
@@ -76,7 +80,6 @@ class ProfileHeaderWidget extends StatelessWidget {
                 ),
               ),
               Gap(0.5.h),
-
               Text(
                 '${'Instructor'.tr()} - ${instructor.bootcampName}',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(

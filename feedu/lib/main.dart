@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/cubit/preferences_cubit.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/cubit/preferences_state.dart';
+import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -20,10 +21,13 @@ Future<void> main() async {
   // Load preferences before app starts.
   final preferencesCubit = GetIt.I<PreferencesCubit>()..loadPreferences();
 
-  // Pre-load instructor data in background (no await).
-  // If not signed in, fails silently. Settings page will retry on open.
+  // Pre-load instructor data so Settings opens instantly.
   final instructorSettingsCubit = GetIt.I<InstructorSettingsCubit>()
     ..getCurrentInstructor();
+
+  // Pre-load student data so Settings opens instantly.
+  final studentSettingsCubit = GetIt.I<StudentSettingsCubit>()
+    ..getCurrentStudent();
 
   runApp(
     EasyLocalization(
@@ -35,6 +39,7 @@ Future<void> main() async {
         providers: [
           BlocProvider.value(value: preferencesCubit),
           BlocProvider.value(value: instructorSettingsCubit),
+          BlocProvider.value(value: studentSettingsCubit),
         ],
         child: const MainApp(),
       ),

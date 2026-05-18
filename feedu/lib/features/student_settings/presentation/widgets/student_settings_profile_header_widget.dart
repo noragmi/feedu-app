@@ -1,10 +1,22 @@
-import 'package:feedu/core/constants/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:feedu/features/student_settings/domain/entities/student_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sizer/sizer.dart';
 
 class StudentSettingsProfileHeaderWidget extends StatelessWidget {
-  const StudentSettingsProfileHeaderWidget({super.key});
+  final StudentEntity student;
+  final bool isEditing;
+  final VoidCallback onEditPressed;
+  final VoidCallback onCancelPressed;
+
+  const StudentSettingsProfileHeaderWidget({
+    super.key,
+    required this.student,
+    required this.isEditing,
+    required this.onEditPressed,
+    required this.onCancelPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +35,12 @@ class StudentSettingsProfileHeaderWidget extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(2.w),
                   child: IconButton(
-                    icon: const Icon(Icons.edit, color: Colors.white),
-                    onPressed: () {},
+                    // Edit icon in view mode, X icon in edit mode.
+                    icon: Icon(
+                      isEditing ? Icons.close : Icons.edit,
+                      color: Colors.white,
+                    ),
+                    onPressed: isEditing ? onCancelPressed : onEditPressed,
                   ),
                 ),
               ),
@@ -37,9 +53,9 @@ class StudentSettingsProfileHeaderWidget extends StatelessWidget {
                 backgroundColor: Colors.white,
                 child: CircleAvatar(
                   radius: 4.5.h,
-                  backgroundColor: Colors.deepPurple.withAlpha(40),
+                  backgroundColor: Colors.deepPurple.withValues(alpha: 0.15),
                   child: Text(
-                    'N',
+                    student.initials,
                     style: TextStyle(
                       fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
@@ -58,14 +74,14 @@ class StudentSettingsProfileHeaderWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Nora Alghamdi',
+                student.fullName,
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Gap(0.5.h),
               Text(
-                'Student - Flutter Bootcamp',
+                '${'Student'.tr()} - ${student.bootcampName}',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   color: Colors.deepPurple,
                   fontWeight: FontWeight.w500,

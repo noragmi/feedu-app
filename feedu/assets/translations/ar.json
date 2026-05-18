@@ -103,5 +103,10 @@
   "Save": "حفظ",
   "Create": "إنشاء",
   "Please_Fill_All_Fields": "يرجى ملء جميع الحقول",
-  "Pick": "اختر"
+  "Pick": "اختر",
+  "Student": "طالب",
+  "GitHub": "GitHub",
+  "Not_Set": "غير محدد",
+  "First Name": "الاسم الأول",
+  "Last Name": "الاسم الأخير"
 }

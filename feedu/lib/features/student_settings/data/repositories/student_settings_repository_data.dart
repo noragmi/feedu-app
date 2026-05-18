@@ -1,28 +1,50 @@
-
+import 'package:feedu/core/errors/failure.dart';
+import 'package:feedu/features/student_settings/data/datasources/student_settings_remote_data_source.dart';
+import 'package:feedu/features/student_settings/data/models/student_model.dart';
+import 'package:feedu/features/student_settings/domain/entities/student_entity.dart';
+import 'package:feedu/features/student_settings/domain/repositories/student_settings_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
-import 'package:feedu/core/errors/network_exceptions.dart';
-import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/student_settings/domain/entities/student_settings_entity.dart';
 
-import 'package:feedu/features/student_settings/data/datasources/student_settings_remote_data_source.dart';
-import 'package:feedu/features/student_settings/data/models/student_settings_model.dart';
-import 'package:feedu/features/student_settings/domain/repositories/student_settings_repository_domain.dart';
+@LazySingleton(as: StudentSettingsRepository)
+class StudentSettingsRepositoryData extends StudentSettingsRepository {
+  final BaseStudentSettingsRemoteDataSource _remoteDataSource;
 
-@LazySingleton(as: StudentSettingsRepositoryDomain)
-class StudentSettingsRepositoryData implements StudentSettingsRepositoryDomain{
-  final BaseStudentSettingsRemoteDataSource remoteDataSource;
+  StudentSettingsRepositoryData(this._remoteDataSource);
 
-
-  StudentSettingsRepositoryData(this.remoteDataSource);
-
-@override
-  Future<Result<StudentSettingsEntity, Failure>> getStudentSettings() async {
+  @override
+  Future<Result<StudentEntity, Failure>> getCurrentStudent() async {
     try {
-      final response = await remoteDataSource.getStudentSettings();
-      return Success(response.toEntity());
-    } catch (error) {
-      return Error(FailureExceptions.getException(error));
+      final model = await _remoteDataSource.getCurrentStudent();
+      return Success(model.toEntity());
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<StudentEntity, Failure>> updateStudent({
+    required String email,
+    required String github,
+  }) async {
+    try {
+      final model = await _remoteDataSource.updateStudent(
+        email: email,
+        github: github,
+      );
+      return Success(model.toEntity());
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<void, Failure>> signOut() async {
+    try {
+      await _remoteDataSource.signOut();
+      return Success(null);
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
     }
   }
 }

@@ -5,7 +5,6 @@ import 'package:feedu/features/student_home/presentation/cubit/student_home_cubi
 import 'package:feedu/features/student_home/presentation/pages/student_home_feature_screen.dart';
 import 'package:feedu/features/student_notifications/presentation/cubit/student_notifications_cubit.dart';
 import 'package:feedu/features/student_notifications/presentation/pages/student_notifications_feature_screen.dart';
-import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
 import 'package:feedu/features/student_settings/presentation/pages/student_settings_feature_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,10 +37,7 @@ class StudentNavigationScreenFeatureScreen extends HookWidget {
             create: (context) => StudentNotificationsCubit(GetIt.I.get()),
             child: StudentNotificationsFeatureScreen(),
           ),
-          BlocProvider(
-            create: (context) => StudentSettingsCubit(GetIt.I.get()),
-            child: StudentSettingsFeatureScreen(),
-          ),
+          const StudentSettingsFeatureScreen(),
         ],
       ),
       bottomNavigationBar: Padding(

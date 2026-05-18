@@ -6,9 +6,6 @@ import 'package:feedu/features/instructor_settings/domain/repositories/instructo
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
 
-/// Concrete implementation of the InstructorSettingsRepository.
-/// Calls the remote data source and wraps the result in Success/Error.
-/// On exceptions, returns a ServerFailure (concrete subclass of abstract Failure).
 @LazySingleton(as: InstructorSettingsRepository)
 class InstructorSettingsRepositoryData implements InstructorSettingsRepository {
   final BaseInstructorSettingsRemoteDataSource _remoteDataSource;
@@ -18,14 +15,28 @@ class InstructorSettingsRepositoryData implements InstructorSettingsRepository {
   @override
   Future<Result<InstructorEntity, Failure>> getCurrentInstructor() async {
     try {
-      // Fetch model from Supabase
       final InstructorModel model = await _remoteDataSource
           .getCurrentInstructor();
-      // Convert data-layer Model to domain-layer Entity
-      final InstructorEntity entity = model.toEntity();
-      return Success(entity);
+      return Success(model.toEntity());
     } catch (e) {
-      // ServerFailure is a concrete subclass of abstract Failure
+      return Error(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<InstructorEntity, Failure>> updateInstructor({
+    required String firstName,
+    required String lastName,
+    required String email,
+  }) async {
+    try {
+      final InstructorModel model = await _remoteDataSource.updateInstructor(
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+      );
+      return Success(model.toEntity());
+    } catch (e) {
       return Error(ServerFailure(e.toString()));
     }
   }
