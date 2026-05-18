@@ -21,6 +21,7 @@ class TaskDetailsContentWidget extends StatelessWidget {
     final canSubmit = TaskDetailsService.canSubmit(task);
     return SingleChildScrollView(
       padding: EdgeInsets.all(4.sizeSW()),
+
       child: Column(
         crossAxisAlignment: .start,
         children: [

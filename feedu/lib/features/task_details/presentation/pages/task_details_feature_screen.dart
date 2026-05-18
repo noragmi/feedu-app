@@ -35,7 +35,7 @@ class TaskDetailsFeatureScreen extends StatelessWidget {
                 ),
               );
             case TaskDetailsScreenLoadedState _:
-            return TaskDetailsContentWidget(task: state.task);
+            return TaskDetailsContentWidget(task: state.task,);
             default:
               return SizedBox.shrink();
           }

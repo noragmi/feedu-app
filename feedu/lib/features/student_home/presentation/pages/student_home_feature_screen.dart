@@ -32,7 +32,7 @@ class StudentHomeFeatureScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              LeaderboardSectionWidget(),
+              LeaderboardSectionWidget( ),
               Gap(2.h),
               LatestTasksFeatureWidget(),
               Gap(6.h),

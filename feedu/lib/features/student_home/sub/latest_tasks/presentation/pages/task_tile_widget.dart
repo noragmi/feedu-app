@@ -1,7 +1,4 @@
 import 'package:feedu/core/common/entities/task_entity.dart';
-import 'package:feedu/core/common/enums/submission_status.dart';
-import 'package:feedu/core/common/enums/task_category.dart';
-import 'package:feedu/core/common/models/status_info.dart';
 import 'package:feedu/core/common/widgets/chip_widget.dart';
 import 'package:feedu/core/extensions/font_extensions.dart';
 import 'package:feedu/core/navigation/routers.dart';
