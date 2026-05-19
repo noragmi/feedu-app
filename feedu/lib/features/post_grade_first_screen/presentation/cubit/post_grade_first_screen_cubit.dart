@@ -5,16 +5,22 @@ import 'package:feedu/features/post_grade_first_screen/presentation/cubit/post_g
 class PostGradeFirstScreenCubit extends Cubit<PostGradeFirstScreenState> {
   final PostGradeFirstScreenUseCase _postGradeFirstScreenUseCase;
 
-  PostGradeFirstScreenCubit(this._postGradeFirstScreenUseCase) : super(PostGradeFirstScreenInitialState());
+  PostGradeFirstScreenCubit(this._postGradeFirstScreenUseCase)
+    : super(PostGradeFirstScreenInitialState()) {
+    getEnrolledStudents();
+  }
 
-  Future<void> getPostGradeFirstScreenMethod() async {
-    final result = await _postGradeFirstScreenUseCase.getPostGradeFirstScreen();
+  Future<void> getEnrolledStudents() async {
+    emit(PostGradeFirstScreenLoadingState());
+    final result = await _postGradeFirstScreenUseCase.getEnrolledStudents();
     result.when(
       (success) {
         //here is when success result
+        emit(PostGradeFirstScreenLoadedState(enrolledStudents: success));
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(PostGradeFirstScreenErrorState(message: whenError.message));
       },
     );
   }

@@ -1,3 +1,4 @@
+import 'package:feedu/core/common/entities/active_student_entity.dart';
 import 'package:feedu/core/common/widgets/custom_app_bar_widget.dart';
 import 'package:feedu/core/extensions/font_extensions.dart';
 import 'package:feedu/core/navigation/routers.dart';
@@ -10,7 +11,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
 class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
-  const PostGradeSecondScreenFeatureScreen({super.key});
+  const PostGradeSecondScreenFeatureScreen({super.key, required this.student});
+  final ActiveStudentEntity student;
   @override
   Widget build(BuildContext context) {
     final _ = context.read<PostGradeSecondScreenCubit>();
@@ -19,7 +21,7 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
       appBar: CustomAppBarWidget(
         isStudent: false,
         canNavigateBack: true,
-        content: Text("Nora Al-Ghamdi", style: TextStyle(color: Colors.white)),
+        content: Text(student.fullName, style: TextStyle(color: Colors.white)),
       ),
       body: SafeArea(
         child: Padding(
@@ -89,7 +91,9 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                         taskName: "Meet A Flora",
                         grade: 95.0.round(),
                         category: "Capstone 1",
-                        onPressed: () {},
+                        onPressed: () {
+                          context.push(Routes.postGradeThirdScreen);
+                        },
                       ),
                     ],
                   ),

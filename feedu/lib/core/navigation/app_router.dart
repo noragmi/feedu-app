@@ -1,3 +1,4 @@
+import 'package:feedu/core/common/entities/active_student_entity.dart';
 import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:feedu/features/role_selection/presentation/pages/role_selection_feature_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -135,10 +136,13 @@ class AppRouter {
 
       GoRoute(
         path: Routes.postGradeSecondScreen,
-        builder: (context, state) => BlocProvider(
-          create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
-          child: const PostGradeSecondScreenFeatureScreen(),
-        ),
+        builder: (context, state) {
+          final student = state.extra as ActiveStudentEntity;
+          return BlocProvider(
+            create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
+            child: PostGradeSecondScreenFeatureScreen(student: student),
+          );
+        },
       ),
       GoRoute(
         path: Routes.roleSelection,
