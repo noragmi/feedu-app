@@ -10,6 +10,7 @@ class TapbarDashboard extends StatelessWidget {
         horizontal: 12,
         vertical: 8,
       ),
+   
 
       child: Container(
         height: 30,
@@ -29,6 +30,7 @@ class TapbarDashboard extends StatelessWidget {
 
           indicator: BoxDecoration(
             color: Colors.white.withValues( alpha: .25),
+        
 
             borderRadius: BorderRadius.circular(24),
           ),
@@ -49,9 +51,7 @@ class TapbarDashboard extends StatelessWidget {
 
           splashBorderRadius: BorderRadius.circular(24),
 
-          overlayColor: WidgetStateProperty.all(
-            Colors.transparent,
-          ),
+          overlayColor: WidgetStateProperty.all(Colors.transparent),
 
           tabs:  [
             Tab(text: "All Time"),

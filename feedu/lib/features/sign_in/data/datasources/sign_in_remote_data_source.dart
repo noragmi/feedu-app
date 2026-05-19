@@ -1,33 +1,41 @@
+import 'package:feedu/core/common/models/user_model.dart';
+import 'package:feedu/core/services/user_service.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:feedu/core/services/local_keys_service.dart';
-import 'package:feedu/features/sign_in/data/models/sign_in_model.dart';
 import 'package:feedu/core/errors/network_exceptions.dart';
 
-
 abstract class BaseSignInRemoteDataSource {
-  Future<SignInModel> getSignIn();
+  Future<UserModel> signIn({required String email, required String password});
 }
-
 
 @LazySingleton(as: BaseSignInRemoteDataSource)
 class SignInRemoteDataSource implements BaseSignInRemoteDataSource {
- 
   final SupabaseClient _supabase;
-  final LocalKeysService _localKeysService;
-  
-  
+  final UserService _userService;
 
-   SignInRemoteDataSource(this._localKeysService, this._supabase);
+  SignInRemoteDataSource(this._supabase, this._userService);
 
-
-
-    @override
-  Future<SignInModel> getSignIn() async {
+  @override
+  Future<UserModel> signIn({
+    required String email,
+    required String password,
+  }) async {
     try {
-      return SignInModel(id: 1, firstName: "Last Name", lastName: "First Name");
+      final authResponse = await _supabase.auth.signInWithPassword(
+        password: password,
+        email: email,
+      );
+      final role = authResponse.user?.appMetadata['role'] as String? ?? '';
+      print(authResponse.session!.accessToken);
+      final user = UserModel(
+        id: authResponse.user!.id,
+        email: email,
+        role: role,
+      );
+      _userService.setUser = user;
+      return user;
     } catch (error) {
-     throw FailureExceptions.getException(error);
+      throw FailureExceptions.getException(error);
     }
   }
 }

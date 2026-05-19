@@ -7,7 +7,6 @@ import 'package:feedu/features/instructor_home/presentation/cubit/instructor_hom
 import 'package:feedu/features/instructor_home/presentation/pages/instructor_home_feature_screen.dart';
 import 'package:feedu/features/instructor_notifications/presentation/cubit/instructor_notifications_cubit.dart';
 import 'package:feedu/features/instructor_notifications/presentation/pages/instructor_notifications_feature_screen.dart';
-import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
 import 'package:feedu/features/instructor_settings/presentation/pages/instructor_settings_feature_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -41,10 +40,8 @@ class InstructorNavigationScreenFeatureScreen extends HookWidget {
             create: (context) => InstructorNotificationsCubit(GetIt.I.get()),
             child: InstructorNotificationsFeatureScreen(),
           ),
-          BlocProvider(
-            create: (context) => InstructorSettingsCubit(GetIt.I.get()),
-            child: InstructorSettingsFeatureScreen(),
-          ),
+
+          const InstructorSettingsFeatureScreen(),
         ],
       ),
       bottomNavigationBar: Padding(

@@ -1,4 +1,4 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class InstructorSettingsWidget extends StatelessWidget {
   const InstructorSettingsWidget({super.key});
@@ -7,4 +7,4 @@ class InstructorSettingsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Placeholder();
   }
-  }
+}

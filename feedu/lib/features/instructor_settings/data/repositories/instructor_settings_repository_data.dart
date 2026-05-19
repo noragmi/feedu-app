@@ -1,28 +1,53 @@
-
+import 'package:feedu/core/errors/failure.dart';
+import 'package:feedu/features/instructor_settings/data/datasources/instructor_settings_remote_data_source.dart';
+import 'package:feedu/features/instructor_settings/data/models/instructor_model.dart';
+import 'package:feedu/features/instructor_settings/domain/entities/instructor_entity.dart';
+import 'package:feedu/features/instructor_settings/domain/repositories/instructor_settings_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:multiple_result/multiple_result.dart';
-import 'package:feedu/core/errors/network_exceptions.dart';
-import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/instructor_settings/domain/entities/instructor_settings_entity.dart';
 
-import 'package:feedu/features/instructor_settings/data/datasources/instructor_settings_remote_data_source.dart';
-import 'package:feedu/features/instructor_settings/data/models/instructor_settings_model.dart';
-import 'package:feedu/features/instructor_settings/domain/repositories/instructor_settings_repository_domain.dart';
+@LazySingleton(as: InstructorSettingsRepository)
+class InstructorSettingsRepositoryData implements InstructorSettingsRepository {
+  final BaseInstructorSettingsRemoteDataSource _remoteDataSource;
 
-@LazySingleton(as: InstructorSettingsRepositoryDomain)
-class InstructorSettingsRepositoryData implements InstructorSettingsRepositoryDomain{
-  final BaseInstructorSettingsRemoteDataSource remoteDataSource;
+  InstructorSettingsRepositoryData(this._remoteDataSource);
 
-
-  InstructorSettingsRepositoryData(this.remoteDataSource);
-
-@override
-  Future<Result<InstructorSettingsEntity, Failure>> getInstructorSettings() async {
+  @override
+  Future<Result<InstructorEntity, Failure>> getCurrentInstructor() async {
     try {
-      final response = await remoteDataSource.getInstructorSettings();
-      return Success(response.toEntity());
-    } catch (error) {
-      return Error(FailureExceptions.getException(error));
+      final InstructorModel model = await _remoteDataSource
+          .getCurrentInstructor();
+      return Success(model.toEntity());
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<InstructorEntity, Failure>> updateInstructor({
+    required String firstName,
+    required String lastName,
+    required String email,
+  }) async {
+    try {
+      final InstructorModel model = await _remoteDataSource.updateInstructor(
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+      );
+      return Success(model.toEntity());
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<void, Failure>> signOut() async {
+    try {
+      await _remoteDataSource.signOut();
+      return const Success(null);
+    } catch (e) {
+      return Error(ServerFailure(e.toString()));
     }
   }
 }

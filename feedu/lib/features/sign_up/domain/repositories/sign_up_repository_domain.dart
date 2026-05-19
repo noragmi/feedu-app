@@ -1,7 +1,13 @@
+import 'package:feedu/core/common/entities/user_entity.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:feedu/core/errors/failure.dart';
-import 'package:feedu/features/sign_up/domain/entities/sign_up_entity.dart';
 
 abstract class SignUpRepositoryDomain {
-    Future<Result<SignUpEntity, Failure>> getSignUp();
+  Future<Result<UserEntity, Failure>> signUp({
+    required String email,
+    required String password,
+    required String firstName,
+    required String lastName,
+    required String nationalId,
+  });
 }

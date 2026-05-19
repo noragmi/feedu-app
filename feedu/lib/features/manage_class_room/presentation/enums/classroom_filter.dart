@@ -1,0 +1,1 @@
+enum ClassroomFilter { all, active, inactive }

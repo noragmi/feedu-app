@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:feedu/core/common/entities/user_entity.dart';
 
 abstract class SignInState extends Equatable {
   const SignInState();
@@ -8,11 +9,23 @@ abstract class SignInState extends Equatable {
 }
 
 class SignInInitialState extends SignInState {}
-class SignInSuccessState extends SignInState {}
+
+class SignInLoadingState extends SignInState {}
+
+class SignInSuccessState extends SignInState {
+  final UserEntity user;
+
+  const SignInSuccessState({required this.user});
+
+  @override
+  List<Object?> get props => [user];
+}
 
 class SignInErrorState extends SignInState {
   final String message;
+
   const SignInErrorState({required this.message});
+
   @override
   List<Object?> get props => [message];
 }

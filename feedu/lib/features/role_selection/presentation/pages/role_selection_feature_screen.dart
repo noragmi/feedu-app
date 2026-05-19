@@ -47,7 +47,7 @@ class RoleSelectionFeatureScreen extends StatelessWidget {
                         iconColor: Colors.blue,
                         bgColor: Color.fromARGB(246, 188, 238, 255),
                         onTap: () {
-                          context.go(Routes.signIn);
+                          context.push(Routes.signIn,extra: false);
                         },
                       ),
                     ),
@@ -60,14 +60,14 @@ class RoleSelectionFeatureScreen extends StatelessWidget {
                         iconColor: Color.fromARGB(255, 107, 71, 225),
                         bgColor: Color.fromARGB(255, 216, 204, 255),
                         onTap: () {
-                          context.go(Routes.signUp);
+                          context.push(Routes.signUp);
                         },
                       ),
                     ),
                   ],
                 ),
 
-                 Gap(22),
+                Gap(22),
                 //
                 Text(
                   "FeedU-2026",
