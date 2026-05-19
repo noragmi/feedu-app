@@ -5,16 +5,22 @@ import 'package:feedu/features/post_grade_second_screen/presentation/cubit/post_
 class PostGradeSecondScreenCubit extends Cubit<PostGradeSecondScreenState> {
   final PostGradeSecondScreenUseCase _postGradeSecondScreenUseCase;
 
-  PostGradeSecondScreenCubit(this._postGradeSecondScreenUseCase) : super(PostGradeSecondScreenInitialState());
+  PostGradeSecondScreenCubit(this._postGradeSecondScreenUseCase)
+    : super(PostGradeSecondScreenInitialState());
 
-  Future<void> getPostGradeSecondScreenMethod() async {
-    final result = await _postGradeSecondScreenUseCase.getPostGradeSecondScreen();
+  Future<void> getSubmissionsForStudent({required String studentId}) async {
+    emit(PostGradeSecondScreenLoadingState());
+    final result = await _postGradeSecondScreenUseCase.getSubmissionsForStudent(
+      studentId: studentId,
+    );
     result.when(
       (success) {
         //here is when success result
+        emit(PostGradeSecondScreenLoadedState(submissions: success));
       },
       (whenError) {
-       //here is when error result
+        //here is when error result
+        emit(PostGradeSecondScreenErrorState(message: whenError.message));
       },
     );
   }

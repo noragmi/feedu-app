@@ -16,7 +16,7 @@ class PostGradeFirstScreenFeatureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<PostGradeFirstScreenCubit>();
-    const String emptyImage = 'assets/images/empty_students.png';
+    const String emptyImage = 'assets/images/empty_students.png';//replace this later with a better one
     const String emptyTitle = 'No registered students';
     const String emptySubTitle =
         'There are no students registered for this bootcamp.';

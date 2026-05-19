@@ -20,7 +20,7 @@ abstract class ActiveStudentModel with _$ActiveStudentModel {
 }
 
 extension ActiveStudentModelMapper on ActiveStudentModel {
-  // convert to entity in data layer
+
   ActiveStudentEntity toEntity() {
     return ActiveStudentEntity(
       id: id,
