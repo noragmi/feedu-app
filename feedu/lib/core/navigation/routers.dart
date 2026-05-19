@@ -16,7 +16,6 @@ class Routes {
   static const String forgetPassword = '/forgetPassword';
   static const String dashboardInstructor = '/dashboardInstructor';
   static const String navigationScreen = '/navigationScreen';
-  static const String instructerDashboardMainscrean = '/instructerDashboardMainscrean';
   static const String instructorDashboardMainScreen = '/instructorDashboardMainScreen';
   static const String studentSettings = '/studentSettings';
   static const String studentDashboard = '/studentDashboard';

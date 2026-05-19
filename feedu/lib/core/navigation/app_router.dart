@@ -24,11 +24,6 @@ import 'package:feedu/features/instructor_settings/presentation/cubit/instructor
 import 'package:feedu/features/instructor_dashboard_main_screen/presentation/pages/instructor_dashboard_main_screen_feature_screen.dart';
 import 'package:feedu/features/instructor_dashboard_main_screen/presentation/cubit/instructor_dashboard_main_screen_cubit.dart';
 
-
-
-
-
-
 import 'package:feedu/features/post_task_screen/presentation/pages/post_task_screen_feature_screen.dart';
 import 'package:feedu/features/post_task_screen/presentation/cubit/post_task_screen_cubit.dart';
 import 'package:feedu/features/post_grade_first_screen/presentation/pages/post_grade_first_screen_feature_screen.dart';
@@ -37,14 +32,8 @@ import 'package:feedu/features/post_grade_second_screen/presentation/pages/post_
 import 'package:feedu/features/post_grade_second_screen/presentation/cubit/post_grade_second_screen_cubit.dart';
 import 'package:feedu/features/post_grade_third_screen/presentation/pages/post_grade_third_screen_feature_screen.dart';
 import 'package:feedu/features/post_grade_third_screen/presentation/cubit/post_grade_third_screen_cubit.dart';
-import 'package:feedu/features/sign_in/presentation/pages/sign_in_feature_screen.dart';
-import 'package:feedu/features/sign_in/presentation/cubit/sign_in_cubit.dart';
-import 'package:feedu/features/sign_up/presentation/pages/sign_up_feature_screen.dart';
-import 'package:feedu/features/sign_up/presentation/cubit/sign_up_cubit.dart';
 import 'package:feedu/features/forget_password/presentation/pages/forgetpassword_feature_screen.dart';
 import 'package:feedu/features/forget_password/presentation/cubit/forgetpassword_cubit.dart';
-import 'package:feedu/features/dashboard_instructor/presentation/pages/dashboard_instructor_feature_screen.dart';
-import 'package:feedu/features/dashboard_instructor/presentation/cubit/dashboard_instructor_cubit.dart';
 import 'package:feedu/features/splash/presentation/pages/splash_feature_screen.dart';
 import 'package:feedu/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:feedu/features/student_settings/presentation/pages/student_settings_feature_screen.dart';
@@ -60,10 +49,8 @@ import 'package:feedu/features/student_notifications/presentation/cubit/student_
 import 'package:feedu/features/manage_class_room/presentation/pages/manage_class_room_feature_screen.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
 
-
 class AppRouter {
   static final GoRouter router = GoRouter(
-   
     initialLocation: Routes.splash,
     routes: [
       GoRoute(
@@ -105,14 +92,15 @@ class AppRouter {
           child: const InstructorSettingsFeatureScreen(),
         ),
       ),
-    
- 
 
-  GoRoute(
-    path: Routes.instructorDashboardMainScreen,
-    builder: (context, state) => BlocProvider(
-          create: (context) => InstructorDashboardMainScreenCubit(GetIt.I.get()),
-          child: const InstructorDashboardMainScreenFeatureScreen(),)),
+      GoRoute(
+        path: Routes.instructorDashboardMainScreen,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              InstructorDashboardMainScreenCubit(GetIt.I.get()),
+          child: const InstructorDashboardMainScreenFeatureScreen(),
+        ),
+      ),
 
       GoRoute(
         path: Routes.postTaskScreen,
@@ -189,7 +177,7 @@ class AppRouter {
         path: Routes.dashboardInstructor,
         builder: (context, state) => BlocProvider(
           create: (context) => DashboardInstructorCubit(GetIt.I.get()),
-          child: const DashboardInstructorFeatureScreen(studentName: '',),
+          child: const DashboardInstructorFeatureScreen(studentName: ''),
         ),
       ),
 
@@ -230,15 +218,15 @@ class AppRouter {
           child: const StudentNotificationsFeatureScreen(),
         ),
       ),
-    
-  GoRoute(
-    path: Routes.manageClassRoom,
-    builder: (context, state) => BlocProvider(
+
+      GoRoute(
+        path: Routes.manageClassRoom,
+        builder: (context, state) => BlocProvider(
           create: (context) => ManageClassRoomCubit(GetIt.I.get()),
           child: const ManageClassRoomFeatureScreen(),
         ),
-  ),
-],
+      ),
+    ],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
