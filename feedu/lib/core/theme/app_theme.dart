@@ -49,7 +49,6 @@ abstract class AppTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-
     colorScheme: ColorScheme.dark(
       primary: AppColors.primary,
       secondary: AppColors.secondary,
@@ -57,7 +56,19 @@ abstract class AppTheme {
       error: AppColors.error,
     ),
     scaffoldBackgroundColor: const Color(0xFF111827),
+    cardColor: const Color(0xFF1F2937),
+    dividerColor: const Color(0xFF374151),
     textTheme: AppTextTheme.darkTextTheme,
+    cardTheme: CardThemeData(
+      color: const Color(0xFF1F2937),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF1F2937),
+      elevation: 0,
+      centerTitle: true,
+      iconTheme: IconThemeData(color: Colors.white),
+    ),
   );
 }
-
