@@ -40,8 +40,9 @@ class ScannerCameraRemoteDataSource implements BaseScannerCameraRemoteDataSource
   // here if i whant pass the out side source inside the ui
 
   @override
-  Future<void> startScanner() {
+  Future<void> startScanner(){
     try {
+
       return service.start();
     } catch (error) {
       throw FailureExceptions.getException(error);

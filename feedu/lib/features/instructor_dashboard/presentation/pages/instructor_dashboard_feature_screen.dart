@@ -28,6 +28,8 @@ spacing : 6.0,
             Row(
               mainAxisAlignment:MainAxisAlignment.center,
               children: [
+
+                // this widget must be chsnge 
                 CardInfoDashboard(
                   title: 'Pending Grade',
                   value: '7',// this bart changable 

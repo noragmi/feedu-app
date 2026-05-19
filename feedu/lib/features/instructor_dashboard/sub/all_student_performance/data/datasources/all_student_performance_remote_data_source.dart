@@ -25,6 +25,10 @@ class AllStudentPerformanceRemoteDataSource implements BaseAllStudentPerformance
     @override
   Future<AllStudentPerformanceModel> getAllStudentPerformance() async {
     try {
+
+await _supabase.from('').insert('first_name');
+
+
       return AllStudentPerformanceModel(id: 1, firstName: "Last Name", lastName: "First Name");
     } catch (error) {
      throw FailureExceptions.getException(error);

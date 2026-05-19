@@ -14,6 +14,8 @@ import 'package:feedu/features/instructor_settings/di/instructor_settings_di.dar
 import 'package:feedu/features/sub/qr_code_generator/di/qr_code_generator_di.dart';
 import 'package:feedu/features/sub/request_message/di/request_message_di.dart';
 import 'package:feedu/features/sub/scanner_camera/di/scanner_camera_di.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/di/instructor_dashboard_main_screen_di.dart';
+import 'package:feedu/features/sub/cardinfodashboard/di/cardinfodashboard_di.dart';
 
 @InjectableInit(
   initializerName: 'init', 
@@ -38,4 +40,6 @@ Future<void> configureDependencies() async {
     configureQrCodeGeneratorSub(getIt);
     configureRequestMessageSub(getIt);
     configureScannerCameraSub(getIt);
+    configureInstructorDashboardMainScreen(getIt);
+    configureCardinfodashboardSub(getIt);
 }

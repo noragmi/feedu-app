@@ -23,6 +23,10 @@ import 'package:feedu/features/instructor_notifications/presentation/pages/instr
 import 'package:feedu/features/instructor_notifications/presentation/cubit/instructor_notifications_cubit.dart';
 import 'package:feedu/features/instructor_settings/presentation/pages/instructor_settings_feature_screen.dart';
 import 'package:feedu/features/instructor_settings/presentation/cubit/instructor_settings_cubit.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/presentation/pages/instructor_dashboard_main_screen_feature_screen.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/presentation/cubit/instructor_dashboard_main_screen_cubit.dart';
+
+
 
 
 
@@ -123,7 +127,17 @@ class AppRouter {
           child: const InstructorSettingsFeatureScreen(),
         ),
       ),
-    ],
+    
+ 
+
+  GoRoute(
+    path: Routes.instructorDashboardMainScreen,
+    builder: (context, state) => BlocProvider(
+          create: (context) => InstructorDashboardMainScreenCubit(GetIt.I.get()),
+          child: const InstructorDashboardMainScreenFeatureScreen(),
+        ),
+  ),
+],
 
     errorBuilder: (context, state) =>
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),

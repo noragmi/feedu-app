@@ -7,7 +7,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get_it/get_it.dart';
 import 'package:feedu/features/instructor_dashboard/sub/all_student_performance/presentation/cubit/all_student_performance_cubit.dart';
 import 'package:go_router/go_router.dart';
+/* 
+the information must be in the same boot-camp and also all the member 
+it should be presented in beautiful way 
 
+ */
 
 class AllStudentPerformanceFeatureWidget extends HookWidget {
   const AllStudentPerformanceFeatureWidget({super.key});

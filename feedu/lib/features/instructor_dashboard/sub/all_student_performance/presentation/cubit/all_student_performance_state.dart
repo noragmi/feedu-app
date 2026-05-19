@@ -8,7 +8,11 @@ abstract class AllStudentPerformanceState extends Equatable {
 }
 
 class AllStudentPerformanceInitialState extends AllStudentPerformanceState {}
-class AllStudentPerformanceSuccessState extends AllStudentPerformanceState {}
+class AllStudentPerformanceSuccessState extends AllStudentPerformanceState {
+
+  
+}
+class AllStudentPerformanceLadingState extends AllStudentPerformanceState {}
 
 class AllStudentPerformanceErrorState extends AllStudentPerformanceState {
   final String message;

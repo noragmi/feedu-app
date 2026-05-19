@@ -1,6 +1,8 @@
 import 'package:crystal_navigation_bar/crystal_navigation_bar.dart';
 import 'package:feedu/features/instructor_dashboard/presentation/cubit/instructor_dashboard_cubit.dart';
 import 'package:feedu/features/instructor_dashboard/presentation/pages/instructor_dashboard_feature_screen.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/presentation/cubit/instructor_dashboard_main_screen_cubit.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/presentation/pages/instructor_dashboard_main_screen_feature_screen.dart';
 import 'package:feedu/features/instructor_home/presentation/cubit/instructor_home_cubit.dart';
 import 'package:feedu/features/instructor_home/presentation/pages/instructor_home_feature_screen.dart';
 import 'package:feedu/features/instructor_notifications/presentation/cubit/instructor_notifications_cubit.dart';
@@ -32,8 +34,8 @@ class InstructorNavigationScreenFeatureScreen extends HookWidget {
             child: InstructorHomeFeatureScreen(),
           ),
           BlocProvider(
-            create: (context) => InstructorDashboardCubit(GetIt.I.get()),
-            child: InstructorDashboardFeatureScreen(),
+            create: (context) => InstructorDashboardMainScreenCubit(GetIt.I.get()),
+            child: InstructorDashboardMainScreenFeatureScreen(),
           ),
           BlocProvider(
             create: (context) => InstructorNotificationsCubit(GetIt.I.get()),
