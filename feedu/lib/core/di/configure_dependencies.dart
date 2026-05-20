@@ -1,4 +1,6 @@
 import 'package:feedu/core/di/configure_dependencies.config.dart';
+import 'package:feedu/features/post_grade_second_screen/di/post_grade_second_screen_di.dart';
+import 'package:feedu/features/post_task_screen/di/post_task_screen_di.dart';
 import 'package:feedu/features/role_selection/di/role_selection_di.dart';
 import 'package:feedu/features/sub/scanner_camera/di/scanner_camera_di.dart';
 import 'package:get_it/get_it.dart';
@@ -44,6 +46,8 @@ Future<void> configureDependencies() async {
     configureInstructorNotifications(getIt);
     configurePostGradeFirstScreen(getIt);
     configurePostGradeThirdScreen(getIt);
+    configurePostGradeSecondScreen(getIt);
+    configurePostTaskScreen(getIt);
     configureSignIn(getIt);
     configureSignUp(getIt);
     configureRoleSelection(getIt);
@@ -63,7 +67,6 @@ Future<void> configureDependencies() async {
     configureStudentNavigationScreen(getIt);
     configureStudentNotifications(getIt);
     configureManageClassRoom(getIt);
-
     configureAllTasks(getIt);
     configureTaskDetails(getIt);
 }

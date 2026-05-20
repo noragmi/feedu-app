@@ -60,6 +60,7 @@ class PostGradeFirstScreenFeatureScreen extends StatelessWidget {
                           final student = state.enrolledStudents[index];
                           final initials = student.initials;
                           return Column(
+                            
                             children: [
                               Gap(8),
                               InkWell(
