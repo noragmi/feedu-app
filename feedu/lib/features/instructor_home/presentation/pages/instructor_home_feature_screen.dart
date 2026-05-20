@@ -30,9 +30,6 @@ class InstructorHomeFeatureScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                ScannerCameraFeatureWidget(),
-                Gap(16),
-                QrCodeGeneratorFeatureWidget(),
                 Text(
                   "Quick Actions",
                   style: Theme.of(context).textTheme.titleLarge,

@@ -25,7 +25,6 @@ class TapbarDashboard extends StatelessWidget {
 
         child: TabBar(
           dividerColor: Colors.transparent,
-
           indicatorSize: TabBarIndicatorSize.tab,
 
           indicator: BoxDecoration(
@@ -50,7 +49,6 @@ class TapbarDashboard extends StatelessWidget {
           ),
 
           splashBorderRadius: BorderRadius.circular(24),
-
           overlayColor: WidgetStateProperty.all(Colors.transparent),
 
           tabs:  [

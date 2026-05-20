@@ -18,7 +18,6 @@ class InstructorNotificationsFeatureScreen extends StatelessWidget {
     final bool isEmpty = true;
 
     return Scaffold(
-
       appBar: CustomAppBarWidget(
         isStudent: false,
         canNavigateBack: false,

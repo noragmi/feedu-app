@@ -19,6 +19,7 @@ import '../network/dio_client.dart' as _i667;
 import '../services/local_keys_service.dart' as _i945;
 import '../services/mobile_scanner_service.dart' as _i139;
 import '../services/secure_supabase_storage.dart' as _i319;
+import '../services/student-dashboard_service.dart' as _i658;
 import '../services/user_service.dart' as _i381;
 import 'third_part.dart' as _i423;
 
@@ -42,6 +43,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i667.DioClient>(() => _i667.DioClient());
     gh.lazySingleton<_i139.QrScannerService>(() => _i139.QrScannerService());
+    gh.lazySingleton<_i658.StudentDashboardService>(
+      () => _i658.StudentDashboardService(),
+    );
     gh.lazySingleton<_i381.UserService>(() => _i381.UserService());
     gh.singleton<_i945.LocalKeysService>(() => _i945.LocalKeysService());
     return this;

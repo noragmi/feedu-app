@@ -2,9 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/domain/use_cases/top_less_student_use_case.dart';
 import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/presentation/cubit/top_less_student_state.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/use_cases/top_less_student_use_case.dart';
-import 'top_less_student_state.dart';
 
 class TopLessStudentCubit extends Cubit<TopLessStudentState> {
   final TopLessStudentUseCase _topLessStudentUseCase;

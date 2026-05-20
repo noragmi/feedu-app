@@ -6,7 +6,7 @@ class SkillProgressItem extends StatelessWidget {
     super.key,
     required this.skill,
   });
-
+// by ai  do the  analysis 
   final SkillBreakdownEntity skill;
 
   Color get progressColor {

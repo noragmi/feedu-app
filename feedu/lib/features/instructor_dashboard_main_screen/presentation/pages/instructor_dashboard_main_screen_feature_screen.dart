@@ -16,7 +16,7 @@ class InstructorDashboardMainScreenFeatureScreen extends StatelessWidget {
     return DefaultTabController(
       length:3,
       child: Scaffold(
-        appBar:  CustomAppBarWidget(isStudent: false, canNavigateBack:  true,toolbarHeight:100,bottom:  PreferredSize(   preferredSize: Size.fromHeight(80),
+        appBar:  CustomAppBarWidget( isStudent: false,centerTitle: true ,content: Text('Student Details',  style:TextStyle(color: Colors.white),), canNavigateBack:  false,toolbarHeight:200,bottom:  PreferredSize(   preferredSize: Size.fromHeight(80),
                      child:TapbarDashboard(),),),
         body: TabBarView( children: [
       
