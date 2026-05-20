@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
 import 'package:feedu/features/post_grade_second_screen/data/datasources/post_grade_second_screen_remote_data_source.dart'
     as _i566;
 import 'package:feedu/features/post_grade_second_screen/data/repositories/post_grade_second_screen_repository_data.dart'
@@ -31,7 +30,6 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i566.BasePostGradeSecondScreenRemoteDataSource>(
       () => _i566.PostGradeSecondScreenRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
         gh<_i454.SupabaseClient>(),
       ),
     );

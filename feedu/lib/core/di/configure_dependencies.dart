@@ -25,6 +25,8 @@ import 'package:feedu/features/student_home/di/student_home_di.dart';
 import 'package:feedu/features/student_navigation_screen/di/student_navigation_screen_di.dart';
 import 'package:feedu/features/student_notifications/di/student_notifications_di.dart';
 import 'package:feedu/features/manage_class_room/di/manage_class_room_di.dart';
+import 'package:feedu/features/all_tasks/di/all_tasks_di.dart';
+import 'package:feedu/features/task_details/di/task_details_di.dart';
 
 
 @InjectableInit(
@@ -48,7 +50,6 @@ Future<void> configureDependencies() async {
     configureForgetPassword(getIt);
     configureDashboardInstructor(getIt);
     configureInstructorHome(getIt);
-   
     configureInstructorSettings(getIt);
     configureQrCodeGeneratorSub(getIt);
     configureRequestMessageSub(getIt);
@@ -63,4 +64,6 @@ Future<void> configureDependencies() async {
     configureStudentNotifications(getIt);
     configureManageClassRoom(getIt);
 
+    configureAllTasks(getIt);
+    configureTaskDetails(getIt);
 }

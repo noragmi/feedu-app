@@ -25,7 +25,7 @@ class SplashFeatureScreen extends StatelessWidget {
                   context.go(Routes.instructorNavigationScreen);
                 }
               } else {
-                context.go(Routes.instructorNavigationScreen);
+                context.go(Routes.studentNavigationScreen);
               }
               break;
             case SplashNotLoggedInState _:

@@ -1,3 +1,4 @@
+import 'package:feedu/features/instructor_settings/presentation/widgets/logout_button_widget.dart';
 import 'package:feedu/features/instructor_settings/sub/preferences/presentation/pages/preferences_feature_widget.dart';
 import 'package:feedu/features/student_settings/domain/entities/student_entity.dart';
 import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
@@ -82,7 +83,7 @@ class StudentSettingsBodyWidget extends HookWidget {
           Gap(2.h),
           const StudentSettingsAboutSectionWidget(),
           Gap(3.h),
-          const StudentSettingsLogoutButtonWidget(),
+          const LogoutButtonWidget(),
           Gap(4.h),
         ],
       ),

@@ -70,6 +70,7 @@ extension StringExtensions on String {
   /// Remove all whitespace
   String get removeWhitespace => replaceAll(RegExp(r's+'), '');
 
+
   /// Trim and reduce multiple spaces → single space
   String get normalizeSpaces => trim().replaceAll(RegExp(r's+'), ' ');
 

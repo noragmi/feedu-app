@@ -6,8 +6,10 @@ abstract class PostTaskScreenState extends Equatable {
   @override
   List<Object?> get props => [];
 }
-
 class PostTaskScreenInitialState extends PostTaskScreenState {}
+
+class PostTaskScreenLoadingState extends PostTaskScreenState {}
+
 class PostTaskScreenSuccessState extends PostTaskScreenState {}
 
 class PostTaskScreenErrorState extends PostTaskScreenState {

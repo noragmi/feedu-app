@@ -5,7 +5,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 
 class LeaderboardSectionWidget extends StatelessWidget {
   const LeaderboardSectionWidget({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Column(

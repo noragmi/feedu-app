@@ -1,3 +1,5 @@
+import 'package:feedu/core/common/entities/active_student_entity.dart';
+import 'package:feedu/core/common/entities/submission_entity.dart';
 import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:feedu/features/role_selection/presentation/pages/role_selection_feature_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,10 @@ import 'package:feedu/features/student_notifications/presentation/pages/student_
 import 'package:feedu/features/student_notifications/presentation/cubit/student_notifications_cubit.dart';
 import 'package:feedu/features/manage_class_room/presentation/pages/manage_class_room_feature_screen.dart';
 import 'package:feedu/features/manage_class_room/presentation/cubit/manage_class_room_cubit.dart';
+import 'package:feedu/features/all_tasks/presentation/pages/all_tasks_feature_screen.dart';
+import 'package:feedu/features/all_tasks/presentation/cubit/all_tasks_cubit.dart';
+import 'package:feedu/features/task_details/presentation/pages/task_details_feature_screen.dart';
+import 'package:feedu/features/task_details/presentation/cubit/task_details_cubit.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -145,10 +151,13 @@ class AppRouter {
 
       GoRoute(
         path: Routes.postGradeSecondScreen,
-        builder: (context, state) => BlocProvider(
-          create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
-          child: const PostGradeSecondScreenFeatureScreen(),
-        ),
+        builder: (context, state) {
+          final student = state.extra as ActiveStudentEntity;
+          return BlocProvider(
+            create: (context) => PostGradeSecondScreenCubit(GetIt.I.get()),
+            child: PostGradeSecondScreenFeatureScreen(student: student),
+          );
+        },
       ),
       GoRoute(
         path: Routes.roleSelection,
@@ -160,10 +169,18 @@ class AppRouter {
 
       GoRoute(
         path: Routes.postGradeThirdScreen,
-        builder: (context, state) => BlocProvider(
-          create: (context) => PostGradeThirdScreenCubit(GetIt.I.get()),
-          child: const PostGradeThirdScreenFeatureScreen(),
-        ),
+        builder: (context, state) {
+          final allExtra = state.extra as List<dynamic>;
+          final student = allExtra[0] as ActiveStudentEntity;
+          final submission = allExtra[1] as SubmissionEntity;
+          return BlocProvider(
+            create: (context) => PostGradeThirdScreenCubit(GetIt.I.get()),
+            child: PostGradeThirdScreenFeatureScreen(
+              student: student,
+              submission: submission,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: Routes.forgetPassword,
@@ -225,6 +242,24 @@ class AppRouter {
           create: (context) => ManageClassRoomCubit(GetIt.I.get()),
           child: const ManageClassRoomFeatureScreen(),
         ),
+      ),
+       GoRoute(
+        path: Routes.allTasks,
+        builder: (context, state) => BlocProvider(
+          create: (context) => AllTasksCubit(GetIt.I.get()),
+          child: const AllTasksFeatureScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: Routes.taskDetails,
+        builder: (context, state) {
+          final taskId = state.extra as String;
+          return BlocProvider(
+            create: (context) => TaskDetailsCubit(GetIt.I.get()),
+            child: TaskDetailsFeatureScreen(taskId: taskId),
+          );
+        },
       ),
     ],
 

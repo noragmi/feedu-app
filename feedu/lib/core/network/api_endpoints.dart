@@ -2,7 +2,7 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const String baseUrl = 'https://api.example.com';
+  static const String baseUrl = 'https://api.github.com';
 
   // Auth
   static const String login = '/auth/login';
@@ -15,5 +15,6 @@ class ApiEndpoints {
 
   // Common
   static String userById(String id) => '/users/$id';
+  // GitHub
+  static String githubRepo(String owner, String repo) => '/repos/$owner/$repo';
 }
-

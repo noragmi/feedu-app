@@ -4,9 +4,13 @@ import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/features/student_settings/presentation/cubit/student_settings_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:feedu/core/navigation/routers.dart';
+import 'package:feedu/core/services/user_service.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
-
+import 'package:supabase_flutter/supabase_flutter.dart';
+/*
 class StudentSettingsLogoutButtonWidget extends StatelessWidget {
   const StudentSettingsLogoutButtonWidget({super.key});
 
@@ -22,9 +26,14 @@ class StudentSettingsLogoutButtonWidget extends StatelessWidget {
         ),
         child: TextButton.icon(
           onPressed: () => _confirmLogout(context),
+            //add the show dialog are you sure you want to log out??
+          /*  UserService().setUser = null;
+            if (context.mounted) {
+              context.go(Routes.splash);
+            }
+          },*/
           icon: const Icon(Icons.logout, color: Colors.red),
           label: Text(
-            'Log_Out'.tr(),
             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               color: Colors.red,
               fontWeight: FontWeight.w600,
@@ -67,3 +76,4 @@ class StudentSettingsLogoutButtonWidget extends StatelessWidget {
     );
   }
 }
+*/

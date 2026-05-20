@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 
+
 // Logout button with confirmation dialog.
 class LogoutButtonWidget extends StatelessWidget {
   const LogoutButtonWidget({super.key});
@@ -23,6 +24,14 @@ class LogoutButtonWidget extends StatelessWidget {
         ),
         child: TextButton.icon(
           onPressed: () => _confirmSignOut(context),
+       /*   onPressed: () async {
+            //add the show dialog are you sure you want to log out??
+            await Supabase.instance.client.auth.signOut();
+            UserService().setUser = null;
+            if (context.mounted) {
+              context.go(Routes.splash);
+            }
+          },*/
           icon: const Icon(Icons.logout, color: AppColors.error),
           label: Text(
             'Log_Out'.tr(),

@@ -9,6 +9,7 @@ class CustomAppBarWidget extends StatelessWidget
     this.content,
     required this.canNavigateBack, this.bottom, this.toolbarHeight,
     this.centerTitle, this.leading,
+ 
   });
   final bool isStudent;
   final Widget? content;
@@ -40,7 +41,7 @@ class CustomAppBarWidget extends StatelessWidget
       title: Padding(padding: .only(top: 10, right: 16), child: content),
   
       bottom:bottom,
-      centerTitle: centerTitle  ?? true
+      centerTitle: centerTitle ?? true,
     );
   }
 }

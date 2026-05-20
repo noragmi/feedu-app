@@ -28,6 +28,7 @@ Future<void> main() async {
   // Pre-load student data so Settings opens instantly.
   final studentSettingsCubit = GetIt.I<StudentSettingsCubit>()
     ..getCurrentStudent();
+  // await Supabase.instance.client.auth.signOut(); //temporary sign out code
 
   runApp(
     EasyLocalization(

@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:feedu/core/services/local_keys_service.dart' as _i591;
 import 'package:feedu/features/post_task_screen/data/datasources/post_task_screen_remote_data_source.dart'
     as _i59;
 import 'package:feedu/features/post_task_screen/data/repositories/post_task_screen_repository_data.dart'
@@ -30,10 +29,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.lazySingleton<_i59.BasePostTaskScreenRemoteDataSource>(
-      () => _i59.PostTaskScreenRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
-        gh<_i454.SupabaseClient>(),
-      ),
+      () => _i59.PostTaskScreenRemoteDataSource(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i364.PostTaskScreenRepositoryDomain>(
       () => _i658.PostTaskScreenRepositoryData(

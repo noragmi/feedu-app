@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:feedu/core/common/entities/submission_entity.dart';
 
 abstract class PostGradeSecondScreenState extends Equatable {
   const PostGradeSecondScreenState();
@@ -8,7 +9,14 @@ abstract class PostGradeSecondScreenState extends Equatable {
 }
 
 class PostGradeSecondScreenInitialState extends PostGradeSecondScreenState {}
-class PostGradeSecondScreenSuccessState extends PostGradeSecondScreenState {}
+
+class PostGradeSecondScreenLoadingState extends PostGradeSecondScreenState {}
+
+class PostGradeSecondScreenLoadedState extends PostGradeSecondScreenState {
+  final List<SubmissionEntity> submissions;
+
+  const PostGradeSecondScreenLoadedState({required this.submissions});
+}
 
 class PostGradeSecondScreenErrorState extends PostGradeSecondScreenState {
   final String message;
@@ -16,4 +24,3 @@ class PostGradeSecondScreenErrorState extends PostGradeSecondScreenState {
   @override
   List<Object?> get props => [message];
 }
-
