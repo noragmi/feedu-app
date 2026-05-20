@@ -109,8 +109,8 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                                       onPressed: () {
                                         context.push(
                                           Routes.postGradeThirdScreen,
-                                          extra: submission,
-                                        ); //pass the submission here
+                                          extra: [student, submission],
+                                        ); //pass the student and submission to the next page
                                       },
                                     );
                                   },
@@ -118,7 +118,7 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                         ),
                         Gap(10.sizeSW()),
                         Text(
-                          "Awaiting grade submissions",
+                          "Graded submissions",
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Gap(8),
@@ -133,8 +133,9 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                                   padding: .all(8.0),
                                   child: EmptyDataWidget(
                                     image: emptyImage,
-                                    title: emptyTitle,
-                                    subTitle: emptySubTitle,
+                                    title: 'No graded submissions',
+                                    subTitle:
+                                        'There are no graded submissions yet.',
                                   ),
                                 )
                               : ListView.separated(
@@ -156,8 +157,8 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                                       onPressed: () {
                                         context.push(
                                           Routes.postGradeThirdScreen,
-                                          extra: submission,
-                                        ); //pass the submission here to the next page
+                                          extra: [student, submission],
+                                        ); //pass the student and submission to the next page
                                       },
                                     );
                                   },

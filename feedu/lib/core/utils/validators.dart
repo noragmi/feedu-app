@@ -78,6 +78,19 @@ class Validators {
     return null;
   }
 
+  /// Validates a numeric grade between 0 and 100.
+  static String? validateGrade(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter a grade';
+    }
+    final parsed = int.tryParse(value.trim());
+    if (parsed == null) return 'Enter a valid number';
+    if (parsed < 0 || parsed > 100) return 'Grade must be between 0 and 100';
+    return null;
+  }
+
+  
+
   static String? validateMinLength(String? value, int minLength) {
     if (value == null || value.isEmpty) {
       return 'This field is required';

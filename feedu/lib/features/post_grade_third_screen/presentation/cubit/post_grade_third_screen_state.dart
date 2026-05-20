@@ -8,6 +8,9 @@ abstract class PostGradeThirdScreenState extends Equatable {
 }
 
 class PostGradeThirdScreenInitialState extends PostGradeThirdScreenState {}
+
+class PostGradeThirdScreenLoadingState extends PostGradeThirdScreenState {}
+
 class PostGradeThirdScreenSuccessState extends PostGradeThirdScreenState {}
 
 class PostGradeThirdScreenErrorState extends PostGradeThirdScreenState {
@@ -16,4 +19,3 @@ class PostGradeThirdScreenErrorState extends PostGradeThirdScreenState {
   @override
   List<Object?> get props => [message];
 }
-

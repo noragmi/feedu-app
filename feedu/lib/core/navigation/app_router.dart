@@ -1,4 +1,5 @@
 import 'package:feedu/core/common/entities/active_student_entity.dart';
+import 'package:feedu/core/common/entities/submission_entity.dart';
 import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:feedu/features/role_selection/presentation/pages/role_selection_feature_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -154,10 +155,18 @@ class AppRouter {
 
       GoRoute(
         path: Routes.postGradeThirdScreen,
-        builder: (context, state) => BlocProvider(
-          create: (context) => PostGradeThirdScreenCubit(GetIt.I.get()),
-          child: const PostGradeThirdScreenFeatureScreen(),
-        ),
+        builder: (context, state) {
+          final allExtra = state.extra as List<dynamic>;
+          final student = allExtra[0] as ActiveStudentEntity;
+          final submission = allExtra[1] as SubmissionEntity;
+          return BlocProvider(
+            create: (context) => PostGradeThirdScreenCubit(GetIt.I.get()),
+            child: PostGradeThirdScreenFeatureScreen(
+              student: student,
+              submission: submission,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: Routes.forgetPassword,
