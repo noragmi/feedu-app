@@ -1,24 +1,49 @@
 import 'package:feedu/features/student_notifications/domain/entities/student_notifications_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-part 'student_notifications_model.freezed.dart';
-part 'student_notifications_model.g.dart';
 
-@freezed
-abstract class StudentNotificationsModel with _$StudentNotificationsModel {
-  const factory StudentNotificationsModel({
-    required int id,
-    required String firstName,
-    required String lastName,
-    
-  }) = _StudentNotificationsModel;
+class StudentNotificationsModel {
+  final String id;
+  final String userId;
+  final String title;
+  final String body;
+  final String type;
+  final String? relatedId;
+  final bool isRead;
+  final DateTime createdAt;
 
-  factory StudentNotificationsModel.fromJson(Map<String, Object?> json) => _$StudentNotificationsModelFromJson(json);
-}
+  const StudentNotificationsModel({
+    required this.id,
+    required this.userId,
+    required this.title,
+    required this.body,
+    required this.type,
+    this.relatedId,
+    required this.isRead,
+    required this.createdAt,
+  });
 
+  factory StudentNotificationsModel.fromJson(Map<String, dynamic> json) {
+    return StudentNotificationsModel(
+      id: json['id'] as String,
+      userId: json['user_id'] as String,
+      title: json['title'] as String,
+      body: json['body'] as String,
+      type: json['type'] as String,
+      relatedId: json['related_id'] as String?,
+      isRead: json['is_read'] as bool,
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+  }
 
-
-extension StudentNotificationsModelMapper on StudentNotificationsModel {
   StudentNotificationsEntity toEntity() {
-    return StudentNotificationsEntity(id: id, firstName: firstName, lastName: lastName);
+    return StudentNotificationsEntity(
+      id: id,
+      userId: userId,
+      title: title,
+      body: body,
+      type: type,
+      relatedId: relatedId,
+      isRead: isRead,
+      createdAt: createdAt,
+    );
   }
-  }
+}

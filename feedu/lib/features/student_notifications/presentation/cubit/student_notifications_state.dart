@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:feedu/features/student_notifications/domain/entities/student_notifications_entity.dart';
 
 abstract class StudentNotificationsState extends Equatable {
   const StudentNotificationsState();
@@ -7,13 +8,28 @@ abstract class StudentNotificationsState extends Equatable {
   List<Object?> get props => [];
 }
 
-class StudentNotificationsInitialState extends StudentNotificationsState {}
-class StudentNotificationsSuccessState extends StudentNotificationsState {}
+class StudentNotificationsInitialState extends StudentNotificationsState {
+  const StudentNotificationsInitialState();
+}
+
+class StudentNotificationsLoadingState extends StudentNotificationsState {
+  const StudentNotificationsLoadingState();
+}
+
+class StudentNotificationsSuccessState extends StudentNotificationsState {
+  final List<StudentNotificationsEntity> notifications;
+
+  const StudentNotificationsSuccessState(this.notifications);
+
+  @override
+  List<Object?> get props => [notifications];
+}
 
 class StudentNotificationsErrorState extends StudentNotificationsState {
   final String message;
-  const StudentNotificationsErrorState({required this.message});
+
+  const StudentNotificationsErrorState(this.message);
+
   @override
   List<Object?> get props => [message];
 }
-
