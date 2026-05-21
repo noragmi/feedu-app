@@ -1,3 +1,5 @@
+import 'package:any_image_view/any_image_view.dart';
+import 'package:feedu/core/extensions/font_extensions.dart';
 import 'package:feedu/core/navigation/routers.dart';
 import 'package:feedu/features/role_selection/presentation/cubit/role_selection_cubit.dart';
 import 'package:feedu/features/role_selection/presentation/widgets/back_ground_card.dart';
@@ -21,9 +23,11 @@ class RoleSelectionFeatureScreen extends StatelessWidget {
           children: [
             BackGroundCard(
               children: [
-                Text(
-                  "FeedU Logo",
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                AnyImageView(
+                  imagePath:
+                      'assets/images/logo.png', //replace later with the real logo image
+                  height: 75.sizeSW(),
+                  width: 75.sizeSW(),
                 ),
                 Gap(8),
                 Text(
@@ -32,7 +36,7 @@ class RoleSelectionFeatureScreen extends StatelessWidget {
                 ),
                 Gap(8),
                 Text(
-                  "-----",
+                  "Feedback today, Growth Tomorrow",
                   style: TextStyle(fontSize: 16, color: Colors.grey),
                 ),
                 Gap(22),
@@ -47,7 +51,7 @@ class RoleSelectionFeatureScreen extends StatelessWidget {
                         iconColor: Colors.blue,
                         bgColor: Color.fromARGB(246, 188, 238, 255),
                         onTap: () {
-                          context.push(Routes.signIn,extra: false);
+                          context.push(Routes.signIn, extra: false);
                         },
                       ),
                     ),

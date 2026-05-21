@@ -135,10 +135,11 @@ class ClassroomCardWidget extends StatelessWidget {
                       children: [
                         QrCodeGeneratorFeatureWidget(classRoomId: classroomId),
                         Gap(12),
-
-                        RequestMessageFeatureWidget(bootcampId: classroomId),
                       ],
                     ),
+
+                    RequestMessageFeatureWidget(bootcampId: classroomId),
+              
                   ],
                 ),
               ),

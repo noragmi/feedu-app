@@ -33,6 +33,7 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
     required String bootcampId,
     required bool isTop,
   }) async {
+     if (isClosed) return;
     emit(TopLessStudentLoadingState());
 
     final result = await _topLessStudentUseCase.getStudents(
@@ -42,6 +43,8 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
     result.when(
       (students) {
         if (students.isEmpty) {
+           if (isClosed) return;
+
           emit(
             const TopLessStudentEmptyState(
               message: 'No students found yet',
@@ -56,6 +59,7 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
         );
 
         if (rankedStudents.isEmpty) {
+           if (isClosed) return;
           emit(
             TopLessStudentEmptyState(
               message: isTop
@@ -65,7 +69,7 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
           );
           return;
         }
-
+ if (isClosed) return;
         emit(
           TopLessStudentSuccessState(
             students: rankedStudents,
@@ -74,6 +78,7 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
         );
       },
       (error) {
+         if (isClosed) return;
         emit(TopLessStudentErrorState(message: error.message));
       },
     );
@@ -126,5 +131,12 @@ class TopLessStudentCubit extends Cubit<TopLessStudentState> {
 
     return bottomStudents.take(5).toList();
   }
+
+  @override
+  Future<void> close() {
+    //here is when close cubit
+    return super.close();
+  }
+
 }
  
