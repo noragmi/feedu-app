@@ -20,7 +20,6 @@ class GradedListTileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        //replace this with ListViewBuilder later and block Builder and read from the list
         title: Row(
           mainAxisAlignment: .spaceBetween,
           children: [

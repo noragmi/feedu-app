@@ -42,24 +42,14 @@ class SplashFeatureScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             mainAxisAlignment: .center,
-            spacing: 32,
+            spacing: 16,
             children: [
               Center(
                 child: AnyImageView(
                   imagePath:
                       'assets/images/logo.png', //replace later with the real logo image
-                  height: 30.sizeSW(),
-                  width: 30.sizeSW(),
-                ),
-              ),
-              Center(
-                child: Text(
-                  "FeedU",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF003D3D),
-                  ),
+                  height: 75.sizeSW(),
+                  width: 75.sizeSW(),
                 ),
               ),
               Center(child: LoadingWidget()),

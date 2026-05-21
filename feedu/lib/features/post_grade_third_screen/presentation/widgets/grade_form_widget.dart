@@ -66,8 +66,8 @@ class GradeFormWidget extends StatelessWidget {
                 child: Text('Accepted with a notice ⚠️'),
               ),
               DropdownMenuItem(
-                value: 'rejected',
-                child: Text('rejected 🙅‍♂️'),
+                value: 'Rejected',
+                child: Text('Rejected 🙅‍♂️'),
               ),
             ],
             onChanged: isLoading

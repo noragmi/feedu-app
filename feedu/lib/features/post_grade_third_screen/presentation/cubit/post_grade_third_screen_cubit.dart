@@ -15,6 +15,9 @@ class PostGradeThirdScreenCubit extends Cubit<PostGradeThirdScreenState> {
     required String statusGrade,
     String? feedback,
   }) async {
+    if (isClosed)
+      return; //To solve the Bad state: Cannot emit new states after calling close exception
+    emit(PostGradeThirdScreenLoadingState());
     final result = await _postGradeThirdScreenUseCase.submitGrade(
       taskId: taskId,
       studentId: studentId,
@@ -22,12 +25,15 @@ class PostGradeThirdScreenCubit extends Cubit<PostGradeThirdScreenState> {
       statusGrade: statusGrade,
       feedback: feedback,
     );
+    if (isClosed) return;
     result.when(
       (success) {
         //here is when success result
+        emit(PostGradeThirdScreenSuccessState());
       },
       (whenError) {
         //here is when error result
+        emit(PostGradeThirdScreenErrorState(message: whenError.message));
       },
     );
   }
@@ -38,18 +44,23 @@ class PostGradeThirdScreenCubit extends Cubit<PostGradeThirdScreenState> {
     required String statusGrade,
     String? feedback,
   }) async {
+    if (isClosed) return;
+    emit(PostGradeThirdScreenLoadingState());
     final result = await _postGradeThirdScreenUseCase.updateGrade(
       gradeId: gradeId,
       gradeTask: gradeTask,
       statusGrade: statusGrade,
       feedback: feedback,
     );
+    if (isClosed) return;
     result.when(
       (success) {
         //here is when success result
+        emit(PostGradeThirdScreenSuccessState());
       },
       (whenError) {
         //here is when error result
+        emit(PostGradeThirdScreenErrorState(message: whenError.message));
       },
     );
   }

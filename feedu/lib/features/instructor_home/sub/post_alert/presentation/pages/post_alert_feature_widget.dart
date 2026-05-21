@@ -18,7 +18,7 @@ class PostAlertFeatureWidget extends StatelessWidget {
           final cubit = context.read<PostAlertCubit>();
           return InkWell(
             onTap: () {
-              showModalBottomSheet(
+              /* showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: Colors.white,
@@ -32,7 +32,7 @@ class PostAlertFeatureWidget extends StatelessWidget {
                     child: Center(child: PostAlertSheetWidget()),
                   ),
                 ),
-              );
+              ); */
             },
             child: QuickActionsCardWidget(
               title: 'Post Alert',
