@@ -75,6 +75,7 @@ class PostGradeThirdScreenFeatureScreen extends HookWidget {
               feedback: feedback,
             );
           }
+          context.pop();
         }
 
         return Scaffold(

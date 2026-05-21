@@ -70,7 +70,6 @@ extension StringExtensions on String {
   /// Remove all whitespace
   String get removeWhitespace => replaceAll(RegExp(r's+'), '');
 
-
   /// Trim and reduce multiple spaces → single space
   String get normalizeSpaces => trim().replaceAll(RegExp(r's+'), ' ');
 
@@ -175,5 +174,25 @@ extension StringExtensions on String {
       hexColor = 'FF$hexColor';
     }
     return Color(int.parse('0x$hexColor'));
+  }
+}
+
+extension StatusColorExtensions on String? {
+  /// Returns a color for a status string using the app theme as fallback.
+  /// Examples: "Accepted" -> green, "Rejected" -> red, "Pending" -> amber.
+  Color toStatusColor(BuildContext context) {
+    final s = (this ?? '').toLowerCase().trim();
+
+    if (s.isEmpty) return Theme.of(context).colorScheme.primary;
+
+    if (s.contains('accept')) return const Color(0xFF2E7D32); // green
+    if (s.contains('reject') || s.contains('rejected'))
+      return const Color(0xFFD32F2F); // red
+    if (s.contains('pending') || s.contains('waiting'))
+      return const Color(0xFFF57C00); // amber
+    if (s.contains('review') || s.contains('in review'))
+      return const Color(0xFF4FB6A8); // teal
+
+    return Theme.of(context).colorScheme.primary;
   }
 }
