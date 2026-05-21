@@ -140,7 +140,7 @@ class PostGradeSecondScreenFeatureScreen extends StatelessWidget {
                                 )
                               : ListView.separated(
                                   separatorBuilder: (_, _) => Gap(1.sizeSH()),
-                                  itemCount: awaiting.length,
+                                  itemCount: graded.length,
                                   shrinkWrap: true,
                                   physics: NeverScrollableScrollPhysics(),
                                   itemBuilder: (context, index) {

@@ -6,6 +6,7 @@ part 'create_classroom_model.g.dart';
 @freezed
 abstract class CreateClassroomModel with _$CreateClassroomModel {
   const factory CreateClassroomModel({
+    
     required String name,
     required String description,
     @JsonKey(name: 'start_date') required DateTime startDate,

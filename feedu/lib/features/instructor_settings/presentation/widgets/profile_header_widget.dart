@@ -30,7 +30,7 @@ class ProfileHeaderWidget extends StatelessWidget {
             Container(
               height: 15.h,
               width: double.infinity,
-              color: AppColors.primary,
+              color: const Color.fromARGB(255, 23, 24, 85),
               child: Align(
                 alignment: Alignment.topRight,
                 child: Padding(

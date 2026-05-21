@@ -106,13 +106,17 @@ class ClassroomsListViewWidget extends HookWidget {
                           ),
                           child: GestureDetector(
                             onTap: () => _openEditClassroomSheet(context, c),
+
+// here the card of the bootcamp
+                      
                             child: ClassroomCardWidget(
                               title: c.name,
                               batchInfo: _formatBatchInfo(c),
                               studentsLabel: c.isActive
                                   ? 'Students_Enrolled'.tr()
                                   : '${'Students_Enrolled'.tr()} • ${'Completed'.tr()}',
-                              isActive: c.isActive,
+                              isActive: c.isActive, 
+                              classroomId: c.id,
                             ),
                           ),
                         ),

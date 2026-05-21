@@ -10,8 +10,8 @@ class RequestMessageUseCase {
 
   RequestMessageUseCase(this._repository);
 
-  Future<Result<List<RequestMessageEntity>, Failure>> getRequestMessages() {
-    return _repository.getRequestMessages();
+  Future<Result<List<RequestMessageEntity>, Failure>> getRequestMessages({  required String bootcampId,}) {
+    return _repository.getRequestMessages(bootcampId: bootcampId);
   }
 
   Future<Result<void, Failure>> addRequestMessage({

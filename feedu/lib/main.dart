@@ -86,3 +86,15 @@ class MainApp extends StatelessWidget {
   }
 }
 // flutter pub run build_runner build --delete-conflicting-outputs
+
+
+
+
+
+// what you should do 
+// the data show in the dashboard and display 
+// the dashboard should filter on the date if seven or less or more you soud classyfy 
+// may be the assignment filter 
+// the last assignment and then filter 
+// the top and bottom also do the same 
+//the total degree not graded shoud be summetion 

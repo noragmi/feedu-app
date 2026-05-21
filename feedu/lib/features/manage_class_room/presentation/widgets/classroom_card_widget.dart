@@ -1,5 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:feedu/features/sub/qr_code_generator/presentation/pages/qr_code_generator_feature_widget.dart';
+import 'package:feedu/features/sub/request_message/presentation/pages/request_message_feature_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 class JoinRequestData {
   final String name;
@@ -8,6 +11,7 @@ class JoinRequestData {
 }
 
 class ClassroomCardWidget extends StatelessWidget {
+  final String classroomId;
   final String title;
   final String batchInfo;
   final String studentsLabel;
@@ -23,6 +27,7 @@ class ClassroomCardWidget extends StatelessWidget {
     required this.isActive,
     this.inviteCode,
     this.joinRequests = const [],
+    required this.classroomId,
   });
 
   @override
@@ -116,6 +121,24 @@ class ClassroomCardWidget extends StatelessWidget {
                       const SizedBox(height: 12),
                       _JoinRequestsBox(requests: joinRequests),
                     ],
+
+                    const SizedBox(height: 12),
+                    Divider(
+                      height: 0.2,
+                      thickness: 1,
+                      //indent:,
+                      endIndent: 20,
+                      color: Colors.blueGrey.withValues(alpha: 0.5),
+                    ),
+
+                    Row(
+                      children: [
+                        QrCodeGeneratorFeatureWidget(classRoomId: classroomId),
+                        Gap(12),
+
+                        RequestMessageFeatureWidget(bootcampId: classroomId),
+                      ],
+                    ),
                   ],
                 ),
               ),

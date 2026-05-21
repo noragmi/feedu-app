@@ -13,6 +13,7 @@ class CreateClassroomSubmittingState extends CreateClassroomState {}
 
 class CreateClassroomSuccessState extends CreateClassroomState {}
 
+
 class CreateClassroomErrorState extends CreateClassroomState {
   final String message;
   const CreateClassroomErrorState({required this.message});

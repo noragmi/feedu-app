@@ -8,10 +8,10 @@ class RequestMessageCubit extends Cubit<RequestMessageState> {
   RequestMessageCubit(this._requestMessageUseCase)
       : super(RequestMessageInitialState());
 
-  Future<void> getRequestMessagesMethod() async {
+  Future<void> getRequestMessagesMethod( {  required String bootcampId,}) async {
     emit(RequestMessageLoadingState());
 
-    final result = await _requestMessageUseCase.getRequestMessages();
+    final result = await _requestMessageUseCase.getRequestMessages(bootcampId: bootcampId);
 
     result.when(
       (success) {
@@ -39,7 +39,7 @@ class RequestMessageCubit extends Cubit<RequestMessageState> {
 
     result.when(
       (success) {
-        getRequestMessagesMethod();
+        getRequestMessagesMethod(bootcampId: bootcampId);
       },
       (whenError) {
         emit(RequestMessageErrorState(message: whenError.message));
@@ -59,7 +59,7 @@ class RequestMessageCubit extends Cubit<RequestMessageState> {
 
     result.when(
       (success) {
-        getRequestMessagesMethod();
+        getRequestMessagesMethod(bootcampId: bootcampId);
       },
       (whenError) {
         emit(RequestMessageErrorState(message: whenError.message));

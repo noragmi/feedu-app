@@ -1,12 +1,11 @@
+import 'package:feedu/core/common/models/student_dashboard_model/student_dashboard_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:feedu/core/services/local_keys_service.dart';
-import 'package:feedu/features/instructor_dashboard_main_screen/data/models/instructor_dashboard_main_screen_model.dart';
 import 'package:feedu/core/errors/network_exceptions.dart';
 
 
 abstract class BaseInstructorDashboardMainScreenRemoteDataSource {
-  Future<InstructorDashboardMainScreenModel> getInstructorDashboardMainScreen();
+Future<List<StudentDashboardInstructorModel>>  getInstructorDashboardMainScreen();
 }
 
 
@@ -14,18 +13,28 @@ abstract class BaseInstructorDashboardMainScreenRemoteDataSource {
 class InstructorDashboardMainScreenRemoteDataSource implements BaseInstructorDashboardMainScreenRemoteDataSource {
  
   final SupabaseClient _supabase;
-  final LocalKeysService _localKeysService;
+ 
   
   
 
-   InstructorDashboardMainScreenRemoteDataSource(this._localKeysService, this._supabase);
+   InstructorDashboardMainScreenRemoteDataSource( this._supabase);
 
 
 
     @override
-  Future<InstructorDashboardMainScreenModel> getInstructorDashboardMainScreen() async {
+  Future<List<StudentDashboardInstructorModel>> getInstructorDashboardMainScreen() async {
     try {
-      return InstructorDashboardMainScreenModel(id: 1, firstName: "Last Name", lastName: "First Name");
+       final response = await _supabase
+        .from('student_dashboard_view')
+        .select()
+        .order('first_name', ascending: true);
+
+    return response
+        .map<StudentDashboardInstructorModel>(
+          (json) => StudentDashboardInstructorModel.fromJson(json),
+        )
+        .toList();
+
     } catch (error) {
      throw FailureExceptions.getException(error);
     }

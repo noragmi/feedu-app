@@ -5,6 +5,7 @@ import 'package:feedu/features/student_home/presentation/widgets/leaderboard_sec
 import 'package:feedu/features/student_home/sub/latest_tasks/presentation/pages/latest_tasks_feature_widget.dart';
 import 'package:feedu/features/student_home/presentation/widgets/initiatives_section_widget.dart';
 import 'package:feedu/features/student_home/presentation/widgets/alerts_section_widget.dart';
+import 'package:feedu/features/sub/scanner_camera/presentation/pages/scanner_camera_feature_widget.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,7 +33,9 @@ class StudentHomeFeatureScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              LeaderboardSectionWidget( ),
+              ScannerCameraFeatureWidget(),
+              Gap(2.h),
+              LeaderboardSectionWidget(),
               Gap(2.h),
               LatestTasksFeatureWidget(),
               Gap(6.h),

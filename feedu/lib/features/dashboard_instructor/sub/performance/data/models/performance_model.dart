@@ -16,9 +16,9 @@ abstract class PerformanceModel with _$PerformanceModel {
 }
 
 
-
+/*
 extension PerformanceModelMapper on PerformanceModel {
   PerformanceEntity toEntity() {
     return PerformanceEntity(id: id, firstName: firstName, lastName: lastName);
   }
-  }
+  }*/

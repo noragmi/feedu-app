@@ -6,6 +6,7 @@ import 'package:feedu/core/errors/network_exceptions.dart';
 
 abstract class BaseCreateClassroomRemoteDataSource {
   Future<void> createClassroom(CreateClassroomModel model);
+  
 }
 
 @LazySingleton(as: BaseCreateClassroomRemoteDataSource)
@@ -20,8 +21,12 @@ class CreateClassroomRemoteDataSource
   Future<void> createClassroom(CreateClassroomModel model) async {
     try {
       await _supabase.from('bootcamps').insert(model.toJson());
+
+
+      
     } catch (error) {
       throw FailureExceptions.getException(error);
     }
   }
+  
 }

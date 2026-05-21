@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:feedu/core/services/local_keys_service.dart' as _i591;
+import 'package:feedu/core/services/student-dashboard_service.dart' as _i766;
 import 'package:feedu/features/dashboard_instructor/data/datasources/dashboard_instructor_remote_data_source.dart'
     as _i560;
 import 'package:feedu/features/dashboard_instructor/data/repositories/dashboard_instructor_repository_data.dart'
@@ -59,6 +60,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i454.SupabaseClient>(),
       ),
     );
+    gh.lazySingleton<_i520.BasePerformanceRemoteDataSource>(
+      () => _i520.PerformanceRemoteDataSource(
+        gh<_i454.SupabaseClient>(),
+        gh<_i766.StudentDashboardService>(),
+      ),
+    );
     gh.lazySingleton<_i857.GradeStudentRepositoryDomain>(
       () => _i498.GradeStudentRepositoryData(
         gh<_i1047.BaseGradeStudentRemoteDataSource>(),
@@ -72,12 +79,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i560.BaseDashboardInstructorRemoteDataSource>(
       () => _i560.DashboardInstructorRemoteDataSource(
-        gh<_i591.LocalKeysService>(),
-        gh<_i454.SupabaseClient>(),
-      ),
-    );
-    gh.lazySingleton<_i520.BasePerformanceRemoteDataSource>(
-      () => _i520.PerformanceRemoteDataSource(
         gh<_i591.LocalKeysService>(),
         gh<_i454.SupabaseClient>(),
       ),
@@ -105,13 +106,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i616.BaseSkillBreakdownRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i792.PerformanceUseCase>(
-      () => _i792.PerformanceUseCase(gh<_i824.PerformanceRepositoryDomain>()),
-    );
     gh.lazySingleton<_i290.SkillBreakdownUseCase>(
       () => _i290.SkillBreakdownUseCase(
         gh<_i241.SkillBreakdownRepositoryDomain>(),
       ),
+    );
+    gh.lazySingleton<_i792.PerformanceUseCase>(
+      () => _i792.PerformanceUseCase(gh<_i824.PerformanceRepositoryDomain>()),
     );
     return this;
   }

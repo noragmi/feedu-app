@@ -7,7 +7,8 @@ import 'package:get_it/get_it.dart';
 import 'package:feedu/features/sub/qr_code_generator/presentation/cubit/qr_code_generator_cubit.dart';
 
 class QrCodeGeneratorFeatureWidget extends StatelessWidget {
-  const QrCodeGeneratorFeatureWidget({super.key});
+  const QrCodeGeneratorFeatureWidget({super.key, required this.classRoomId});
+  final String classRoomId;
 
   @override
   Widget build(BuildContext context) {

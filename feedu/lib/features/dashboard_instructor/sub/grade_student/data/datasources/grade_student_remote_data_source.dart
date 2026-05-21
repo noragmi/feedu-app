@@ -30,18 +30,6 @@ class GradeStudentRemoteDataSource implements BaseGradeStudentRemoteDataSource {
      throw FailureExceptions.getException(error);
     }
   }
-  /*@override
-Future<GradeStudentModel> getGradeStudent() async {
-  try {
-    return GradeStudentModel(
-      id: 1,
-      status: "Accepted",
-      grade: 95,
-      projectName: "Flutter BloC",
-      type: "Lab",
-    );
-  } catch (error) {
-    throw FailureExceptions.getException(error);
-  }
-} */
+ 
+
 }

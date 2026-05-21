@@ -7,13 +7,14 @@ import 'package:feedu/features/sub/request_message/presentation/cubit/request_me
 import 'package:feedu/features/sub/request_message/presentation/cubit/request_message_state.dart';
 
 class RequestMessageFeatureWidget extends StatelessWidget {
-  const RequestMessageFeatureWidget({super.key});
+  const RequestMessageFeatureWidget({super.key, required this.bootcampId});
+  final String bootcampId;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-          RequestMessageCubit(GetIt.I.get())..getRequestMessagesMethod(),
+          RequestMessageCubit(GetIt.I.get())..getRequestMessagesMethod(bootcampId: bootcampId),
       child: BlocBuilder<RequestMessageCubit, RequestMessageState>(
         builder: (context, state) {
           final cubit = context.read<RequestMessageCubit>();
@@ -52,7 +53,7 @@ class RequestMessageFeatureWidget extends StatelessWidget {
               height: MediaQuery.of(context).size.height * 0.65,
               child: RefreshIndicator.adaptive(
                 onRefresh: () async {
-                  await cubit.getRequestMessagesMethod();
+                  await cubit.getRequestMessagesMethod(bootcampId: bootcampId);
                 },
                 child: ListView.separated(
                   padding: EdgeInsets.all(16),

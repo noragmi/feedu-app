@@ -15,9 +15,9 @@ class RequestMessageRepositoryData implements RequestMessageRepositoryDomain {
   RequestMessageRepositoryData(this.remoteDataSource);
 
   @override
-  Future<Result<List<RequestMessageEntity>, Failure>> getRequestMessages() async {
+  Future<Result<List<RequestMessageEntity>, Failure>> getRequestMessages({  required String bootcampId,}) async {
     try {
-      final response = await remoteDataSource.getRequestMessages();
+      final response = await remoteDataSource.getRequestMessages(bootcampId: bootcampId );
 
       final requests = response.map((model) => model.toEntity()).toList();
 

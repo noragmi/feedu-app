@@ -6,13 +6,6 @@ import 'package:get_it/get_it.dart';
 import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/presentation/cubit/top_less_student_cubit.dart';
 import '../cubit/top_less_student_state.dart';
 
-/* 
--if the widget dot have any kind of information 
--dont show any things  
-- filtt
-
- */
-
 class TopLessStudentFeatureWidget extends StatelessWidget {
   const TopLessStudentFeatureWidget({
     super.key,
@@ -46,62 +39,29 @@ class TopLessStudentFeatureWidget extends StatelessWidget {
           }
 
           if (state is TopLessStudentEmptyState) {
-            return Text( state.message);
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(state.message),
+            );
           }
 
           if (state is TopLessStudentErrorState) {
-            return Text(state.message);
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(state.message),
+            );
           }
 
           if (state is TopLessStudentSuccessState) {
             return TopLessStudentCard(
-               students: state.students,
-               isTop: state.isTop,
-             );
+              students: state.students,
+              isTop: state.isTop,
+            );
           }
 
-          return  SizedBox.shrink();
+          return const SizedBox.shrink();
         },
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-class TopLessStudentFeatureWidget extends StatelessWidget {
-  const TopLessStudentFeatureWidget({super.key, required this.topLessStudent});
-final String topLessStudent ;
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => TopLessStudentCubit(GetIt.I.get()),
-      child: Builder(
-        builder: (context) {
-          final _ = context.read<TopLessStudentCubit>();
-          return Column(children: [
-
-
-
-
-
-              
-              ],
-            );
-        },
-      ),
-    );
-  }
-}
-*/

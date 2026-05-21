@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../../domain/entities/top_less_student_entity.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/domain/entities/student_rank_item.dart';
 
 abstract class TopLessStudentState extends Equatable {
   const TopLessStudentState();
@@ -13,7 +13,7 @@ class TopLessStudentInitialState extends TopLessStudentState {}
 class TopLessStudentLoadingState extends TopLessStudentState {}
 
 class TopLessStudentSuccessState extends TopLessStudentState {
-  final List<TopLessStudentEntity> students;
+  final List<StudentRankItem> students;
   final bool isTop;
 
   const TopLessStudentSuccessState({
@@ -44,26 +44,3 @@ class TopLessStudentErrorState extends TopLessStudentState {
   @override
   List<Object?> get props => [message];
 }
-/*
-abstract class TopLessStudentState extends Equatable {
-  const TopLessStudentState();
-
-  @override
-  List<Object?> get props => [];
-}
-class TopLessStudentLoadingState extends TopLessStudentState{}
-class TopLessStudentInitialState extends TopLessStudentState {}
-class TopLessStudentSuccessState extends TopLessStudentState {
-
-
-
-}
-
-class TopLessStudentErrorState extends TopLessStudentState {
-  final String message;
-  const TopLessStudentErrorState({required this.message});
-  @override
-  List<Object?> get props => [message];
-}
-
-*/

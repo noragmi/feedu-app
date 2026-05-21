@@ -28,6 +28,7 @@ abstract class StudentDashboardInstructorModel with _$StudentDashboardInstructor
     @JsonKey(name: 'status_grade') String? statusGrade,
     String? feedback,
     @JsonKey(name: 'grade_updated_at') DateTime? gradeUpdatedAt,
+    
   }) = _StudentDashboardInstructorModel;
 
   factory StudentDashboardInstructorModel.fromJson(Map<String, dynamic> json) =>

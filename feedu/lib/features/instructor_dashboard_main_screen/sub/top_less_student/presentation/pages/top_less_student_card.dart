@@ -1,12 +1,16 @@
-import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/domain/entities/top_less_student_entity.dart';
+import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/domain/entities/student_rank_item.dart';
 import 'package:feedu/features/instructor_dashboard_main_screen/sub/top_less_student/presentation/pages/student_card.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class TopLessStudentCard extends StatelessWidget {
-  const TopLessStudentCard({super.key, required this.students, required this.isTop});
+  const TopLessStudentCard({
+    super.key,
+    required this.students,
+    required this.isTop,
+  });
 
-  final List<TopLessStudentEntity> students;
+  final List<StudentRankItem> students;
   final bool isTop;
 
   @override
@@ -20,8 +24,14 @@ class TopLessStudentCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isTop
-              ? [Color(0xff6A5AE0), Color(0xff9D7CFF)]
-              : [Color(0xffFF8A65), Color(0xffFFB74D)],
+              ? [
+                  const Color(0xff6A5AE0),
+                  const Color(0xff9D7CFF),
+                ]
+              : [
+                  const Color(0xffFF8A65),
+                  const Color(0xffFFB74D),
+                ],
         ),
         boxShadow: [
           BoxShadow(
@@ -35,23 +45,27 @@ class TopLessStudentCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                isTop ? 'Top 5 Students 🏆' : 'Bottom 5 Students',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+              Expanded(
+                child: Text(
+                  isTop ? 'Top 5 Students 🏆' : 'Bottom 5 Students',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-             Gap(8),
               Container(
-              padding:   const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.20),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Text(
-                  'Full bootcamp',
+                  'Real Data',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 12,
@@ -70,9 +84,9 @@ class TopLessStudentCard extends StatelessWidget {
             ),
             child: ListView.separated(
               shrinkWrap: true,
-              physics:  NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: students.length,
-              separatorBuilder: (_,_) =>  Gap(10),
+              separatorBuilder: (_, __) => const Gap(10),
               itemBuilder: (context, index) {
                 return StudentCard(
                   student: students[index],

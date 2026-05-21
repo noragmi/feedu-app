@@ -20,7 +20,9 @@ class DashboardInstructorWidget extends StatelessWidget {
           GradeStudentFeatureWidget(),// not worked yet
           Text('data2'),
           //performance grade for each student
-          PerformanceFeatureWidget(), //need to change the data 
+        PerformanceFeatureWidget(
+  bootcampId: 'a697e09e-b5a2-4117-9026-01c1dcff5ea0',
+), //need to change the data 
           Text('data3'),
         ],
       ),

@@ -63,15 +63,15 @@ Future<ScannerCameraModel> getValueQRCode({
   required String qrCodeValueScanned,
 }) async {
   try {
-    /*
+    
     final currentUser = _supabase.auth.currentUser;
 
     if (currentUser == null) {
       throw Exception('User not logged in');
     }
 
-    final studentId = currentUser.id;
-    */
+   // final studentId = currentUser.id;
+  
     final bootcampId = qrCodeValueScanned;
 
     // is it in the bootcamp or not 

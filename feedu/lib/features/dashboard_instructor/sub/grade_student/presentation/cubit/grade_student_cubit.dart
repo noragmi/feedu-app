@@ -56,35 +56,11 @@ class GradeStudentCubit extends Cubit<GradeStudentState> {
     type: 'Homework',
   ),
 
-/* GradeStudentEntity
-
-final int id;
-  final String status;
-  final int grade;
-  final String projectName;
-  final String type;*/
 
 
     ];   
     emit(GradeStudentSuccessState(item: grade));       
- /*   result.when(
-      (success) {
-        //here is when success result
-           emit(
-        GradeStudentSuccessState(
-          item: success,
-        ),
-      );
-      },
-      (whenError) {
-            emit(
-        GradeStudentErrorState(
-          message: whenError.message,
-        ),
-      );
-       //here is when error result
-      },
-    );*/
+
   }
   
   

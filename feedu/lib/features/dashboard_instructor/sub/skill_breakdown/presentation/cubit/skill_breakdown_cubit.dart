@@ -7,24 +7,11 @@ class SkillBreakdownCubit extends Cubit<SkillBreakdownState> {
   final SkillBreakdownUseCase _skillBreakdownUseCase;
 
   SkillBreakdownCubit(this._skillBreakdownUseCase) : super(SkillBreakdownInitialState());
-/*
-  Future<void> getSkillBreakdownMethod() async {
-    final result = await _skillBreakdownUseCase.getSkillBreakdown();
-    result.when(
-      (success) {
-        //here is when success result
-      },
-      (whenError) {
-       //here is when error result
-      },
-    );
-  }*/
+
   Future<void> getSkillBreakdownMethod() async {
     emit(SkillBreakdownLoadingState());
 
-    // await Future.delayed(
-    //   const Duration(milliseconds: 500),
-    // );
+   
 
     final skills = [
       SkillBreakdownEntity(
